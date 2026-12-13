@@ -516,3 +516,15 @@ _API = [
 ]
 _LIST += _API
 FIGURES.update({f.id: f for f in _API})
+
+
+# --- GenUI sample figures --------------------------------------------------------------------------------
+_GS = [
+    _f("F-GS-FRAGMENTS", "239", "GS", "docs/REFERENCE.md", 227, r"(239) fragments in eleven libraries", "239"),
+    _f("F-GS-LIBRARIES", "eleven", "GS", "docs/REFERENCE.md", 227, r"239 fragments in (eleven) libraries", "11"),
+    _f("F-GS-THEMES", "twelve", "GS", "README.md", (65, 66), r"and the (?:\*\*)?(twelve)(?:\*\*)? themes", "12"),
+    _f("F-GS-TOOLS-BUILD", "five", "GS", "README.md", 5, r"with (five) MCP tools", "5"),
+    _f("F-GS-TOOLS-STREAM", "three", "GS", "README.md", 5, r"and (three) that write the screen", "3"),
+]
+_LIST += _GS
+FIGURES.update({f.id: f for f in _GS})
