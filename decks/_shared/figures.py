@@ -428,3 +428,14 @@ _LKF = [
 ]
 _LIST += _LKF
 FIGURES.update({f.id: f for f in _LKF})
+
+
+# --- speed gate figures (benchmark document) ---------------------------------------------------------
+_GATE = [
+    _f("F-BM-GATE-COLD", "590 ms", "FW", BM, 315, r"\| cold \| (\d+) ms \|", "590"),
+    _f("F-BM-GATE-COLD-BUDGET", "3,000 ms", "FW", BM, 315, r"\| cold \| \d+ ms \| ([\d,]+) ms", "3000"),
+    _f("F-BM-GATE-P95", "18.1 ms", "FW", BM, 317, r"warm p95 \| ([\d.]+) ms", "18.1"),
+    _f("F-BM-GATE-P95-BUDGET", "100 ms", "FW", BM, 317, r"warm p95 \| [\d.]+ ms \| (\d+) ms", "100"),
+]
+_LIST += _GATE
+FIGURES.update({f.id: f for f in _GATE})

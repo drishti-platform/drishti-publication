@@ -1,0 +1,125 @@
+{
+  "_copyright": "Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.",
+  "figures": [
+    {
+      "id": "F-BM-PIVOT-ROWS",
+      "display": "10,000,000",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 208,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-PIVOT-COLD",
+      "display": "941 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 222,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-PIVOT-WARM",
+      "display": "582 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 222,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-HEAP-CAP",
+      "display": "384 MB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 213,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-CHART-COLD",
+      "display": "612 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 223,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-CHART-WARM",
+      "display": "561 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 223,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-PEAK-RSS",
+      "display": "601 MB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 229,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-HEAP-USED",
+      "display": "327 MB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 229,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-MACHINE",
+      "display": "12 cores, 24 threads, 61 GB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": [
+        95,
+        96
+      ],
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GATE-COLD",
+      "display": "590 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 315,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GATE-COLD-BUDGET",
+      "display": "3,000 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 315,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GATE-P95",
+      "display": "18.1 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 317,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GATE-P95-BUDGET",
+      "display": "100 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 317,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    }
+  ]
+}
