@@ -395,3 +395,24 @@ _RA = [
 ]
 _LIST += _RA
 FIGURES.update({f.id: f for f in _RA})
+
+
+# --- Elements figures ----------------------------------------------------------------------------
+_EL_FAMS = [("Foundation", 7, 37), ("Chart", 6, 38), ("Data", 2, 39), ("Designer", 3, 40), ("Events", 5, 41), ("Graph", 2, 42),
+            ("Grid", 18, 43), ("Inputs", 6, 44), ("Linked", 4, 45), ("Maps", 1, 46), ("Modules", 1, 47), ("Tables", 1, 48),
+            ("Tree", 6, 49), ("Views", 11, 50)]
+_EL = [_f("F-EL-FAM-" + n.upper(), str(c), "EL", RD, ln, r"\| " + n + r" \| (\d+) \|", str(c)) for n, c, ln in _EL_FAMS]
+_EL += [
+    _f("F-EL-LAYERS", "7", "EL", RD, 33, r"libraries in (\d+) layers", "7"),
+    _f("F-EL-SHA", "384", "EL", RD, 93, r"SHA-(384) hash", "384"),
+    Figure(id="F-EL-SUM", display="73", kind="derived", derive=("custom", "el_sum"), expect="73", code="EL", path=RD, line=(37, 50),
+           how=("Libraries by family", "the fourteen family counts of the table added up", "the family counts", "Elements README, The libraries")),
+]
+_LIST += _EL
+FIGURES.update({f.id: f for f in _EL})
+
+
+@extra("el_sum")
+def _el_sum():
+    return sum(c for _, c, _ in _EL_FAMS) == 73 and all(_cap("F-EL-FAM-" + n.upper()) == c for n, c, _ in _EL_FAMS), \
+        "the family counts do not add up to 73"

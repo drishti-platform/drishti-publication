@@ -1,0 +1,177 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+"""Deck: Drishti Elements. Claims are Facts (checked at the product tags); figures come from the register."""
+import os
+import re
+
+from _shared import theme as T
+from _shared import sources as S
+from _shared.sources import Fact
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DECK = {
+    "title": "Drishti Elements",
+    "stem": "Drishti-Elements",
+    "subject": "Drishti Elements: plain JavaScript libraries for data-heavy screens",
+    "keywords": "Drishti; Elements; JavaScript; grid; charts; pivot; painter",
+    "date": "2026-12-13",
+    "date_text": "December 2026",
+    "audience_line": "For front-end developers",
+    "allowed_numbers": ["2026", "99", "260", "1250000", "340000", "560000"],  # the last four sit in the quick-start sample
+}
+
+R = "README.md"
+B = "docs/admin/BENCHMARK.md"
+FACTS = [
+    Fact("el-what", "EL", R, 20, "plain JavaScript libraries for data-heavy screens"),
+    Fact("el-plain", "EL", R, (21, 23), "No framework, no build step, no CDN, and no server needed"),
+    Fact("el-kernel", "EL", R, (21, 22), "A small kernel and independent libraries: a page loads only the ones it uses"),
+    Fact("el-server", "EL", R, (22, 23), "The server computes every figure; Elements draws it"),
+    Fact("el-contents", "EL", R, (20, 21), "a grid with a pivot, charts and maps"),
+    Fact("el-libs", "EL", R, 33, "73 libraries in 7 layers"),
+    Fact("el-layers", "EL", R, (54, 56), "A library requires only libraries of a lower layer"),
+    Fact("el-guard", "EL", R, (55, 56), "a guard in the gate holds both"),
+    Fact("el-each", "EL", R, (54, 55), "its own manifest"),
+    Fact("el-fam1", "EL", R, (37, 41), "| Foundation | 7 |"),
+    Fact("el-fam2", "EL", R, (42, 46), "| Grid | 18 |"),
+    Fact("el-fam3", "EL", R, (47, 50), "| Views | 11 |"),
+    Fact("el-names", "EL", R, (37, 50), "drishti-grid-view"),
+    Fact("el-quick", "EL", R, (63, 77), "Drishti.elements.load('drishti-grid-view')"),
+    Fact("el-quick2", "EL", R, (70, 72), "new grid.Grid(document.getElementById('grid')"),
+    Fact("el-painter", "EL", R, (20, 21), "whole screens painted from a ViewModel"),
+    Fact("el-fits", "EL", R, (120, 121), "Drishti Rachana paints its ViewModels with it, Drishti Rūpaka and the GenUI sample vendor it"),
+    Fact("el-console", "EL", R, 121, "Drishti serves its libraries to the console"),
+    Fact("bm-pivot-server", "FW", B, (347, 348), "in the console every total is the server's"),
+    Fact("bm-pivot-client", "FW", B, (347, 348), "The client-side pivot is for pages without a server"),
+    Fact("bm-grid", "FW", B, (328, 330), "One million synthetic rows of ten columns"),
+    Fact("bm-grid-frame", "FW", B, (344, 345), "A frame costs well under a millisecond"),
+    Fact("bm-grid-cmd", "FW", B, (326, 327), "without a browser"),
+    Fact("bm-machine", "FW", B, 91, "measured on one developer workstation"),
+    Fact("el-bench", "EL", R, 181, "the grid at 100,000 and 1,000,000 rows"),
+    Fact("el-rt", "EL", R, (84, 85), "built from a tag, offline and reproducible"),
+    Fact("el-rt2", "EL", R, (91, 93), "every file's bytes and SHA-384 hash"),
+    Fact("el-pack", "EL", R, (88, 88), "two files with exactly the libraries you pick"),
+    Fact("el-browsers", "EL", R, 116, "Chrome, Edge, Firefox and Safari"),
+    Fact("el-tt", "EL", "docs/USING.md", 318, "A guard test reads the sources: no sink without the policy, and no eval or new Function"),
+    Fact("el-rm-intro", "EL", "docs/ROADMAP.md", (16, 17), "Designed but not built"),
+    Fact("el-rm-1", "EL", "docs/ROADMAP.md", (21, 22), "Helpers for Python, Java and Node"),
+    Fact("el-rm-2", "EL", "docs/ROADMAP.md", (28, 30), "More patch operations on live frames"),
+    Fact("el-rm-3", "EL", "docs/ROADMAP.md", (34, 36), "Speed budgets"),
+    Fact("el-rm-4", "EL", "docs/ROADMAP.md", (40, 42), "belongs to the Sutra language"),
+    Fact("el-old", "EL", R, (57, 59), "The nine old library names"),
+    Fact("el-docs", "EL", R, (80, 80), "docs/USING.md"),
+    Fact("el-docs2", "EL", R, (98, 98), "the docs site"),
+    Fact("el-docs3", "EL", R, (175, 182), "docs/RECIPES.md"),
+]
+
+
+def _family_rows():
+    """Family names and the library names of each, read from the README table at the tag."""
+    text = S.git_show("EL", R).splitlines()
+    rows = []
+    for ln in text[36:50]:
+        m = re.match(r"\| (\w+) \| \d+ \| (.*) \|$", ln)
+        names = re.findall(r"`drishti-([a-z0-9-]+)`", m.group(2))
+        rows.append((m.group(1), names))
+    return rows
+
+
+def build(d):
+    d.title("Drishti Elements", "Plain JavaScript libraries for data-heavy screens", facts=["el-what"],
+            tagline="No framework, no build step, no CDN")
+    d.summary([
+        ("What it is", "A set of plain JavaScript libraries for data-heavy screens: a grid with a pivot, charts and maps, inputs and forms, linked and live views, and whole screens painted from a ViewModel."),
+        ("What is different", "No framework, no build step, no CDN. A small kernel and independent libraries: a page loads only the ones it uses."),
+        ("What is in it", "{fig:F-EL-LIBRARIES} libraries in {fig:F-EL-LAYERS} layers; a library requires only lower layers, and a guard holds it."),
+        ("How it ships", "As a release tree built from a tag, offline, with every file's bytes and hash listed."),
+        ("What is planned", "Helpers and a linter for the painter, more live-frame operations and speed budgets.", "PLANNED"),
+    ], ["el-plain", "el-libs", "el-layers", "el-rt", "el-rm-intro"],
+        "Five questions: what it is, what is different, what is in it, how it ships, what is planned.")
+    d.chapter_opener("01", "Why", "Why: screens that load only what they use, with no framework and no build step, and a server that computes every figure.")
+    d.bullets("No framework, no build step, no CDN", [
+        "A small kernel and independent libraries: a page loads only the ones it uses.",
+        "No framework, no build step, no CDN, and no server needed.",
+        "The libraries cover a grid with a pivot, charts and maps, inputs and forms, a data client, trees, graphs, events, linked and live views, and a designer kit."],
+        ["el-what", "el-kernel", "el-plain", "el-contents"])
+    d.chapter_opener("02", "How it works", "How it works: libraries in layers, the families, a grid in a few lines, the painter, and the server that computes.")
+    d.bullets("{fig:F-EL-LIBRARIES} libraries in {fig:F-EL-LAYERS} layers", [
+        "Each library is ES modules, with one entry, one bundled classic script, its own manifest, its own size budget and its own page in the API reference.",
+        "A library requires only libraries of a lower layer. A guard in the gate holds that rule.",
+        "Nothing reaches into another library's source.",
+        "A page loads only the libraries it names, and what those require."], ["el-libs", "el-each", "el-layers", "el-guard"])
+    pairs = [("Foundation", "Chart"), ("Data", "Designer"), ("Events", "Graph"), ("Grid", "Inputs"), ("Linked", "Maps"), ("Modules", "Tables"), ("Tree", "Views")]
+    rows = [[a, "{fig:F-EL-FAM-%s}" % a.upper(), b, "{fig:F-EL-FAM-%s}" % b.upper()] for a, b in pairs]
+    d.table_slide("The families", ["Family", "Libraries", "Family", "Libraries"], rows, [3.3, 2.75, 3.3, 2.78], ["el-fam1", "el-fam2", "el-fam3"], size=18,
+                  below="The family counts add up to {fig:F-EL-SUM}, the number of libraries.")
+    code = """<link rel="stylesheet" href="/vendor/drishti/css/drishti_tokens.css">
+<script src="/vendor/drishti/elements/drishti-kernel/drishti_kernel.js"></script>
+<div id="grid" style="height: 260px"></div>
+<script>
+  Drishti.elements.load('drishti-grid-view').then((grid) => {
+    new grid.Grid(document.getElementById('grid'), {
+      columns: [{ field: 'desk', header: 'Desk' },
+                { field: 'pnl', header: 'P&L', type: 'number', format: 'amount0' }],
+      rows: [{ desk: 'Rates', pnl: 1250000 }, { desk: 'Credit', pnl: -340000 },
+             { desk: 'FX', pnl: 560000 }],
+      getRowId: (r) => r.desk,
+    });
+  });
+</script>"""
+    d.code("A grid in a few lines", code, ["el-quick", "el-quick2"], size=14,
+           notes="The quick start for a plain HTML page: serve a copy of the release tree, then load the grid's look with the libraries it requires.")
+    d.flow("The painter: whole screens from a ViewModel", [
+        ("A ViewModel", "The finished description of a screen, built by a server or by Rachana."),
+        ("The painter", "Paints whole screens from it: grids, charts, maps, forms and live updates."),
+        ("Who uses it", "Rachana paints with it. Rūpaka and the GenUI sample vendor it. Drishti serves its libraries to the console."),
+    ], ["el-painter", "el-fits", "el-console"], box_h=2.9)
+    d.two_col("The server computes every figure; Elements draws it",
+              ("The rule", ["The server computes every figure; Elements draws it.", "In the console every total is the server's."]),
+              ("The one exception", ["The client-side pivot is for pages without a server."]),
+              ["el-server", "bm-pivot-server", "bm-pivot-client"])
+    d.chapter_opener("03", "Evidence", "Evidence: the grid engine at one million rows, measured without a browser.")
+    d.tiles("The grid engine at {fig:F-BM-GRID-ROWS} rows", [
+        ("synthetic rows in the page", "{fig:F-BM-GRID-ROWS}"),
+        ("scroll frame, median", "{fig:F-BM-GRID-FRAME-MED}"),
+        ("scroll frame, 99th percentile", "{fig:F-BM-GRID-FRAME-P99}"),
+        ("scroll frame, the worst one", "{fig:F-BM-GRID-FRAME-MAX}"),
+        ("sort by a number", "{fig:F-BM-GRID-SORT}"),
+        ("heap at the end", "{fig:F-BM-GRID-HEAP}"),
+    ], ["bm-grid", "bm-grid-frame", "bm-grid-cmd", "bm-machine", "el-bench"], cols=3,
+        caption=["Measured without a browser, on one workstation: the visible window at a random position and the text of every drawn cell. One run.",
+                 "A frame costs well under a millisecond."])
+    d.chapter_opener("04", "Operating it", "Operating it: the release tree, the policy for markup and browser support.")
+    d.bullets("The release tree", [
+        "The one form Elements is handed over in: built from a tag, offline and reproducible, as a folder and a zip.",
+        "It lists every file's bytes and SHA-{fig:F-EL-SHA} hash.",
+        "Or pack just the libraries you pick into two files.",
+        "A page may require Trusted Types: every place the libraries turn text into markup goes through one policy, and a guard test finds no sink without it and no eval.",
+        "Browsers: the current and previous major versions of Chrome, Edge, Firefox and Safari."],
+        ["el-rt", "el-rt2", "el-pack", "el-tt", "el-browsers"])
+    d.chapter_opener("05", "Roadmap", "Roadmap: designs for the painter that are not part of the release.")
+    s = d.content("What comes next", ["el-rm-intro", "el-rm-1", "el-rm-2", "el-rm-3", "el-rm-4", "el-old"])
+    d.rows_list(s, T.MARGIN, 1.9, 12.13, [
+        ("Producing a ViewModel", "Helpers for Python, Java and Node, a linter that explains a ViewModel's problems, a views playground and an upgrade tool between contract versions.", "PLANNED"),
+        ("The contract", "More patch operations on live frames, safety and size limits in the contract, and actions from a panel to the host.", "PLANNED"),
+        ("Handle and options", "More handle methods and options, and speed budgets for streaming in the browser.", "PLANNED"),
+    ], 1.0, name_w=2.9, size=16)
+    s.text(T.MARGIN, 5.1, 12.1, 1.3, ["Writing a few lines of Sutra for a live screen belongs to Rachana's roadmap.",
+                                       "Already done: the nine old library names are gone; a page names the libraries that replaced them."],
+           size=16, bullet=True, space_after=6, count_bullets=True, name="Roadmap notes")
+    d.chapter_opener("A", "Appendix", "Appendix: how the numbers were derived, the libraries by family, and related documents.")
+    d.derivation(extra_rows=[("Libraries {fig:F-EL-LIBRARIES}", "Counted, not derived: entries of the elements folder named drishti-, at the release tag",
+                              "the repository tree", "Elements README, The libraries"),
+                             ("Grid timings", "Measured, not derived: one run of the grid engine without a browser",
+                              "{fig:F-BM-GRID-ROWS} synthetic rows", "Benchmark document, the grid engine at one million rows")],
+                 facts=["el-libs", "bm-grid"])
+    fams = _family_rows()
+    merged = []
+    small = []
+    for n, names in fams:
+        if len(names) == 1:
+            small.append((n, names))
+        else:
+            merged.append((n, names))
+    merged.append(("Maps, Modules, Tables", [x for _, nm in small for x in nm]))
+    d.table_slide("The libraries by family (reference table)", ["Family", "Libraries (every name begins with drishti-)"],
+                  [[n, ", ".join(names)] for n, names in merged], [2.2, 9.93], ["el-names"], size=10)
+    d.related(["Using Elements: the widgets", "Views: the painter", "Events", "The libraries", "Design", "Recipes: how a host gets the libraries",
+               "The gallery: every component live"], ["el-docs", "el-docs2", "el-docs3"])

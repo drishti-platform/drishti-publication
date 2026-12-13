@@ -1,0 +1,224 @@
+{
+  "_copyright": "Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.",
+  "figures": [
+    {
+      "id": "F-EL-LIBRARIES",
+      "display": "73",
+      "source": "EL",
+      "path": "README.md",
+      "line": 33,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex+count"
+    },
+    {
+      "id": "F-EL-LAYERS",
+      "display": "7",
+      "source": "EL",
+      "path": "README.md",
+      "line": 33,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-FOUNDATION",
+      "display": "7",
+      "source": "EL",
+      "path": "README.md",
+      "line": 37,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-CHART",
+      "display": "6",
+      "source": "EL",
+      "path": "README.md",
+      "line": 38,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-DATA",
+      "display": "2",
+      "source": "EL",
+      "path": "README.md",
+      "line": 39,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-DESIGNER",
+      "display": "3",
+      "source": "EL",
+      "path": "README.md",
+      "line": 40,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-EVENTS",
+      "display": "5",
+      "source": "EL",
+      "path": "README.md",
+      "line": 41,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-GRAPH",
+      "display": "2",
+      "source": "EL",
+      "path": "README.md",
+      "line": 42,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-GRID",
+      "display": "18",
+      "source": "EL",
+      "path": "README.md",
+      "line": 43,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-INPUTS",
+      "display": "6",
+      "source": "EL",
+      "path": "README.md",
+      "line": 44,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-LINKED",
+      "display": "4",
+      "source": "EL",
+      "path": "README.md",
+      "line": 45,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-MAPS",
+      "display": "1",
+      "source": "EL",
+      "path": "README.md",
+      "line": 46,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-MODULES",
+      "display": "1",
+      "source": "EL",
+      "path": "README.md",
+      "line": 47,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-TABLES",
+      "display": "1",
+      "source": "EL",
+      "path": "README.md",
+      "line": 48,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-TREE",
+      "display": "6",
+      "source": "EL",
+      "path": "README.md",
+      "line": 49,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-FAM-VIEWS",
+      "display": "11",
+      "source": "EL",
+      "path": "README.md",
+      "line": 50,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-SUM",
+      "display": "73",
+      "source": "EL",
+      "path": "README.md",
+      "line": [
+        37,
+        50
+      ],
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "derived"
+    },
+    {
+      "id": "F-BM-GRID-ROWS",
+      "display": "1,000,000",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 324,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-FRAME-MED",
+      "display": "0.275 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 337,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-FRAME-P99",
+      "display": "0.642 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 337,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-FRAME-MAX",
+      "display": "3.563 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 337,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-SORT",
+      "display": "206.6 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 335,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-HEAP",
+      "display": "313 MB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 342,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-EL-SHA",
+      "display": "384",
+      "source": "EL",
+      "path": "README.md",
+      "line": 93,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex"
+    }
+  ]
+}
