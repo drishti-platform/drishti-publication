@@ -1,0 +1,314 @@
+{
+  "_copyright": "Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.",
+  "figures": [
+    {
+      "id": "F-EL-LIBRARIES",
+      "display": "73",
+      "source": "EL",
+      "path": "README.md",
+      "line": 33,
+      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "check": "regex+count"
+    },
+    {
+      "id": "F-LK-STORES",
+      "display": "three",
+      "source": "LK",
+      "path": "README.md",
+      "line": 30,
+      "blob": "2672603281490f39d3c38098c1d7092b65891069",
+      "check": "regex"
+    },
+    {
+      "id": "F-RA-MCP-TOOLS",
+      "display": "nine",
+      "source": "RA",
+      "path": "README.md",
+      "line": 53,
+      "blob": "237fbca7f4cb3541ab587fed829515fb44302bc3",
+      "check": "regex"
+    },
+    {
+      "id": "F-FW-LOC-PRODUCT",
+      "display": "731k lines",
+      "source": "FW",
+      "path": "README.md",
+      "line": 216,
+      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "check": "regex"
+    },
+    {
+      "id": "F-FW-LOC-TESTS",
+      "display": "281k lines",
+      "source": "FW",
+      "path": "README.md",
+      "line": 216,
+      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "check": "regex"
+    },
+    {
+      "id": "F-FW-TEST-SHARE",
+      "display": "38%",
+      "source": "FW",
+      "path": "README.md",
+      "line": 216,
+      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "check": "derived"
+    },
+    {
+      "id": "F-FW-LOC-DOCS",
+      "display": "213k lines",
+      "source": "FW",
+      "path": "README.md",
+      "line": 216,
+      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "check": "regex"
+    },
+    {
+      "id": "F-FW-TEST-FILES",
+      "display": "1,605",
+      "source": "FW",
+      "path": "README.md",
+      "line": 232,
+      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "check": "regex"
+    },
+    {
+      "id": "F-FW-ROUTES",
+      "display": "598",
+      "source": "FW",
+      "path": "README.md",
+      "line": 224,
+      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "check": "regex"
+    },
+    {
+      "id": "F-FW-REST",
+      "display": "702",
+      "source": "FW",
+      "path": "README.md",
+      "line": 225,
+      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "check": "regex"
+    },
+    {
+      "id": "F-FW-PLUGINS",
+      "display": "13",
+      "source": "FW",
+      "path": "README.md",
+      "line": 229,
+      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "check": "regex"
+    },
+    {
+      "id": "F-FW-BUILTIN",
+      "display": "9",
+      "source": "FW",
+      "path": "README.md",
+      "line": 229,
+      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-PIVOT-ROWS",
+      "display": "10,000,000",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 208,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-PIVOT-COLD",
+      "display": "941 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 222,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-PIVOT-WARM",
+      "display": "582 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 222,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-HEAP-CAP",
+      "display": "384 MB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 213,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-CHART-COLD",
+      "display": "612 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 223,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-CHART-WARM",
+      "display": "561 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 223,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-PEAK-RSS",
+      "display": "601 MB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 229,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-HEAP-USED",
+      "display": "327 MB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 229,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-MACHINE",
+      "display": "12 cores, 24 threads, 61 GB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": [
+        95,
+        96
+      ],
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-ROWS",
+      "display": "1,000,000",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 324,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-FRAME-MED",
+      "display": "0.275 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 337,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-FRAME-P99",
+      "display": "0.642 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 337,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-FRAME-MAX",
+      "display": "3.563 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 337,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-SORT",
+      "display": "206.6 ms",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 335,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-GRID-HEAP",
+      "display": "313 MB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 342,
+      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-BANK",
+      "display": "112,041,646",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 247,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-TRADES",
+      "display": "9,572",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 252,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-POSITIONS",
+      "display": "7,993",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 252,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-GN-SHOWCASE",
+      "display": "200,000",
+      "source": "GN",
+      "path": "docs/guide.md",
+      "line": 52,
+      "blob": "fba9b36e9e7f39414554420c3151b87153fe99a2",
+      "check": "regex"
+    },
+    {
+      "id": "F-RA-CONF-AREAS",
+      "display": "thirteen",
+      "source": "RA",
+      "path": "README.md",
+      "line": 48,
+      "blob": "237fbca7f4cb3541ab587fed829515fb44302bc3",
+      "check": "regex+count"
+    },
+    {
+      "id": "F-API-LAWS",
+      "display": "sixteen",
+      "source": "API",
+      "path": "README.md",
+      "line": 61,
+      "blob": "dbf4a79ca0a9b2d1197bf075d96d3204204734d6",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-MACHINES",
+      "display": "three",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 552,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    }
+  ]
+}
