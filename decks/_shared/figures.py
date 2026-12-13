@@ -538,3 +538,6 @@ _MA = [
 ]
 _LIST += _MA
 FIGURES.update({f.id: f for f in _MA})
+_SML = [_f("F-SM-LOSSES", "100, 90, 80, 70, 60 and 50", "BK", VG, 3431, r"six worst losses are (100, 90, 80, 70, 60 and 50)", "100 90 80 70 60 and 50")]
+_LIST += _SML
+FIGURES.update({f.id: f for f in _SML})
