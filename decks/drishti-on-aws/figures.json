@@ -1,0 +1,293 @@
+{
+  "_copyright": "Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.",
+  "figures": [
+    {
+      "id": "F-AWS-DATA",
+      "display": "200 TB",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1604,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-COST-S3",
+      "display": "USD 1,400",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1330,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-COST-EFS",
+      "display": "USD 60,000",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1330,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-COST-S3-ALL",
+      "display": "USD 4,600",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1330,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-COST-EFS-IA",
+      "display": "USD 3,200",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1330,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-RATE-W",
+      "display": "3,500",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1331,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-RATE-R",
+      "display": "5,500",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1331,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-READ",
+      "display": "10 to 30 ms",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1332,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-NONCURRENT",
+      "display": "14 days",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1420,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-LANDING",
+      "display": "30 days",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1421,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-LOGS",
+      "display": "400 days",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1422,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-LK-STORES",
+      "display": "three",
+      "source": "LK",
+      "path": "README.md",
+      "line": 30,
+      "blob": "2672603281490f39d3c38098c1d7092b65891069",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-KEEP",
+      "display": "1,800",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1512,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-VACUUM",
+      "display": "168 hours",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1513,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-TIER-DAYS",
+      "display": "90 days",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1518,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-SETTLE",
+      "display": "5 s",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 858,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-FARGATE-STOP",
+      "display": "120 s",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1277,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-MACHINES",
+      "display": "three",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 552,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-BACKUP-D",
+      "display": "35 days",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1261,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-BACKUP-M",
+      "display": "13 months",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1261,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-REQ",
+      "display": "USD 500 to 700",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1608,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-FARGATE",
+      "display": "USD 650 to 750",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1609,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-LOADER-COST",
+      "display": "USD 50 to 150",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1609,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-EFS-MONTH",
+      "display": "USD 300",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1609,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-OTHER-COST",
+      "display": "USD 200 to 400",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1610,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-DAILY",
+      "display": "113 GB",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1604,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-FILES-DAY",
+      "display": "350",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1605,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-FILES-LIVE",
+      "display": "620,000",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1605,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-TASKS",
+      "display": "3 to 6",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1606,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-TASK-SIZE",
+      "display": "6 vCPU and 16 GB",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1606,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-LOADER-SIZE",
+      "display": "4 vCPU and 30 GB",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1607,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "regex"
+    },
+    {
+      "id": "F-AWS-DAYS",
+      "display": "1,764",
+      "source": "FW",
+      "path": "docs/guides/CLUSTER_GUIDE.md",
+      "line": 1604,
+      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "check": "derived"
+    }
+  ]
+}

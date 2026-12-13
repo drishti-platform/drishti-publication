@@ -328,3 +328,56 @@ def _gap_pct():
 @extra("mem")
 def _mem():
     return round((_cap("F-MEM-A") + _cap("F-MEM-B")) / 2, 2) == 0.72, "the mean is not 0.72"
+
+
+# --- Drishti on AWS figures (cluster guide) -----------------------------------------------------
+def _a(id, display, line, pattern, expect, **kw):
+    return _f(id, display, "FW", CG, line, pattern, expect, **kw)
+
+
+_COST = ("Monthly cost and sizing", "estimates as the cluster guide states them: list prices, one Region, for {fig:F-AWS-DATA} of Parquet "
+         "kept seven years; the guide says to price your own sizing", "{fig:F-AWS-DATA}", "Cluster guide, sizing and cost")
+_NOHOW = ("Monthly cost and sizing", "", "", "")
+_LIST2 = [
+    _a("F-AWS-COST-S3", "USD 1,400", 1330, r"about USD ([\d,]+) tiered", "1400", estimate=True, how=_COST),
+    _a("F-AWS-COST-S3-ALL", "USD 4,600", 1330, r"; ([\d,]+) all Standard", "4600", estimate=True, how=_NOHOW),
+    _a("F-AWS-COST-EFS", "USD 60,000", 1330, r"USD ([\d,]+) in Standard", "60000", estimate=True, how=_NOHOW),
+    _a("F-AWS-COST-EFS-IA", "USD 3,200", 1330, r"; ([\d,]+) in IA", "3200", estimate=True, how=_NOHOW),
+    _a("F-AWS-REQ", "USD 500 to 700", 1608, r"requests USD (500–700)", "500–700", estimate=True, how=_NOHOW),
+    _a("F-AWS-FARGATE", "USD 650 to 750", 1609, r"three Fargate nodes USD (650–750)", "650–750", estimate=True, how=_NOHOW),
+    _a("F-AWS-LOADER-COST", "USD 50 to 150", 1609, r"loader and maintenance USD (50–150)", "50–150", estimate=True, how=_NOHOW),
+    _a("F-AWS-EFS-MONTH", "USD 300", 1609, r"about USD (300) plus throughput", "300", estimate=True, how=_NOHOW),
+    _a("F-AWS-OTHER-COST", "USD 200 to 400", 1610, r"balancer USD (200–400)", "200–400", estimate=True, how=_NOHOW),
+    _a("F-AWS-DATA", "200 TB", 1604, r"(\d+) TB of Parquet kept seven years", "200", estimate=True,
+       how=("Data volume", "the daily volume times the business days of seven years comes to about this total, within one percent of the guide's own",
+            "{fig:F-AWS-DAILY} and {fig:F-AWS-DAYS} business days", "Cluster guide, sizing")),
+    _a("F-AWS-DAILY", "113 GB", 1604, r"about (\d+) GB of Parquet a business day", "113"),
+    _a("F-AWS-FILES-DAY", "350", 1605, r"about (\d+) files a day", "350"),
+    _a("F-AWS-FILES-LIVE", "620,000", 1605, r"about ([\d,]+) live files", "620000"),
+    _a("F-AWS-DAYS", "1,764", 1604, "", "1764", kind="derived", derive=("custom", "aws_days"),
+       how=("Business days", "seven years of business days; times the daily volume it reproduces the guide's total to within one percent",
+            "{fig:F-AWS-DAILY}", "Cluster guide, sizing")),
+    _a("F-AWS-TASKS", "3 to 6", 1606, r"(3 to 6) server tasks", "3 to 6"),
+    _a("F-AWS-TASK-SIZE", "6 vCPU and 16 GB", 1606, r"\((6 vCPU, 16 GB) with the console", "6 vcpu 16 gb"),
+    _a("F-AWS-LOADER-SIZE", "4 vCPU and 30 GB", 1607, r"\((4 vCPU, 30 GB),", "4 vcpu 30 gb"),
+    _a("F-AWS-RATE-W", "3,500", 1331, r"at least ([\d,]+) writes", "3500"),
+    _a("F-AWS-RATE-R", "5,500", 1331, r"and ([\d,]+) reads a second", "5500"),
+    _a("F-AWS-READ", "10 to 30 ms", 1332, r"(10–30) ms to the first byte", "10–30"),
+    _a("F-AWS-NONCURRENT", "14 days", 1420, r"expire after (14) days", "14"),
+    _a("F-AWS-LANDING", "30 days", 1421, r"dumps expire after (30) days", "30"),
+    _a("F-AWS-LOGS", "400 days", 1422, r"expire after (400) days", "400"),
+    _a("F-AWS-KEEP", "1,800", 1512, r"LAKE_KEEP_BUSINESS_DAYS \((\d+),", "1800"),
+    _a("F-AWS-VACUUM", "168 hours", 1513, r"LAKE_VACUUM_HOURS \((\d+);", "168"),
+    _a("F-AWS-TIER-DAYS", "90 days", 1518, r"S3 Standard up to (90) days", "90"),
+    _a("F-AWS-BACKUP-D", "35 days", 1261, r"kept (35) days", "35"),
+    _a("F-AWS-BACKUP-M", "13 months", 1261, r"monthly kept (13) months", "13"),
+    _a("F-AWS-SETTLE", "5 s", 858, r"settle-seconds, (5) s", "5"),
+    _a("F-AWS-FARGATE-STOP", "120 s", 1277, r"at most (120) s", "120"),
+]
+_LIST += _LIST2
+FIGURES.update({f.id: f for f in _LIST2})
+
+
+@extra("aws_days")
+def _aws_days():
+    return abs(113 * 1764 - 200000) / 200000 < 0.01, "113 GB times 1,764 days is not within one percent of 200 TB"
