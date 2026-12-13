@@ -258,5 +258,3 @@ Gen AI gave us a model that can write anything. Gen UI, as I would like it to wo
 - Dibia, V. **LIDA: A Tool for Automatic Generation of Grammar-Agnostic Visualizations and Infographics using Large Language Models.** ACL 2023 (System Demonstrations).
 - **Adaptive Cards**, Microsoft. https://adaptivecards.io
 - **Model Context Protocol.** https://modelcontextprotocol.io
-
-*Reference details are given from memory of the published works; please verify titles, years and author lists before quoting them.*
