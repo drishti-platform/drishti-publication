@@ -18,7 +18,7 @@ RELEASE_PATTERNS = [
     re.compile(r"\bv\d+\.\d+"),
     re.compile(r"(Rachana|Elements|Lake|API|Risk|Banking|R[uū]paka|Genomics|Tools|AI|Math|sample|kit|level|contract|release)\s+v?\d+(\.\d+)+"),
 ]
-NUM_TOKEN = re.compile(r"(?<![A-Za-z\d.,])\d[\d,]*(?:\.\d+)?%?")
+NUM_TOKEN = re.compile(r"(?<![A-Za-z\d.,])\d(?:[\d,]*\d)?(?:\.\d+)?%?")
 
 TITLE_MAX = 90
 BULLETS_MAX = 6

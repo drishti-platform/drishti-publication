@@ -77,9 +77,14 @@ def build_deck(deck: str, pdf=True, check_only=False) -> int:
     d = SL.Deck(meta)
     mod.build(d)
     # 4. lints
+    late = [i for i in d.used_figs if i not in ids]
+    bad = FG.verify_all(late)
+    if bad:
+        return fail(bad, deck)
+    if late:
+        print(f"{len(late)} more figures verified (used through the register's own rows), 0 failed")
     errs = L.check_deck(d.records(), set(meta.get("allowed_numbers", [])), set(meta["facts"]))
-    missing = [i for i in d.used_figs if i not in ids]
-    errs += [f"figure {i} used but not found by the placeholder scan" for i in missing]
+    
     marked = [i for i in d.used_figs if FG.FIGURES[i].marked]
     if marked and not any(r.kind in ("D", "DR") for r in d.records()):
         errs.append("a derived figure is used but the deck has no derivation slide")

@@ -17,7 +17,7 @@ from . import lint as L
 from . import theme as T
 
 ASSETS = os.path.join(os.path.dirname(__file__), "assets")
-MARKERS = ["†", "‡", "§", "¶"]
+MARKER = "\u2020"   # one dagger marks every derived or estimated figure; the appendix shows how
 FIG_RX = re.compile(r"\{fig:([A-Z0-9-]+)\}")
 BOLD_RX = re.compile(r"\*\*(.+?)\*\*")
 
@@ -220,9 +220,8 @@ class Deck:
             rec.fig_tokens.extend(f.tokens())
             out = f.display
             if f.marked:
-                if f.id not in self.markers:
-                    self.markers[f.id] = MARKERS[len(self.markers)]
-                out += self.markers[f.id]
+                self.markers.setdefault(f.id, MARKER)
+                out += MARKER
             return out
         return FIG_RX.sub(sub, text)
 
@@ -362,7 +361,7 @@ class Deck:
             s.text(T.MARGIN, 1.85 + rows * (tile_h + gap) + 0.05, 12.1, 1.2, caption, size=T.PT_BODY, name="Caption", space_after=4)
         return s
 
-    def image_side(self, title, path, alt, caption, side, facts, notes="", img_w=7.3):
+    def image_side(self, title, path, alt, caption, side, facts, notes="", img_w=7.3, side_size=T.PT_BODY):
         """Picture on the left with a caption; text on the right (list of paragraphs, bullets)."""
         from PIL import Image
         s = self._frame(title, "C", facts, notes)
@@ -375,7 +374,7 @@ class Deck:
         s.box(T.MARGIN, 1.85, img_w, h, None, name="Screenshot frame", line=T.RULE)
         s.text(T.MARGIN, 1.85 + h + 0.08, img_w, 0.6, caption, size=12, color=T.GREY, name="Caption")
         x = T.MARGIN + img_w + 0.4
-        s.text(x, 1.85, 12.73 - x, 4.7, side, size=T.PT_BODY, bullet=True, space_after=8, count_bullets=True, name="Side text")
+        s.text(x, 1.85, 12.73 - x, 4.7, side, size=side_size, bullet=True, space_after=8, count_bullets=True, name="Side text")
         return s
 
     def rows_list(self, s, x, y, w, rows, row_h, name_w=1.75, size=12):
@@ -405,12 +404,52 @@ class Deck:
         s.text(x, 4.2, 4.8, 2.3, decks, size=12, bullet=True, space_after=2, name="Decks")
         return s
 
+    def code(self, title, code_text, facts, notes="", side=None, code_w=7.2, size=16):
+        """A code or formula block (Courier New) on a light panel, with optional bullets beside it."""
+        s = self._frame(title, "C", facts, notes)
+        w = code_w if side else 12.13
+        ph = min(4.6, len(code_text.split("\n")) * size * 1.5 / 72 + 0.5)
+        s.box(T.MARGIN, 1.85, w, ph, tint(self.colour, 0.95), name="Code panel", rounded=True, line=T.RULE)
+        s.text(T.MARGIN + 0.15, 1.95, w - 0.3, 4.4, code_text.split("\n"), size=size, font=T.FONT_CODE, space_after=2, name="Code")
+        if side:
+            x = T.MARGIN + w + 0.35
+            s.text(x, 1.85, 12.73 - x, 4.7, side, size=T.PT_BODY_MIN, bullet=True, space_after=8, count_bullets=True, name="Side text")
+        return s
+
+    def table_slide(self, title, header, rows, col_w, facts, notes="", size=T.PT_TABLE + 2, below=None):
+        s = self._frame(title, "C", facts, notes)
+        s.table(T.MARGIN, 1.85, sum(col_w), header, rows, col_w, size=size, max_h=4.6)
+        if below:
+            s.text(T.MARGIN, 6.0, 12.1, 0.6, below, size=T.PT_BODY_MIN, name="Table note")
+        return s
+
+    def derivation(self, extra_rows=(), facts=(), notes=""):
+        """'How the numbers were derived': one row per derived or estimated figure used so far, plus extra rows."""
+        s = self._frame("How the numbers were derived", "D", facts, notes)
+        groups = {}
+        for fid in list(self.used_figs):
+            f = FG.FIGURES[fid]
+            if f.marked and f.how:
+                g = groups.setdefault(f.how[0], {"figs": [], "how": f.how})
+                g["figs"].append(fid)
+                if f.how[1]:
+                    g["how"] = f.how
+        rows = [[name + " " + " ".join("{fig:%s}" % i for i in g["figs"]), g["how"][1], g["how"][2], g["how"][3]] for name, g in groups.items()]
+        rows += [list(r) for r in extra_rows]
+        s.table(T.MARGIN, 1.8, 12.13, ["Figure", "Formula", "Inputs", "Source"], rows, [2.6, 5.4, 2.4, 1.73], size=10, max_h=4.75)
+        return s
+
+    def related(self, items, facts=(), notes=""):
+        s = self._frame("Related documents", "R", facts, notes)
+        s.text(T.MARGIN, 1.85, 12.1, 4.7, items, size=T.PT_BODY, bullet=True, space_after=6, name="Documents")
+        return s
+
     # -- finish ---------------------------------------------------------------------------
     def footnotes(self, s):
         """Add the footnote line for the derived figures the slide shows (10 pt, above the footer)."""
         marks = [(self.markers[i], i) for i in dict.fromkeys(s.rec.figs) if i in self.markers]
         if marks:
-            kinds = "; ".join(f"{m} derived from other figures, see the appendix" for m, _ in marks[:1])
+            kinds = MARKER + "  derived or estimated; the appendix shows how"
             s.text(T.MARGIN, 6.62, 12.1, 0.3, kinds, size=T.PT_FOOTNOTE, color=T.GREY, name="Footnote", footer=True)
 
     def finalize(self):

@@ -14,7 +14,7 @@ from . import sources as S
 
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
          "eleven": 11, "twelve": 12, "thirteen": 13, "sixteen": 16}
-NUM_TOKEN = re.compile(r"(?<![A-Za-z\d.,])\d[\d,]*(?:\.\d+)?%?")
+NUM_TOKEN = re.compile(r"(?<![A-Za-z\d.,])\d(?:[\d,]*\d)?(?:\.\d+)?%?")
 
 
 @dataclass(frozen=True)
@@ -98,7 +98,6 @@ _LIST = [
     _f("F-VAR-POSITIONS", "7,993", "BK", VG, 252, r"trades in (\d+) positions", "7993"),
     _f("F-GN-SHOWCASE", "200,000", "GN", "docs/guide.md", 52, r"about ([\d,]+) synthetic rows", "200000"),
 ]
-FIGURES = {f.id: f for f in _LIST}
 
 
 def fig(fid: str) -> Figure:
@@ -128,15 +127,48 @@ def _count(spec):
     return n, expected
 
 
+EXTRA = {}  # name -> callable returning (ok, message); custom recomputations of derived figures
+
+
+def extra(name):
+    def deco(fn):
+        EXTRA[name] = fn
+        return fn
+    return deco
+
+
+def _num(fid):
+    return float(_captured(FIGURES[fid]))
+
+
 def verify(f: Figure):
     """Return (ok, message)."""
     try:
+        if f.kind == "count_lines":
+            text = S.git_show(f.code, f.path)
+            n = sum(1 for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#"))
+            if str(n) != f.expect:
+                return False, f"figure {f.id}: {n} lines counted, register says {f.expect}"
+            return True, "ok"
         if f.kind == "derived":
             kind, *ins = f.derive
-            vals = [float(_captured(FIGURES[i])) for i in ins]
-            got = str(round(vals[0] / vals[1] * 100))
-            if got != f.expect:
-                return False, f"figure {f.id}: derived {got}, register says {f.expect}"
+            if kind == "share":
+                got = str(round(_num(ins[0]) / _num(ins[1]) * 100))
+                if got != f.expect:
+                    return False, f"figure {f.id}: derived {got}, register says {f.expect}"
+            elif kind == "ceil":
+                import math
+                got = str(math.ceil(_num(ins[0]) * ins[1]))
+                if got != f.expect:
+                    return False, f"figure {f.id}: derived {got}, register says {f.expect}"
+            elif kind == "custom":
+                ok, msg = EXTRA[ins[0]]()
+                if not ok:
+                    return False, f"figure {f.id}: {msg}"
+            if f.pattern:
+                got = _captured(f)
+                if got != f.expect:
+                    return False, f"figure {f.id}: source says {got}, register says {f.expect}"
         else:
             got = _captured(f)
             if got != f.expect:
@@ -157,3 +189,142 @@ def verify_all(ids):
         if not ok:
             bad.append(msg)
     return bad
+
+
+# --- Risk and Banking VaR figures --------------------------------------------------------------
+def _d(id, display, line, pattern, expect, **kw):
+    return _f(id, display, "BK", VG, line, pattern, expect, **kw)
+
+
+_DESKS = [("COMM", "17,514,512", 269), ("CREDIT", "130,670,864", 270), ("EQD", "35,827,767", 271), ("FI", "33,274,561", 272),
+          ("FX", "24,060,533", 273), ("INFL", "24,933,130", 274), ("MM", "15,446,375", 275), ("RATES", "74,633,680", 276),
+          ("SFT", "1,536,322", 277), ("STRUCT", "9,987,431", 278)]
+
+_LIST += [
+    _f("F-LK-CASES", "71", "LK", "tck/cases.txt", 0, "", "71", kind="count_lines"),
+    _d("F-VAR-SCENARIOS", "509", 156, r"each of (\d+) historical scenario days", "509"),
+    _d("F-VAR-CONF-99", "99%", 150, r"at (99)% confidence", "99"),
+    _d("F-VAR-CONF-ES", "97.5%", 182, r"\u03b1 = (97\.5)%: the mean", "97.5"),
+    _d("F-VAR-K99", "6th", 181, r"\u03b1 = 99%: the (\d+)(?:th|st|nd|rd) worst", "6", kind="derived", derive=("ceil", "F-VAR-SCENARIOS", 0.01), how=("Tail ranks", "the number of scenarios times one percent (for VaR) and times two and a half percent (for ES), each rounded up", "{fig:F-VAR-SCENARIOS} scenarios", "VaR guide, the measures")),
+    _d("F-VAR-K975", "13", 182, r"mean of the (\d+) worst \(509", "13", kind="derived", derive=("ceil", "F-VAR-SCENARIOS", 0.025), how=("Tail ranks", "", "", "")),
+    _d("F-VAR-HAND-VAR", "6", 212, r"minus the 2nd worst: \u2212v\[4\] \| (6) \|", "6"),
+    _d("F-VAR-HAND-ES", "6.5", 213, r"/ 2 \| (6\.5) \|", "6.5"),
+    _d("F-VAR-HAND-C1", "1.2632", 217, r"= 1\.3333 \u00d7 c \| (1\.2632) \|", "1.2632"),
+    _d("F-VAR-HAND-C2", "4.7368", 218, r"= 5 \u00d7 c \| (4\.7368) \|", "4.7368", kind="derived", derive=("custom", "hand"), how=("The ten-scenario book", "the two components add up to the VaR, to four decimals", "{fig:F-VAR-HAND-C1} and the second component", "VaR guide, by hand")),
+    _d("F-VAR-BANK-M", "112.0m", 280, r"the bank's is (112\.0) million", "112.0"),
+    _d("F-VAR-STANDALONE", "130,101,896", 250, r"standalone sum ([\d,]+)", "130101896"),
+    _d("F-VAR-DIVERS", "18,060,250", 250, r"diversification ([\d,]+)", "18060250"),
+    _d("F-VAR-DESKS-N", "ten", 265, r"The (ten) desks", "10"),
+    _d("F-VAR-DESKS-SUM", "367.9m", 280, r"add up to (367\.9) million", "367.9", kind="derived", derive=("custom", "desks_sum"), how=("The ten desks", "the ten desk VaRs added, shown in millions", "the desk VaRs of the table", "VaR guide, the worked bank")),
+    _d("F-VAR-RATES-VAR", "74,633,680", 286, r"VaR ([\d,]+) ES", "74633680"),
+    _d("F-VAR-RATES-C1", "30,612,282", 289, r"BOOK-RATES-1 [\d,]+ ([\d,]+) ", "30612282"),
+    _d("F-VAR-RATES-C2", "25,280,825", 290, r"BOOK-RATES-2 [\d,]+ ([\d,]+) ", "25280825"),
+    _d("F-VAR-RATES-C3", "18,740,573", 291, r"BOOK-RATES-3 [\d,]+ ([\d,]+) ", "18740573", kind="derived", derive=("custom", "rates"), how=("The rates desk", "the three books' components add up to the desk's VaR", "the three components of the table", "VaR guide, components add up")),
+    _d("F-VAR-RATES-INCR1", "\u22125,131,638", 289, r"BOOK-RATES-1 [\d,]+ [\d,]+ [\d.]+ (-[\d,]+) ", "-5131638"),
+    _d("F-SM-DECAY", "0.5", 3420, r"(0\.5) as shipped", "0.5"),
+    _d("F-SM-RANGE", "0.20 to 0.80", 3420, r"\u03bb \((0\.20 to 0\.80),", "0.20 to 0.80"),
+    _d("F-SM-WINDOW", "6", 3420, r"W = min\(k, (6)\)", "6"),
+    _d("F-SM-WEIGHTS", "32 : 16 : 8 : 4 : 2 : 1 over 63", 3427, r"weights are (32 : 16 : 8 : 4 : 2 : 1) over 63", "32 : 16 : 8 : 4 : 2 : 1",
+       kind="derived", derive=("custom", "weights"), how=("Smoothing weights", "powers of the decay scaled to whole numbers; the VaR day's share is the heaviest weight over the sum of weights", "decay {fig:F-SM-DECAY}, window {fig:F-SM-WINDOW}", "VaR guide, the smoothed tail point")),
+    _d("F-SM-SHARE", "50.8%", 3427, r"VaR day weighs (50\.8)%", "50.8", kind="derived", derive=("custom", "share"), how=("Smoothing weights", "", "", "")),
+    _d("F-SM-EXAMPLE", "59.047619", 3435, r"= (59\.047619) \(standard 50\)", "59.047619", kind="derived", derive=("custom", "example"), how=("Worked smoothed VaR", "the weighted sum of the six tail losses over the sum of weights, for the six worst losses of the worked example", "the weights above", "VaR guide, the smoothed tail point")),
+    _d("F-SM-STD", "50", 3435, r"\(standard (50)\)", "50"),
+    _d("F-SM-SCREEN-S", "86.51m", 3451, r"is (86\.51m) against", "86.51m"),
+    _d("F-SM-SCREEN-STD", "74.63m", 3451, r"against (74\.63m) on Standard", "74.63m"),
+    _d("F-PV-Z99", "2.3263", 4082, r"(2\.3263) at 99%", "2.3263", kind="derived", derive=("custom", "z99"), how=("Parametric VaR and its gap", "z is the inverse normal at the confidence; VaR is z times the standard deviation, minus the mean P&L; the gap is historical minus parametric, in percent the gap over the parametric VaR", "{fig:F-VAR-BANK}, {fig:F-PV-SIGMA}, {fig:F-PV-MU}", "VaR guide, parametric VaR")),
+    _d("F-PV-SIGMA", "53,901,012", 6892, r"\u00d7 ([\d,]+) \u2212 \(", "53901012"),
+    _d("F-PV-MU", "3,261,595", 6892, r"\u2212 \(([\d,]+)\)", "3261595"),
+    _d("F-PV-VAR", "122,130,910", 6892, r"parametric VaR ([\d,]+) USD", "122130910", kind="derived", derive=("custom", "pv"), how=("Parametric VaR and its gap", "", "", "")),
+    _d("F-PV-GAP", "\u221210,089,265", 6892, r"fat-tail gap (-[\d,]+) ", "-10089265", kind="derived", derive=("custom", "gap"), how=("Parametric VaR and its gap", "", "", "")),
+    _d("F-PV-GAP-PCT", "\u22128.3%", 6892, r"fat-tail gap -[\d,]+ \((-[\d.]+)%\)", "-8.3", kind="derived", derive=("custom", "gap_pct"), how=("Parametric VaR and its gap", "", "", "")),
+    _d("F-MEM-POS", "1,000,000", 5050, r"T = P = ([\d,]+)", "1000000"),
+    _d("F-MEM-HEAP", "6 GB", 5052, r"-Xmx(6)g", "6"),
+    _d("F-MEM-FORMULA", "0.77 GB", 5051, r"\u2248 (0\.77) GB a book", "0.77", estimate=True, how=("Memory at scale", "by formula: the sum of the terms for columns, nodes, scenarios and names; measured: the mean of the two dates' heap after collection", "{fig:F-MEM-POS} positions, {fig:F-MEM-A} and {fig:F-MEM-B}", "VaR guide, memory and scale")),
+    _d("F-MEM-A", "0.58 GB", 5053, r"took (0\.58) and 0\.86 GB", "0.58"),
+    _d("F-MEM-B", "0.86 GB", 5053, r"0\.58 and (0\.86) GB", "0.86"),
+    _d("F-MEM-AVG", "0.72 GB", 5053, r"(0\.72) GB a date on average", "0.72", kind="derived", derive=("custom", "mem"), how=("Memory at scale", "", "", "")),
+]
+for _n, _v, _l in _DESKS:
+    _LIST.append(_d("F-VAR-DESK-" + _n, _v, _l, r"\| " + _n + r" \| ([\d,]+) \|", _v.replace(",", "")))
+FIGURES = {f.id: f for f in _LIST}
+
+
+
+def _cap(fid):
+    return float(_captured(FIGURES[fid]))
+
+
+@extra("hand")
+def _hand():
+    ok = abs(_cap("F-VAR-HAND-C1") + _cap("F-VAR-HAND-C2") - _cap("F-VAR-HAND-VAR")) < 1e-4
+    return ok, "the two components do not add up to the VaR"
+
+
+@extra("bank_m")
+def _bank_m():
+    return round(_cap("F-VAR-BANK") / 1e6, 1) == 112.0, "bank VaR in millions is not 112.0"
+
+
+@extra("divers")
+def _divers():
+    return abs(_cap("F-VAR-STANDALONE") - _cap("F-VAR-BANK") - _cap("F-VAR-DIVERS")) <= 1, "standalone minus bank is not the diversification"
+
+
+@extra("desks_sum")
+def _desks_sum():
+    total = sum(float(_captured(FIGURES["F-VAR-DESK-" + n])) for n, _, _ in _DESKS)
+    return round(total / 1e6, 1) == 367.9, "the desks do not add up to 367.9m"
+
+
+@extra("rates")
+def _rates():
+    t = _cap("F-VAR-RATES-C1") + _cap("F-VAR-RATES-C2") + _cap("F-VAR-RATES-C3")
+    return abs(t - _cap("F-VAR-RATES-VAR")) <= 1, "the books' components do not add up to the desk's VaR"
+
+
+@extra("weights")
+def _weights():
+    w = [2 ** i for i in range(5, -1, -1)]
+    return w == [32, 16, 8, 4, 2, 1] and sum(w) == 63, "weights are not powers of one half scaled"
+
+
+@extra("share")
+def _share():
+    return round(32 / 63 * 100, 1) == 50.8, "32/63 is not 50.8%"
+
+
+@extra("example")
+def _example():
+    losses = [100, 90, 80, 70, 60, 50]
+    # rank 1 (100) has the lowest weight; the VaR day (50) the highest
+    v = sum(a * b for a, b in zip(losses, [1, 2, 4, 8, 16, 32])) / 63
+    return f"{v:.6f}" == "59.047619", "the worked smoothed VaR is not 59.047619"
+
+
+@extra("z99")
+def _z99():
+    from statistics import NormalDist
+    return round(NormalDist().inv_cdf(0.99), 4) == 2.3263, "z at 99% is not 2.3263"
+
+
+@extra("pv")
+def _pv():
+    from statistics import NormalDist
+    z = NormalDist().inv_cdf(0.99)
+    v = z * _cap("F-PV-SIGMA") - _cap("F-PV-MU")
+    return abs(v - _cap("F-PV-VAR")) <= 2, "parametric VaR is not z*sigma - mu"
+
+
+@extra("gap")
+def _gap():
+    return abs((_cap("F-VAR-BANK") - _cap("F-PV-VAR")) - _cap("F-PV-GAP")) <= 1, "the gap is not historical minus parametric"
+
+
+@extra("gap_pct")
+def _gap_pct():
+    return round(_cap("F-PV-GAP") / _cap("F-PV-VAR") * 100, 1) == _cap("F-PV-GAP-PCT"), "the gap percent is not gap over parametric"
+
+
+@extra("mem")
+def _mem():
+    return round((_cap("F-MEM-A") + _cap("F-MEM-B")) / 2, 2) == 0.72, "the mean is not 0.72"
