@@ -64,6 +64,8 @@ FACTS = [
     Fact("vg-sm-refuse", "BK", V, (3446, 3447), "A decay outside 0.20 to 0.80, or not a number, is refused in words (400) and never clamped"),
     Fact("vg-sm-key", "BK", V, (3447, 3448), "a standard and a smoothed answer never share a cache entry"),
     Fact("vg-sm-comp", "BK", V, (3443, 3444), "ES, component ES and the parametric figures are unchanged"),
+    Fact("vg-sm-page", "BK2", V, 3451, "(beside Parametric) is Standard or Smoothed"),
+    Fact("vg-sm-badge", "BK2", "CHANGELOG.md", 9, "Smoothed — not the official VaR"),
     Fact("vg-sm-screen", "BK", V, 3451, "the VaR 99% figure of the Rates desk is 86.51m against 74.63m on Standard"),
     Fact("vg-pv-fit", "BK", V, (1029, 1030), "the normal distribution fitted to the scope's own scenario P&L vector"),
     Fact("vg-pv-never", "BK", V, (1030, 1031), "cross-check, never the official VaR"),
@@ -149,8 +151,8 @@ def build(d):
                  ["Decay from {fig:F-SM-RANGE}; a value outside is refused in words, never clamped.",
                   "Its own cache key: a standard and a smoothed answer never share an entry.",
                   "Components add up to the smoothed VaR; ES and the parametric figures are unchanged.",
-                  "On the market-risk lens, the VaR Playground and every VaR request. The rates desk reads {fig:F-SM-SCREEN-S} against {fig:F-SM-SCREEN-STD} on Standard."],
-                 ["vg-sm-refuse", "vg-sm-key", "vg-sm-comp", "vg-sm-screen", "bk-synthetic"], img_w=7.0, side_size=16)
+                  "On the VaR page, the market-risk lens and the Playground; the Tail point selector sits beside Parametric, and the badge reads Smoothed — not the official VaR. The rates desk reads {fig:F-SM-SCREEN-S} against {fig:F-SM-SCREEN-STD} on Standard."],
+                 ["vg-sm-refuse", "vg-sm-key", "vg-sm-comp", "vg-sm-screen", "vg-sm-page", "vg-sm-badge", "bk-synthetic"], img_w=7.0, side_size=16)
     d.code("Parametric VaR: a cross-check, never the official figure",
            "parametric VaR = z · σ − μ\n\nz = the normal quantile at the confidence\nσ, μ = spread and mean of the scope's\n      own P&L vector\n\ngap = historical VaR − parametric VaR",
            ["vg-pv-fit", "vg-pv-never", "vg-pv-hist", "vg-pv-z"],

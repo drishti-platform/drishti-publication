@@ -25,6 +25,7 @@ REPOS = {
     "RK": ("drishti-risk", "v0.2.6"),
     "RU": ("drishti-rupaka", "v0.10.0"),
     "BK": ("drishti-banking", "v1.2.0"),
+    "BK2": ("drishti-banking", "v1.2.1"),
     "GN": ("drishti-genomics", "v0.1.3"),
     "GS": ("drishti-genui-sample", "v1.3.0"),
     "IX": ("drishti-platform", "i10b"),
