@@ -1,0 +1,59 @@
+{
+  "_copyright": "Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.",
+  "figures": [
+    {
+      "id": "F-LK-CASES",
+      "display": "71",
+      "source": "LK",
+      "path": "tck/cases.txt",
+      "line": 0,
+      "blob": "42df8760a48bf34f2d0ea3bbcfa8b892e091304c",
+      "check": "count_lines"
+    },
+    {
+      "id": "F-LK-STORES",
+      "display": "three",
+      "source": "LK",
+      "path": "README.md",
+      "line": 30,
+      "blob": "2672603281490f39d3c38098c1d7092b65891069",
+      "check": "regex"
+    },
+    {
+      "id": "F-LK-READ-VEC-REF",
+      "display": "206.8 ms",
+      "source": "LK",
+      "path": "docs/BENCHMARK.md",
+      "line": 20,
+      "blob": "60a8009e0908244eb9c34e3ffb12fc10a52688ba",
+      "check": "regex"
+    },
+    {
+      "id": "F-LK-READ-VEC-API",
+      "display": "193.6 ms",
+      "source": "LK",
+      "path": "docs/BENCHMARK.md",
+      "line": 20,
+      "blob": "60a8009e0908244eb9c34e3ffb12fc10a52688ba",
+      "check": "regex"
+    },
+    {
+      "id": "F-LK-READ-PAGE-REF",
+      "display": "273.6 ms",
+      "source": "LK",
+      "path": "docs/BENCHMARK.md",
+      "line": 25,
+      "blob": "60a8009e0908244eb9c34e3ffb12fc10a52688ba",
+      "check": "regex"
+    },
+    {
+      "id": "F-LK-READ-PAGE-API",
+      "display": "14.9 ms",
+      "source": "LK",
+      "path": "docs/BENCHMARK.md",
+      "line": 25,
+      "blob": "60a8009e0908244eb9c34e3ffb12fc10a52688ba",
+      "check": "regex"
+    }
+  ]
+}

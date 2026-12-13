@@ -416,3 +416,15 @@ FIGURES.update({f.id: f for f in _EL})
 def _el_sum():
     return sum(c for _, c, _ in _EL_FAMS) == 73 and all(_cap("F-EL-FAM-" + n.upper()) == c for n, c, _ in _EL_FAMS), \
         "the family counts do not add up to 73"
+
+
+# --- Lake figures (benchmark document) -------------------------------------------------------------
+LB = "docs/BENCHMARK.md"
+_LKF = [
+    _f("F-LK-READ-VEC-REF", "206.8 ms", "LK", LB, 20, r"1 decoder \| (206\.8) ms", "206.8"),
+    _f("F-LK-READ-VEC-API", "193.6 ms", "LK", LB, 20, r"1 decoder \| 206\.8 ms \(\d+\.\.\d+\) \| (193\.6) ms", "193.6"),
+    _f("F-LK-READ-PAGE-REF", "273.6 ms", "LK", LB, 25, r"a page of 50 \| (273\.6) ms", "273.6"),
+    _f("F-LK-READ-PAGE-API", "14.9 ms", "LK", LB, 25, r"a page of 50 \| 273\.6 ms \| (14\.9) ms", "14.9"),
+]
+_LIST += _LKF
+FIGURES.update({f.id: f for f in _LKF})
