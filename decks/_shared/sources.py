@@ -1,0 +1,167 @@
+# Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.
+"""Product sources at their release tags: read-only git access and the fact check.
+
+Every claim on a slide is a Fact: a source code, a path, a line (or range) and a needle that must be found within three lines of it.
+Nothing here fetches, checks out or builds in a product clone: only `git show`, `git ls-tree` and `git rev-parse`.
+"""
+import os
+import re
+import subprocess
+from dataclasses import dataclass
+from functools import lru_cache
+
+HOME = os.path.expanduser(os.environ.get("DRISHTI_PLATFORM_HOME", "~/IdeaProjects/drishti-platform"))
+MATH_HOME = os.path.expanduser(os.environ.get("DRISHTI_MATH_HOME", "~/IdeaProjects/drishti-lanes/drishti-math"))
+
+# code -> (clone folder name or absolute path, tag)
+REPOS = {
+    "FW": ("drishti", "v2.9.11.i_10b"),
+    "RA": ("drishti-rachana", "v1.8.0"),
+    "EL": ("drishti-elements", "v4.0.1"),
+    "LK": ("drishti-lake", "v0.9.6"),
+    "API": ("drishti-api", "v0.10.0"),
+    "AI": ("drishti-ai", "v0.9.0"),
+    "EN": ("drishti-engines", "v0.3.0"),
+    "RK": ("drishti-risk", "v0.2.6"),
+    "RU": ("drishti-rupaka", "v0.10.0"),
+    "BK": ("drishti-banking", "v1.2.0"),
+    "GN": ("drishti-genomics", "v0.1.3"),
+    "GS": ("drishti-genui-sample", "v1.3.0"),
+    "IX": ("drishti-platform", "i10b"),
+    "MA": (MATH_HOME, "v0.1.0"),
+}
+ORG = "ORG"
+WINDOW = 3  # a needle may sit this many lines from the cited line
+
+
+class SourceError(Exception):
+    pass
+
+
+def clone_path(code: str) -> str:
+    folder, _tag = REPOS[code]
+    return folder if os.path.isabs(folder) else os.path.join(HOME, folder)
+
+
+def tag_of(code: str) -> str:
+    return REPOS[code][1]
+
+
+def _git(code, *args, text=True):
+    cmd = ["git", "-C", clone_path(code), *args]
+    r = subprocess.run(cmd, capture_output=True, text=text)
+    if r.returncode != 0:
+        err = r.stderr if text else r.stderr.decode("utf-8", "replace")
+        raise SourceError(f"{code}: git {' '.join(args)} failed: {err.strip()[:200]}")
+    return r.stdout
+
+
+@lru_cache(maxsize=None)
+def git_show(code: str, path: str) -> str:
+    return _git(code, "show", f"{tag_of(code)}:{path}")
+
+
+def git_show_bytes(code: str, path: str) -> bytes:
+    return _git(code, "show", f"{tag_of(code)}:{path}", text=False)
+
+
+@lru_cache(maxsize=None)
+def git_ls_tree(code: str, path: str):
+    """List (type, name) of the entries directly under `path` at the tag."""
+    out = _git(code, "ls-tree", f"{tag_of(code)}:{path}")
+    rows = []
+    for line in out.splitlines():
+        meta, name = line.split("\t", 1)
+        rows.append((meta.split()[1], name))
+    return rows
+
+
+def blob_id(code: str, path: str) -> str:
+    return _git(code, "rev-parse", f"{tag_of(code)}:{path}").strip()
+
+
+@lru_cache(maxsize=None)
+def org_profile() -> str:
+    """The organisation profile README (cited by section heading, not by line)."""
+    r = subprocess.run(["gh", "api", "repos/drishti-platform/.github/contents/profile/README.md", "-q", ".content"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SourceError("ORG: gh api failed: " + r.stderr.strip()[:200])
+    import base64
+    return base64.b64decode(r.stdout.strip()).decode("utf-8")
+
+
+def org_section(heading: str) -> str:
+    """Text of a section of the profile: '' is the part before the first heading."""
+    text = org_profile()
+    lines = text.splitlines()
+    if heading == "":
+        out = []
+        for ln in lines:
+            if ln.startswith("#"):
+                break
+            out.append(ln)
+        return "\n".join(out)
+    start = None
+    level = 0
+    for i, ln in enumerate(lines):
+        m = re.match(r"(#+)\s+(.*)", ln)
+        if m and m.group(2).strip() == heading:
+            start, level = i + 1, len(m.group(1))
+            break
+    if start is None:
+        raise SourceError(f"ORG: no section '{heading}'")
+    out = []
+    for ln in lines[start:]:
+        m = re.match(r"(#+)\s", ln)
+        if m and len(m.group(1)) <= level:
+            break
+        out.append(ln)
+    return "\n".join(out)
+
+
+def norm(s: str) -> str:
+    """Whitespace collapsed; Markdown emphasis and code marks removed."""
+    s = s.replace("**", "").replace("`", "").replace(" ", " ")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def window_text(code: str, path: str, line) -> str:
+    text = git_show(code, path)
+    lines = text.splitlines()
+    a, b = (line, line) if isinstance(line, int) else line
+    lo, hi = max(1, a - WINDOW), min(len(lines), b + WINDOW)
+    return norm(" ".join(lines[lo - 1:hi]))
+
+
+@dataclass(frozen=True)
+class Fact:
+    id: str
+    code: str
+    path: str          # file path; for ORG the section heading ('' = the opening part)
+    line: object       # int, (first, last), or None for ORG
+    needle: str
+
+    def cite(self) -> str:
+        if self.code == ORG:
+            return f"ORG {self.path or 'opening'}"
+        return f"{self.code} {self.path}:{self.line if isinstance(self.line, int) else '-'.join(map(str, self.line))}"
+
+    def verify(self):
+        """Return (ok, message)."""
+        try:
+            hay = norm(org_section(self.path)) if self.code == ORG else window_text(self.code, self.path, self.line)
+        except SourceError as e:
+            return False, str(e)
+        if norm(self.needle) in hay:
+            return True, "ok"
+        return False, f"fact {self.id}: needle not found at {self.cite()}"
+
+
+def verify_facts(facts):
+    bad = []
+    for f in facts:
+        ok, msg = f.verify()
+        if not ok:
+            bad.append(msg)
+    return bad
