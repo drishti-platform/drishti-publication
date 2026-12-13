@@ -116,6 +116,10 @@ def _captured(f: Figure) -> str:
 
 def _count(spec):
     code, path, how, expected = spec
+    if how.startswith("rfiles:"):
+        # recursive file count: files under `path` whose full path matches the regular expression after the colon
+        rx = re.compile(how.split(":", 1)[1])
+        return sum(1 for n in S.git_ls_tree_r(code, path) if rx.search(n)), expected
     rows = S.git_ls_tree(code, path)
     if how == "dirs":
         n = sum(1 for t, _ in rows if t == "tree")
@@ -381,3 +385,13 @@ FIGURES.update({f.id: f for f in _LIST2})
 @extra("aws_days")
 def _aws_days():
     return abs(113 * 1764 - 200000) / 200000 < 0.01, "113 GB times 1,764 days is not within one percent of 200 TB"
+
+
+# --- Rachana and Sutra figures ------------------------------------------------------------------
+_RA = [
+    _f("F-RA-LIBRARIES", "ten", "RA", RD, 52, r"(ten) libraries, \d+ fragments", "10", count=("RA", "libraries", "dirs", 10)),
+    _f("F-RA-FRAGMENTS", "192", "RA", RD, 52, r"ten libraries, (\d+) fragments", "192",
+       count=("RA", "libraries", r"rfiles:/fragments/[^/]+\.ya?ml$", 192)),
+]
+_LIST += _RA
+FIGURES.update({f.id: f for f in _RA})

@@ -1,0 +1,41 @@
+{
+  "_copyright": "Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.",
+  "figures": [
+    {
+      "id": "F-RA-LIBRARIES",
+      "display": "ten",
+      "source": "RA",
+      "path": "README.md",
+      "line": 52,
+      "blob": "237fbca7f4cb3541ab587fed829515fb44302bc3",
+      "check": "regex+count"
+    },
+    {
+      "id": "F-RA-FRAGMENTS",
+      "display": "192",
+      "source": "RA",
+      "path": "README.md",
+      "line": 52,
+      "blob": "237fbca7f4cb3541ab587fed829515fb44302bc3",
+      "check": "regex+count"
+    },
+    {
+      "id": "F-RA-MCP-TOOLS",
+      "display": "nine",
+      "source": "RA",
+      "path": "README.md",
+      "line": 53,
+      "blob": "237fbca7f4cb3541ab587fed829515fb44302bc3",
+      "check": "regex"
+    },
+    {
+      "id": "F-RA-CONF-AREAS",
+      "display": "thirteen",
+      "source": "RA",
+      "path": "README.md",
+      "line": 48,
+      "blob": "237fbca7f4cb3541ab587fed829515fb44302bc3",
+      "check": "regex+count"
+    }
+  ]
+}

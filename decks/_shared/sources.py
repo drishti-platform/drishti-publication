@@ -76,6 +76,13 @@ def git_ls_tree(code: str, path: str):
     return rows
 
 
+@lru_cache(maxsize=None)
+def git_ls_tree_r(code: str, path: str):
+    """List every file name (full path) under `path` at the tag, recursively."""
+    out = _git(code, "ls-tree", "-r", "--name-only", f"{tag_of(code)}", path)
+    return out.splitlines()
+
+
 def blob_id(code: str, path: str) -> str:
     return _git(code, "rev-parse", f"{tag_of(code)}:{path}").strip()
 
