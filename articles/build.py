@@ -16,22 +16,25 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEADER_MD = "<!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->"
 
 POST_LIMIT = 1300
-WORDS_MIN, WORDS_MAX = 1800, 2500
+WORDS_MIN, WORDS_MAX = 3000, 3800
 
 # Each article names the register figures it shows. Every number in the text must come from those figures
 # (or ALLOWED); every named figure must appear in the text and verify at its product tag.
 ARTICLES = {
-    "articles/medium/2026-12-a-figure-that-explains-itself.md": {
+    "articles/medium/2026-12-from-gen-ai-to-gen-ui.md": {
         "figures_used": [
-            "F-RA-MCP-TOOLS", "F-LK-STORES", "F-VAR-SCENARIOS", "F-VAR-CONF-99", "F-VAR-HAND-VAR", "F-VAR-HAND-ES", "F-VAR-HAND-C1", "F-VAR-HAND-C2",
-            "F-SM-EXAMPLE", "F-SM-STD", "F-SM-LOSSES", "F-VAR-BANK", "F-PV-VAR", "F-PV-GAP-PCT", "F-GN-SHOWCASE",
-            "F-BM-MACHINE", "F-BM-PIVOT-ROWS", "F-BM-HEAP-CAP", "F-BM-PIVOT-COLD", "F-BM-PIVOT-WARM", "F-BM-PEAK-RSS",
-            "F-BM-GRID-ROWS", "F-BM-GRID-FRAME-MED", "F-BM-GRID-FRAME-P99", "F-BM-GRID-HEAP", "F-LK-CASES",
+            "F-GS-FRAGMENTS", "F-GS-LIBRARIES", "F-GS-THEMES", "F-GS-TOOLS-BUILD", "F-GS-TOOLS-STREAM", "F-RA-MCP-TOOLS",
+            "F-GS-STR-PANELS", "F-GS-STR-HEAD", "F-GS-STR-PANEL", "F-GS-STR-TOTAL", "F-GS-STR-QUIET", "F-GS-STR-TOTAL-TIME",
+            "F-FW-GENUI-TTL",
         ],
-        "allowed_numbers": ["80%"],
+        # Citation years and the one model name in a reference title, plus the Python the sample needs (all in the text of the sample's README).
+        "allowed_numbers": ["1999", "2015", "2017", "2023", "3", "3.10"],
+        # The one place the article names the sample's release, as the published edition did. Removed once before the release lint
+        # and the number check; a second occurrence is a failure.
+        "release_mention": "release 1.3.0",
     },
 }
-POSTS = ["posts/linkedin/2026-12-drishti-platform.md"]
+POSTS = ["posts/linkedin/2026-12-from-gen-ai-to-gen-ui.md"]
 
 
 # -- Markdown subset -> HTML ---------------------------------------------------------------------------------
@@ -185,6 +188,11 @@ def check_article(rel, spec, problems):
     ids = spec["figures_used"]
     for msg in figures.verify_all(ids):
         problems.append("%s: %s" % (rel, msg))
+    mention = spec.get("release_mention")
+    if mention:
+        if md.count(mention) != 1:
+            problems.append("%s: the release mention '%s' must appear exactly once" % (rel, mention))
+        md = md.replace(mention, "", 1)
     text = prose(md)
     allowed = set(spec.get("allowed_numbers", []))
     shown = set()

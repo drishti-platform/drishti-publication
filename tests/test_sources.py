@@ -51,7 +51,7 @@ class Register(unittest.TestCase):
 class Screenshots(unittest.TestCase):
     def test_blob_ids(self):
         rows = 0
-        for md in glob.glob(os.path.join(ROOT, "decks", "*", "img", "SOURCES.md")):
+        for md in glob.glob(os.path.join(ROOT, "decks", "*", "img", "SOURCES.md")) + glob.glob(os.path.join(ROOT, "articles", "medium", "img", "SOURCES.md")):
             for line in open(md, encoding="utf-8"):
                 m = re.match(r"\| `([^`]+)` \| (\S+) \| (\S+) \| `([^`]+)` \| ([0-9a-f]{40}) \|", line)
                 if not m:

@@ -538,6 +538,15 @@ _MA = [
 ]
 _LIST += _MA
 FIGURES.update({f.id: f for f in _MA})
-_SML = [_f("F-SM-LOSSES", "100, 90, 80, 70, 60 and 50", "BK", VG, 3431, r"six worst losses are (100, 90, 80, 70, 60 and 50)", "100 90 80 70 60 and 50")]
-_LIST += _SML
-FIGURES.update({f.id: f for f in _SML})
+# --- Medium article figures (GenUI sample streaming limits; framework GenUI board life) ---------------------
+_ART = [
+    _f("F-GS-STR-PANELS", "60 panels", "GS", "docs/REFERENCE.md", 345, r"(60) panels", "60"),
+    _f("F-GS-STR-HEAD", "32 KB", "GS", "docs/REFERENCE.md", 345, r"head of (32) KB", "32"),
+    _f("F-GS-STR-PANEL", "16 KB", "GS", "docs/REFERENCE.md", 345, r"panel of (16) KB", "16"),
+    _f("F-GS-STR-TOTAL", "64 KB", "GS", "docs/REFERENCE.md", 345, r"(64) KB in all", "64"),
+    _f("F-GS-STR-QUIET", "30 seconds", "GS", "docs/REFERENCE.md", 345, r"(30) s quiet", "30"),
+    _f("F-GS-STR-TOTAL-TIME", "5 minutes", "GS", "docs/REFERENCE.md", 346, r"(5) minutes in all", "5"),
+    _f("F-FW-GENUI-TTL", "24 hours", "FW", "docs/guides/GENUI_GUIDE.md", 48, r"expiring after (24) hours", "24"),
+]
+_LIST += _ART
+FIGURES.update({f.id: f for f in _ART})

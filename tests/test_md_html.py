@@ -83,6 +83,21 @@ class Article(unittest.TestCase):
                 committed = fh.read()
             self.assertEqual(committed, B.md_to_html(md, B.title_of(md)), rel + " : run articles/build.py")
 
+    def test_release_mention_is_allowed_once_and_only_once(self):
+        rel = "articles/medium/2026-12-from-gen-ai-to-gen-ui.md"
+        spec = B.ARTICLES[rel]
+        self.assertEqual(spec["release_mention"].count("release"), 1)
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+            self.assertEqual(fh.read().count(spec["release_mention"]), 1)
+
+    def test_article_images_exist(self):
+        import re
+        for rel in B.ARTICLES:
+            with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+                md = fh.read()
+            for src in re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", md):
+                self.assertTrue(os.path.isfile(os.path.join(ROOT, os.path.dirname(rel), src)), src)
+
 
 if __name__ == "__main__":
     unittest.main()
