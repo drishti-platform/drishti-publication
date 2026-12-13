@@ -490,3 +490,29 @@ EXTRA["gn_words"] = _chk(lambda: _gn_counts()[2] == 6)
 EXTRA["gn_k1"] = _chk(lambda: _gn_counts()[0].get("genomics") == 4)
 EXTRA["gn_k2"] = _chk(lambda: _gn_counts()[0].get("genomics-showcase") == 7)
 EXTRA["gn_k3"] = _chk(lambda: _gn_counts()[0].get("protein-engineering") == 7)
+
+
+# --- API figures -----------------------------------------------------------------------------------------
+def _api_groups():
+    lines = S.git_show("API", RD).splitlines()
+    i = next(n for n, ln in enumerate(lines) if ln.startswith("| Group | What it proves"))
+    n = 0
+    for ln in lines[i + 2:]:
+        if not ln.startswith("|"):
+            break
+        n += 1
+    return n
+
+
+EXTRA["api_groups"] = lambda: (_api_groups() == 9, "the kit's groups are not nine")
+_API = [
+    _f("F-API-ENGINE-IFACES", "two", "API", RD, 57, r"\((two) interfaces, eight methods\)", "2"),
+    _f("F-API-ENGINE-METHODS", "eight", "API", RD, 57, r"two interfaces, (eight) methods", "8"),
+    _f("F-API-LIFE", "five", "API", RD, 146, r"the (five) lifecycle methods", "5"),
+    _f("F-API-OBS", "two", "API", RD, 147, r"and (two) observability methods", "2"),
+    Figure(id="F-API-GROUPS", display="nine", kind="derived", derive=("custom", "api_groups"), expect="9", code="API", path=RD, line=(79, 89),
+           how=("Kit groups", "the rows of the kit's table of groups counted at the release tag", "the table in the Drishti API README",
+                "Drishti API README, The kit")),
+]
+_LIST += _API
+FIGURES.update({f.id: f for f in _API})
