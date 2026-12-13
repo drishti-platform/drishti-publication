@@ -242,7 +242,8 @@ class Deck:
         s.text(T.MARGIN, 0.58, 11.2, 1.05, title, size=T.PT_TITLE, bold=True, name="Title", anchor="t", space_after=0)
         s.picture(os.path.join(ASSETS, "mark-on-light.png"), 12.05, 0.32, w=0.68, alt="Drishti mark", name="Mark")
         s.line(T.MARGIN, 7.02, T.SLIDE_W_IN - T.MARGIN, 7.02, name="Footer rule")
-        s.text(T.MARGIN, 7.05, 7.5, 0.3, f"{self.meta['title']}  |  {self.chapter}", size=10, color=T.GREY, name="Footer deck", footer=True)
+        note = self.meta.get("footer_note")
+        s.text(T.MARGIN, 7.05, 7.5, 0.3, f"{self.meta['title']}  |  {self.chapter}" + (f"  |  {note}" if note else ""), size=10, color=T.GREY, name="Footer deck", footer=True)
         s.text(8.2, 7.05, 0.9, 0.3, str(n), size=10, color=T.GREY, align="c", name="Footer page", footer=True)
         s.text(9.2, 7.05, 3.53, 0.3, T.COPYRIGHT_LINE, size=10, color=T.GREY, align="r", name="Footer copyright", footer=True)
         return s

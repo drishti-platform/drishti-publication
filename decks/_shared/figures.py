@@ -528,3 +528,13 @@ _GS = [
 ]
 _LIST += _GS
 FIGURES.update({f.id: f for f in _GS})
+
+
+# --- Math figures ----------------------------------------------------------------------------------------
+_MA = [
+    _f("F-MA-TUTORIALS", "twelve", "MA", "README.md", 96, r"Tutorial (12)", "12",
+       count=("MA", "docs/tutorials", "prefix:", 12)),
+    _f("F-MA-RECIPES", "twenty", "MA", "README.md", 97, r"Cookbook\]\(docs/COOKBOOK.md\): (twenty) short recipes", "twenty"),
+]
+_LIST += _MA
+FIGURES.update({f.id: f for f in _MA})

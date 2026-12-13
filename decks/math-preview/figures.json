@@ -1,0 +1,23 @@
+{
+  "_copyright": "Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.",
+  "figures": [
+    {
+      "id": "F-MA-TUTORIALS",
+      "display": "twelve",
+      "source": "MA",
+      "path": "README.md",
+      "line": 96,
+      "blob": "ff698533ca306c743631f3f4df727a2ea15e656d",
+      "check": "regex+count"
+    },
+    {
+      "id": "F-MA-RECIPES",
+      "display": "twenty",
+      "source": "MA",
+      "path": "README.md",
+      "line": 97,
+      "blob": "ff698533ca306c743631f3f4df727a2ea15e656d",
+      "check": "regex"
+    }
+  ]
+}
