@@ -70,7 +70,7 @@ panels:
 <h3>Two paths, kept apart</h3>
 <p><img src="img/07-data-flow.png" alt="Control path and data path"></p>
 <p>This is the part I would put on a slide for a security reviewer.</p>
-<p>| | Control path | Data path | |---|---|---| | Carries | fragment docs, table <em>shapes</em>, the Sutra text, problems, a board id | rows | | Passes through the model | yes | <strong>never</strong> | | Size | kilobytes | as large as the table |</p>
+<ul><li><strong>Control path</strong> carries fragment docs, table <em>shapes</em>, the Sutra text, problems and a board id. It passes through the model, and it is kilobytes in size.</li><li><strong>Data path</strong> carries rows. It <strong>never</strong> passes through the model, and it is as large as the table.</li></ul>
 <p>There is no arrow from the data to the agent. The Sutra holds table <em>names</em>, and <code>publish_ui</code> is given sources, not rows. That absence is the design.</p>
 <h3>Why it is safe to run</h3>
 <p><img src="img/05-trust-boundaries.png" alt="Trust boundaries"></p>
@@ -81,7 +81,7 @@ panels:
 <p>Waiting for a whole dashboard before seeing anything is a poor experience, so the screen is drawn <em>while the agent works</em>.</p>
 <p><img src="img/03-streaming-lifecycle.png" alt="Streaming lifecycle"></p>
 <p>The agent writes the screen in frames. <code>begin_ui</code> carries the head of the Sutra (everything but the panels) and a plan of the panels to come. <code>add_panel</code> follows once per panel, then <code>end_ui</code>. The server relays each step to the page as it happens:</p>
-<p>| Step | What sends it | What the reader sees | |---|---|---| | <code>skeleton</code> | <code>begin_ui</code>, once the head passes the check | a place per planned panel, at the height of its kind, so nothing below moves | | <code>panel-add</code> | <code>add_panel</code>, once per panel | the panel drawn with its rows (<code>panel-replace</code> if one is sent again) | | <code>done</code> | <code>end_ui</code> | empty places go, and the settled screen takes the stage | | <code>error</code> | a refused frame or a failure | the reason in words, in place of the stream |</p>
+<ul><li><strong><code>skeleton</code></strong>, sent by <code>begin_ui</code> once the head passes the check: a place per planned panel, at the height of its kind, so nothing below moves.</li><li><strong><code>panel-add</code></strong>, sent by <code>add_panel</code> once per panel: the panel drawn with its rows (<code>panel-replace</code> if one is sent again).</li><li><strong><code>done</code></strong>, sent by <code>end_ui</code>: empty places go, and the settled screen takes the stage.</li><li><strong><code>error</code></strong>, sent for a refused frame or a failure: the reason in words, in place of the stream.</li></ul>
 <p><strong>Each frame is checked before it is painted.</strong> An unsafe link or table is refused in the frame where it appears, not at the end. The problems go back to the agent, which mends that panel and sends it again, up to three times.</p>
 <p>The rule behind it is simple, and it is Rachana's own: every state the reader sees is the view of a <em>complete, checked</em> Sutra, the head plus the panels that have arrived. There is no parser of half-written YAML anywhere.</p>
 <p><strong>Limits</strong> are set by the Rachana library: 60 panels in a stream, a head of 32 KB, a panel of 16 KB, 64 KB in all, 30 seconds of quiet, 5 minutes in all.</p>

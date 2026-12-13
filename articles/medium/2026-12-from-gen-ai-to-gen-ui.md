@@ -120,11 +120,8 @@ So the sample serves five tools that build a screen and three more that stream o
 
 This is the part I would put on a slide for a security reviewer.
 
-| | Control path | Data path |
-|---|---|---|
-| Carries | fragment docs, table *shapes*, the Sutra text, problems, a board id | rows |
-| Passes through the model | yes | **never** |
-| Size | kilobytes | as large as the table |
+- **Control path** carries fragment docs, table *shapes*, the Sutra text, problems and a board id. It passes through the model, and it is kilobytes in size.
+- **Data path** carries rows. It **never** passes through the model, and it is as large as the table.
 
 There is no arrow from the data to the agent. The Sutra holds table *names*, and `publish_ui` is given sources, not rows. That absence is the design.
 
@@ -150,12 +147,10 @@ Waiting for a whole dashboard before seeing anything is a poor experience, so th
 
 The agent writes the screen in frames. `begin_ui` carries the head of the Sutra (everything but the panels) and a plan of the panels to come. `add_panel` follows once per panel, then `end_ui`. The server relays each step to the page as it happens:
 
-| Step | What sends it | What the reader sees |
-|---|---|---|
-| `skeleton` | `begin_ui`, once the head passes the check | a place per planned panel, at the height of its kind, so nothing below moves |
-| `panel-add` | `add_panel`, once per panel | the panel drawn with its rows (`panel-replace` if one is sent again) |
-| `done` | `end_ui` | empty places go, and the settled screen takes the stage |
-| `error` | a refused frame or a failure | the reason in words, in place of the stream |
+- **`skeleton`**, sent by `begin_ui` once the head passes the check: a place per planned panel, at the height of its kind, so nothing below moves.
+- **`panel-add`**, sent by `add_panel` once per panel: the panel drawn with its rows (`panel-replace` if one is sent again).
+- **`done`**, sent by `end_ui`: empty places go, and the settled screen takes the stage.
+- **`error`**, sent for a refused frame or a failure: the reason in words, in place of the stream.
 
 **Each frame is checked before it is painted.** An unsafe link or table is refused in the frame where it appears, not at the end. The problems go back to the agent, which mends that panel and sends it again, up to three times.
 
