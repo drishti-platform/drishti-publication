@@ -1,0 +1,455 @@
+{
+  "_copyright": "Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.",
+  "figures": [
+    {
+      "id": "F-VAR-CONF-99",
+      "display": "99%",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 150,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-SCENARIOS",
+      "display": "509",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 156,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-K99",
+      "display": "6th",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 181,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-VAR-CONF-ES",
+      "display": "97.5%",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 182,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-K975",
+      "display": "13",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 182,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-VAR-HAND-VAR",
+      "display": "6",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 212,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-HAND-ES",
+      "display": "6.5",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 213,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-HAND-C1",
+      "display": "1.2632",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 217,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-HAND-C2",
+      "display": "4.7368",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 218,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-VAR-RATES-C1",
+      "display": "30,612,282",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 289,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-RATES-C2",
+      "display": "25,280,825",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 290,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-RATES-C3",
+      "display": "18,740,573",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 291,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-VAR-RATES-VAR",
+      "display": "74,633,680",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 286,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-RATES-INCR1",
+      "display": "−5,131,638",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 289,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-SM-WINDOW",
+      "display": "6",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 3420,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-SM-DECAY",
+      "display": "0.5",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 3420,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-SM-WEIGHTS",
+      "display": "32 : 16 : 8 : 4 : 2 : 1 over 63",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 3427,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-SM-SHARE",
+      "display": "50.8%",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 3427,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-SM-EXAMPLE",
+      "display": "59.047619",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 3435,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-SM-STD",
+      "display": "50",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 3435,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-SM-RANGE",
+      "display": "0.20 to 0.80",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 3420,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-SM-SCREEN-S",
+      "display": "86.51m",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 3451,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-SM-SCREEN-STD",
+      "display": "74.63m",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 3451,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-PV-Z99",
+      "display": "2.3263",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 4082,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-VAR-BANK",
+      "display": "112,041,646",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 247,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-PV-VAR",
+      "display": "122,130,910",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 6892,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-PV-SIGMA",
+      "display": "53,901,012",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 6892,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-PV-MU",
+      "display": "3,261,595",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 6892,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-PV-GAP",
+      "display": "−10,089,265",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 6892,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-PV-GAP-PCT",
+      "display": "−8.3%",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 6892,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-VAR-DESKS-N",
+      "display": "ten",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 265,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESK-COMM",
+      "display": "17,514,512",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 269,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESK-CREDIT",
+      "display": "130,670,864",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 270,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESK-EQD",
+      "display": "35,827,767",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 271,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESK-FI",
+      "display": "33,274,561",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 272,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESK-FX",
+      "display": "24,060,533",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 273,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESK-INFL",
+      "display": "24,933,130",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 274,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESK-MM",
+      "display": "15,446,375",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 275,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESK-RATES",
+      "display": "74,633,680",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 276,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESK-SFT",
+      "display": "1,536,322",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 277,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESK-STRUCT",
+      "display": "9,987,431",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 278,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DESKS-SUM",
+      "display": "367.9m",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 280,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    },
+    {
+      "id": "F-VAR-BANK-M",
+      "display": "112.0m",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 280,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-VAR-DIVERS",
+      "display": "18,060,250",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 250,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-MEM-POS",
+      "display": "1,000,000",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 5050,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-MEM-HEAP",
+      "display": "6 GB",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 5052,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-MEM-FORMULA",
+      "display": "0.77 GB",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 5051,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-MEM-A",
+      "display": "0.58 GB",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 5053,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-MEM-B",
+      "display": "0.86 GB",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 5053,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "regex"
+    },
+    {
+      "id": "F-MEM-AVG",
+      "display": "0.72 GB",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 5053,
+      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "check": "derived"
+    }
+  ]
+}
