@@ -1,0 +1,149 @@
+{
+  "_copyright": "Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved.",
+  "figures": [
+    {
+      "id": "F-GN-PACKS",
+      "display": "3",
+      "source": "GN",
+      "path": "module.yaml",
+      "line": [
+        36,
+        44
+      ],
+      "blob": "9f9b357c4a60c9e20e7158ab9e0f8c638a738024",
+      "check": "derived"
+    },
+    {
+      "id": "F-GN-KINDS",
+      "display": "18",
+      "source": "GN",
+      "path": "module.yaml",
+      "line": [
+        36,
+        44
+      ],
+      "blob": "9f9b357c4a60c9e20e7158ab9e0f8c638a738024",
+      "check": "derived"
+    },
+    {
+      "id": "F-GN-WORDS",
+      "display": "6",
+      "source": "GN",
+      "path": "module.yaml",
+      "line": [
+        36,
+        44
+      ],
+      "blob": "9f9b357c4a60c9e20e7158ab9e0f8c638a738024",
+      "check": "derived"
+    },
+    {
+      "id": "F-GN-SHOWCASE",
+      "display": "200,000",
+      "source": "GN",
+      "path": "docs/guide.md",
+      "line": 52,
+      "blob": "fba9b36e9e7f39414554420c3151b87153fe99a2",
+      "check": "regex"
+    },
+    {
+      "id": "F-GN-K1",
+      "display": "4",
+      "source": "GN",
+      "path": "module.yaml",
+      "line": [
+        36,
+        44
+      ],
+      "blob": "9f9b357c4a60c9e20e7158ab9e0f8c638a738024",
+      "check": "derived"
+    },
+    {
+      "id": "F-GN-K2",
+      "display": "7",
+      "source": "GN",
+      "path": "module.yaml",
+      "line": [
+        36,
+        44
+      ],
+      "blob": "9f9b357c4a60c9e20e7158ab9e0f8c638a738024",
+      "check": "derived"
+    },
+    {
+      "id": "F-GN-K3",
+      "display": "7",
+      "source": "GN",
+      "path": "module.yaml",
+      "line": [
+        36,
+        44
+      ],
+      "blob": "9f9b357c4a60c9e20e7158ab9e0f8c638a738024",
+      "check": "derived"
+    },
+    {
+      "id": "F-GN-ROUNDS",
+      "display": "eight",
+      "source": "GN",
+      "path": "docs/guide.md",
+      "line": 53,
+      "blob": "fba9b36e9e7f39414554420c3151b87153fe99a2",
+      "check": "regex"
+    },
+    {
+      "id": "F-GN-VARIANTS",
+      "display": "120",
+      "source": "GN",
+      "path": "docs/guide.md",
+      "line": 28,
+      "blob": "fba9b36e9e7f39414554420c3151b87153fe99a2",
+      "check": "regex"
+    },
+    {
+      "id": "F-GN-SAMPLES",
+      "display": "24",
+      "source": "GN",
+      "path": "docs/guide.md",
+      "line": 28,
+      "blob": "fba9b36e9e7f39414554420c3151b87153fe99a2",
+      "check": "regex"
+    },
+    {
+      "id": "F-GN-COHORTS",
+      "display": "two",
+      "source": "GN",
+      "path": "docs/guide.md",
+      "line": 28,
+      "blob": "fba9b36e9e7f39414554420c3151b87153fe99a2",
+      "check": "regex"
+    },
+    {
+      "id": "F-GN-GENES",
+      "display": "eight",
+      "source": "GN",
+      "path": "docs/guide.md",
+      "line": 28,
+      "blob": "fba9b36e9e7f39414554420c3151b87153fe99a2",
+      "check": "regex"
+    },
+    {
+      "id": "F-EN-SAMPLES",
+      "display": "60",
+      "source": "EN",
+      "path": "README.md",
+      "line": 48,
+      "blob": "7c51f3e38276e487783fdd158300fc3375ecd72f",
+      "check": "regex"
+    },
+    {
+      "id": "F-EN-VARIANTS",
+      "display": "300",
+      "source": "EN",
+      "path": "README.md",
+      "line": 48,
+      "blob": "7c51f3e38276e487783fdd158300fc3375ecd72f",
+      "check": "regex"
+    }
+  ]
+}

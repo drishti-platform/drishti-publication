@@ -439,3 +439,54 @@ _GATE = [
 ]
 _LIST += _GATE
 FIGURES.update({f.id: f for f in _GATE})
+
+
+# --- Genomics figures ----------------------------------------------------------------------------------
+GD = "docs/guide.md"
+_GN_HOW = ("Module counts", "counted from the manifest: the packs listed, the kinds listed for each pack (added up), and the command words", "the module manifest",
+           "Genomics module manifest, what the module provides")
+_GN_NOHOW = ("Module counts", "", "", "")
+
+
+def _gn_counts():
+    import re as _re
+    text = S.git_show("GN", "module.yaml")
+    kinds = {m.group(1): len([x for x in m.group(2).split(",") if x.strip()])
+             for m in _re.finditer(r"^\s+(genomics|genomics-showcase|protein-engineering): \[(.*?)\]", text, _re.M)}
+    packs = _re.search(r"packs: \{folder: packs, list: \[(.*?)\]", text).group(1).split(",")
+    words = len(_re.findall(r"\{word: [A-Z]+\}", text))
+    return kinds, len(packs), words
+
+
+def _gn_fig(id, display, what):
+    return Figure(id=id, display=display, kind="derived", derive=("custom", what), expect=display, code="GN", path="module.yaml", line=(36, 44),
+                  how=_GN_HOW if id == "F-GN-PACKS" else _GN_NOHOW)
+
+
+_GN = [
+    _gn_fig("F-GN-PACKS", "3", "gn_packs"), _gn_fig("F-GN-KINDS", "18", "gn_kinds"), _gn_fig("F-GN-WORDS", "6", "gn_words"),
+    _gn_fig("F-GN-K1", "4", "gn_k1"), _gn_fig("F-GN-K2", "7", "gn_k2"), _gn_fig("F-GN-K3", "7", "gn_k3"),
+    _f("F-GN-VARIANTS", "120", "GN", GD, 28, r"(\d+) variants, \d+ samples", "120"),
+    _f("F-GN-SAMPLES", "24", "GN", GD, 28, r"(\d+) samples in two cohorts", "24"),
+    _f("F-GN-COHORTS", "two", "GN", GD, 28, r"samples in (two) cohorts", "2"),
+    _f("F-GN-GENES", "eight", "GN", GD, 28, r"cohorts, (eight) genes", "8"),
+    _f("F-GN-ROUNDS", "eight", "GN", GD, 53, r"redesigned over (eight) rounds", "8"),
+    _f("F-EN-SAMPLES", "60", "EN", RD, 48, r"\((\d+) samples, \d+ variants", "60"),
+    _f("F-EN-VARIANTS", "300", "EN", RD, 48, r"samples, (\d+) variants", "300"),
+]
+_LIST += _GN
+FIGURES.update({f.id: f for f in _GN})
+
+
+def _chk(fn):
+    def run():
+        return fn(), "the manifest counts do not match the register"
+    return run
+
+
+EXTRA["gn_packs"] = _chk(lambda: _gn_counts()[1] == 3)
+EXTRA["gn_kinds"] = _chk(lambda: sum(_gn_counts()[0].values()) == 18)
+EXTRA["gn_words"] = _chk(lambda: _gn_counts()[2] == 6)
+EXTRA["gn_k1"] = _chk(lambda: _gn_counts()[0].get("genomics") == 4)
+EXTRA["gn_k2"] = _chk(lambda: _gn_counts()[0].get("genomics-showcase") == 7)
+EXTRA["gn_k3"] = _chk(lambda: _gn_counts()[0].get("protein-engineering") == 7)
