@@ -3,20 +3,20 @@
   "figures": [
     {
       "id": "F-EL-LIBRARIES",
-      "display": "73",
+      "display": "76",
       "source": "EL",
       "path": "README.md",
       "line": 33,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex+count"
     },
     {
       "id": "F-LK-STORES",
-      "display": "three",
+      "display": "five",
       "source": "LK",
       "path": "README.md",
       "line": 30,
-      "blob": "2672603281490f39d3c38098c1d7092b65891069",
+      "blob": "e04706c7071f1f73871416fbfccb7ccab889ad7d",
       "check": "regex"
     },
     {
@@ -25,34 +25,34 @@
       "source": "RA",
       "path": "README.md",
       "line": 53,
-      "blob": "237fbca7f4cb3541ab587fed829515fb44302bc3",
+      "blob": "da9ceb76557de5ea560152f0302dc763c3e6c26d",
       "check": "regex"
     },
     {
       "id": "F-FW-LOC-PRODUCT",
-      "display": "731k lines",
+      "display": "735k lines",
       "source": "FW",
       "path": "README.md",
-      "line": 216,
-      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "line": 215,
+      "blob": "3b1de8b49d7b49a12ad232d7ab22724a6c51c275",
       "check": "regex"
     },
     {
       "id": "F-FW-LOC-TESTS",
-      "display": "281k lines",
+      "display": "289k lines",
       "source": "FW",
       "path": "README.md",
-      "line": 216,
-      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "line": 215,
+      "blob": "3b1de8b49d7b49a12ad232d7ab22724a6c51c275",
       "check": "regex"
     },
     {
       "id": "F-FW-TEST-SHARE",
-      "display": "38%",
+      "display": "39%",
       "source": "FW",
       "path": "README.md",
-      "line": 216,
-      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "line": 215,
+      "blob": "3b1de8b49d7b49a12ad232d7ab22724a6c51c275",
       "check": "derived"
     },
     {
@@ -60,53 +60,53 @@
       "display": "213k lines",
       "source": "FW",
       "path": "README.md",
-      "line": 216,
-      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "line": 215,
+      "blob": "3b1de8b49d7b49a12ad232d7ab22724a6c51c275",
       "check": "regex"
     },
     {
       "id": "F-FW-TEST-FILES",
-      "display": "1,605",
+      "display": "1,664",
       "source": "FW",
       "path": "README.md",
-      "line": 232,
-      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "line": 231,
+      "blob": "3b1de8b49d7b49a12ad232d7ab22724a6c51c275",
       "check": "regex"
     },
     {
       "id": "F-FW-ROUTES",
-      "display": "598",
+      "display": "599",
       "source": "FW",
       "path": "README.md",
-      "line": 224,
-      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "line": 223,
+      "blob": "3b1de8b49d7b49a12ad232d7ab22724a6c51c275",
       "check": "regex"
     },
     {
       "id": "F-FW-REST",
-      "display": "702",
+      "display": "704",
       "source": "FW",
       "path": "README.md",
-      "line": 225,
-      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "line": 224,
+      "blob": "3b1de8b49d7b49a12ad232d7ab22724a6c51c275",
       "check": "regex"
     },
     {
       "id": "F-FW-PLUGINS",
-      "display": "13",
+      "display": "12",
       "source": "FW",
       "path": "README.md",
-      "line": 229,
-      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "line": 228,
+      "blob": "3b1de8b49d7b49a12ad232d7ab22724a6c51c275",
       "check": "regex"
     },
     {
       "id": "F-FW-BUILTIN",
-      "display": "9",
+      "display": "11",
       "source": "FW",
       "path": "README.md",
-      "line": 229,
-      "blob": "61409363a55f1cac6d5948711044c013271ce0bd",
+      "line": 228,
+      "blob": "3b1de8b49d7b49a12ad232d7ab22724a6c51c275",
       "check": "regex"
     },
     {
@@ -115,7 +115,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 208,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -124,7 +124,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 222,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -133,7 +133,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 222,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -142,7 +142,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 213,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -151,7 +151,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 223,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -160,7 +160,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 223,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -169,7 +169,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 229,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -178,7 +178,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 229,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -190,7 +190,7 @@
         95,
         96
       ],
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -199,7 +199,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 324,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -208,7 +208,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 337,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -217,7 +217,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 337,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -226,7 +226,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 337,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -235,7 +235,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 335,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -244,7 +244,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 342,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -253,7 +253,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 247,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -262,7 +262,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 252,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -271,7 +271,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 252,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -280,16 +280,16 @@
       "source": "GN",
       "path": "docs/guide.md",
       "line": 52,
-      "blob": "fba9b36e9e7f39414554420c3151b87153fe99a2",
+      "blob": "a48e4d391e70deac1da195d02b31fc88ad953e28",
       "check": "regex"
     },
     {
       "id": "F-RA-CONF-AREAS",
-      "display": "thirteen",
+      "display": "fourteen",
       "source": "RA",
       "path": "README.md",
       "line": 48,
-      "blob": "237fbca7f4cb3541ab587fed829515fb44302bc3",
+      "blob": "da9ceb76557de5ea560152f0302dc763c3e6c26d",
       "check": "regex+count"
     },
     {
@@ -297,8 +297,8 @@
       "display": "sixteen",
       "source": "API",
       "path": "README.md",
-      "line": 61,
-      "blob": "dbf4a79ca0a9b2d1197bf075d96d3204204734d6",
+      "line": 72,
+      "blob": "e7a063d0c3a6c2989fac864ca04a80ed53fd5e87",
       "check": "regex"
     },
     {
@@ -307,7 +307,7 @@
       "source": "FW",
       "path": "docs/guides/CLUSTER_GUIDE.md",
       "line": 552,
-      "blob": "7ec9c5ff270bbdbb1ffd03bd447bf34ca5823f13",
+      "blob": "c8edc215fa7187b9fbbb51482a9a1ce69b697caa",
       "check": "regex"
     }
   ]

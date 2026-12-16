@@ -34,7 +34,7 @@ FACTS = [
     Fact("ra-libs-domains", "RA", R, (161, 169), "regulatory"),
     Fact("ra-libs-doc", "RA", R, 104, "the ten libraries, the doc block"),
     Fact("ra-studio", "RA", R, 51, "a visual editor"),
-    Fact("ra-studio-ed", "RA", "docs/WRITING_SUTRAS.md", 1052, "Studio is the visual editor of a folder of Sutras"),
+    Fact("ra-studio-ed", "RA", "docs/WRITING_SUTRAS.md", 1066, "Studio is the visual editor of a folder of Sutras"),
     Fact("ra-passage", "RA", R, 102, "the passage of words the Studio turns into a Sutra"),
     Fact("ra-genui", "RA", R, 53, "rows never pass through the model"),
     Fact("ra-genui-nine", "RA", R, 53, "nine MCP tools"),
@@ -54,6 +54,13 @@ FACTS = [
     Fact("ra-rm-3", "RA", "docs/ROADMAP.md", (124, 125), "the language has no AI key"),
     Fact("ra-rm-4", "RA", "docs/ROADMAP.md", (144, 145), "a Sutra is drawable as soon as its head"),
     Fact("ra-rm-5", "RA", "docs/ROADMAP.md", (151, 152), "writes a few lines of Sutra"),
+    Fact("ra-lang18", "RA", R, 46, "levels 1.0 to 1.8"),
+    Fact("ra-looks", "RA", "CHANGELOG.md", 24, "the looks of a chart"),
+    Fact("ra-looks2", "RA", "CHANGELOG.md", 24, "never a hex colour: the theme owns colour"),
+    Fact("ra-fmt", "RA", "CHANGELOG.md", 20, "a chart figure with its own format"),
+    Fact("ra-map-drill", "RA", "CHANGELOG.md", 22, "drill: true"),
+    Fact("ra-box", "RA", "CHANGELOG.md", 22, "a box chart's outliers"),
+    Fact("ra-live-bucket", "RA", "CHANGELOG.md", 22, "a live chart's bucket"),
     Fact("ra-docs", "RA", R, (98, 114), "WRITING_SUTRAS.md"),
     Fact("ra-docs2", "RA", R, (108, 111), "PROTOCOL.md"),
     Fact("ra-docs3", "RA", R, (110, 111), "GENUI_KIT.md"),
@@ -117,6 +124,13 @@ def build(d):
                  "Studio on a page of figures and a bar chart. Synthetic data.",
                  ["A visual editor over the same Sutra.", "A palette of library fragments and a live preview.",
                   "The passage of words the Studio turns into a Sutra."], ["ra-studio", "ra-studio-ed", "ra-passage"], img_w=6.8, side_size=18)
+    d.bullets("The language grows by adding, never by changing", [
+        "Every language level is read by the compiler; a Sutra of an older level compiles byte for byte.",
+        "A chart's looks are words of the panel: label density and position, label style, axes, legend, tones and small multiples. Tones are words, never a hex colour: the theme owns colour.",
+        "A chart figure may carry its own format.",
+        "A map drills into a clicked country; a box chart names the server's outliers and counts; a live chart asks for time buckets.",
+        "The server works every figure out; the Sutra only says where it goes."],
+        ["ra-lang18", "ra-looks", "ra-looks2", "ra-fmt", "ra-map-drill", "ra-box", "ra-live-bucket"])
     d.table_slide("The GenUI kit", ["", "Control path", "Data path"], [
         ["**Carries**", "fragment docs, table shapes (column names and types), the Sutra text, problems, board ids", "rows"],
         ["**Through the model**", "yes", "never: the agent names a table's source, the kit fetches it as the user"],

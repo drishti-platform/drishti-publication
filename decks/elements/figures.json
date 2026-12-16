@@ -3,11 +3,11 @@
   "figures": [
     {
       "id": "F-EL-LIBRARIES",
-      "display": "73",
+      "display": "76",
       "source": "EL",
       "path": "README.md",
       "line": 33,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex+count"
     },
     {
@@ -16,7 +16,7 @@
       "source": "EL",
       "path": "README.md",
       "line": 33,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -25,16 +25,16 @@
       "source": "EL",
       "path": "README.md",
       "line": 37,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
       "id": "F-EL-FAM-CHART",
-      "display": "6",
+      "display": "8",
       "source": "EL",
       "path": "README.md",
       "line": 38,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -43,7 +43,7 @@
       "source": "EL",
       "path": "README.md",
       "line": 39,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -52,7 +52,7 @@
       "source": "EL",
       "path": "README.md",
       "line": 40,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -61,7 +61,7 @@
       "source": "EL",
       "path": "README.md",
       "line": 41,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -70,16 +70,16 @@
       "source": "EL",
       "path": "README.md",
       "line": 42,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
       "id": "F-EL-FAM-GRID",
-      "display": "18",
+      "display": "19",
       "source": "EL",
       "path": "README.md",
       "line": 43,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -88,7 +88,7 @@
       "source": "EL",
       "path": "README.md",
       "line": 44,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -97,7 +97,7 @@
       "source": "EL",
       "path": "README.md",
       "line": 45,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -106,7 +106,7 @@
       "source": "EL",
       "path": "README.md",
       "line": 46,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -115,7 +115,7 @@
       "source": "EL",
       "path": "README.md",
       "line": 47,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -124,7 +124,7 @@
       "source": "EL",
       "path": "README.md",
       "line": 48,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -133,7 +133,7 @@
       "source": "EL",
       "path": "README.md",
       "line": 49,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
@@ -142,19 +142,19 @@
       "source": "EL",
       "path": "README.md",
       "line": 50,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     },
     {
       "id": "F-EL-SUM",
-      "display": "73",
+      "display": "76",
       "source": "EL",
       "path": "README.md",
       "line": [
         37,
         50
       ],
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "derived"
     },
     {
@@ -163,7 +163,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 324,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -172,7 +172,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 337,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -181,7 +181,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 337,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -190,7 +190,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 337,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -199,7 +199,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 335,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -208,7 +208,7 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 342,
-      "blob": "476ed4843a4bff48a2d8d86886bf804c0515c9c7",
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
     {
@@ -216,8 +216,8 @@
       "display": "384",
       "source": "EL",
       "path": "README.md",
-      "line": 93,
-      "blob": "74948d94318892b33dcf5a4ef31e4f39281d761b",
+      "line": 102,
+      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
       "check": "regex"
     }
   ]

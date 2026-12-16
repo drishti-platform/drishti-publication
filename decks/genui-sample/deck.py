@@ -20,6 +20,11 @@ DECK = {
 R = "README.md"
 M = "MEDIUM_POST.md"
 FACTS = [
+    Fact("gs-looks", "GS", "CHANGELOG.md", 6, "A chart panel may carry labelDensity, labelPosition, labelStyle, valueAxis, categoryAxis, legend, tones and multiples"),
+    Fact("gs-map", "GS", "CHANGELOG.md", 5, "A map panel with interact: { as: filter, by: [..] } gives the place a click picks"),
+    Fact("gs-chip", "GS", "CHANGELOG.md", 8, "shows one chip (Feed waiting, Feed stale, Feed off) in its head"),
+    Fact("gs-keys", "GS", "CHANGELOG.md", 7, "the keyboard table and the in-place view"),
+    Fact("gs-fit", "GS", "CHANGELOG.md", 10, "The line chart of a board is no longer empty"),
     Fact("gs-what", "GS", R, 4, "A standalone, full-featured sample of generative UI"),
     Fact("gs-synthetic", "GS", R, (6, 7), "Everything is synthetic. No model, no network, no Drishti server"),
     Fact("gs-tools", "GS", R, (4, 5), "assembles a Sutra"),
@@ -45,9 +50,9 @@ FACTS = [
     Fact("gs-ladder7", "GS", R, 84, "Tabs, drill, actions"),
     Fact("gs-ladder10", "GS", R, 88, "A full explain page"),
     Fact("gs-refine", "GS", R, 97, "Refinements keep working on the same screen"),
-    Fact("gs-trace", "GS", R, 100, "The Agent trace tab shows every tool call with its JSON-RPC request and result"),
-    Fact("gs-compat", "GS", R, 108, "Rachana (bundle, kit, libraries)"),
-    Fact("gs-compat2", "GS", R, 109, "Drishti Elements"),
+    Fact("gs-trace", "GS", R, 104, "The Agent trace tab shows every tool call with its JSON-RPC request and result"),
+    Fact("gs-compat", "GS", R, 112, "Rachana (bundle, kit, libraries)"),
+    Fact("gs-compat2", "GS", R, 113, "Drishti Elements"),
     Fact("gs-frag", "GS", "docs/REFERENCE.md", 227, "239 fragments in eleven libraries"),
     Fact("gs-frag2", "GS", "docs/REFERENCE.md", 227, "never from a recipe that names them"),
     Fact("gs-m-problem", "GS", M, 20, "Dashboards are slow to build"),
@@ -159,6 +164,13 @@ def build(d):
         "The agent can be mock or live; a remote MCP server can replace the built-in tools.",
         "A demo sign-in ships so the sample runs at once; it says so on the sign-in page and is to be changed before anyone else reaches it.",
         "The session is a signed cookie, and every POST must be same-origin."], ["gs-synthetic", "gs-run", "gs-run2", "gs-auth", "gs-m-remote", "gs-demo", "gs-cookie", "gs-csrf"])
+    d.bullets("What the painter draws on a board", [
+        "A chart panel may carry its looks as words: label density, position and style, axes, legend, tones and small multiples.",
+        "A map picks a place by a click and shades a zoomed country's regions.",
+        "A grid, chart or live panel over a feed that is waiting, stale or off shows one chip in its head.",
+        "A table can be read by the keyboard, and a view asked again is drawn in place.",
+        "A chart that was drawn before its style sheet arrived fits its box and is no longer empty."],
+        ["gs-looks", "gs-map", "gs-chip", "gs-keys", "gs-fit"])
     d.bullets("The look and the library", [
         "The chrome is the Drishti console's, with its {fig:F-GS-THEMES} themes.",
         "The agent composes every screen from fragments: {fig:F-GS-FRAGMENTS} fragments in {fig:F-GS-LIBRARIES} libraries.",

@@ -15,21 +15,21 @@ MATH_HOME = os.path.expanduser(os.environ.get("DRISHTI_MATH_HOME", "~/IdeaProjec
 
 # code -> (clone folder name or absolute path, tag)
 REPOS = {
-    "FW": ("drishti", "v2.9.11.i_10b"),
-    "RA": ("drishti-rachana", "v1.8.0"),
-    "EL": ("drishti-elements", "v4.0.1"),
-    "LK": ("drishti-lake", "v0.9.6"),
-    "API": ("drishti-api", "v0.10.0"),
-    "AI": ("drishti-ai", "v0.9.0"),
-    "EN": ("drishti-engines", "v0.3.0"),
-    "RK": ("drishti-risk", "v0.2.6"),
-    "RU": ("drishti-rupaka", "v0.10.0"),
-    "BK": ("drishti-banking", "v1.2.0"),
-    "BK2": ("drishti-banking", "v1.2.1"),
-    "GN": ("drishti-genomics", "v0.1.3"),
-    "GS": ("drishti-genui-sample", "v1.3.0"),
-    "IX": ("drishti-platform", "i10b"),
-    "MA": (MATH_HOME, "v0.1.0"),
+    "FW": ("drishti", "v2.9.11.i_11"),
+    "RA": ("drishti-rachana", "v1.9.0"),
+    "EL": ("drishti-elements", "v4.1.0"),
+    "LK": ("drishti-lake", "v0.10.0"),
+    "API": ("drishti-api", "v0.11.0"),
+    "AI": ("drishti-ai", "v0.9.1"),
+    "EN": ("drishti-engines", "v0.4.0"),
+    "RK": ("drishti-risk", "v0.3.0"),
+    "RU": ("drishti-rupaka", "v0.11.0"),
+    "BK": ("drishti-banking", "v1.3.0"),
+    "BK2": ("drishti-banking", "v1.3.0"),
+    "GN": ("drishti-genomics", "v0.1.4"),
+    "GS": ("drishti-genui-sample", "v1.4.0"),
+    "IX": ("drishti-platform", "i11"),
+    "MA": (MATH_HOME, "v0.2.0"),
 }
 ORG = "ORG"
 WINDOW = 3  # a needle may sit this many lines from the cited line
@@ -44,7 +44,14 @@ def clone_path(code: str) -> str:
     return folder if os.path.isabs(folder) else os.path.join(HOME, folder)
 
 
+# Until the release tags exist, DRISHTI_DECK_REFS=develop reads the products at their integration branches (math: the cut branch);
+# the build then checks every fact there. A release build runs without it, at the tags above.
+DEVELOP_REFS = {"MA": "cut/i11"}
+
+
 def tag_of(code: str) -> str:
+    if os.environ.get("DRISHTI_DECK_REFS") == "develop":
+        return DEVELOP_REFS.get(code, "origin/i11/develop")
     return REPOS[code][1]
 
 
@@ -91,7 +98,8 @@ def blob_id(code: str, path: str) -> str:
 @lru_cache(maxsize=None)
 def org_profile() -> str:
     """The organisation profile README (cited by section heading, not by line)."""
-    r = subprocess.run(["gh", "api", "repos/drishti-platform/.github/contents/profile/README.md", "-q", ".content"],
+    ref = os.environ.get("DRISHTI_ORG_REF") or ("i11/docs2" if os.environ.get("DRISHTI_DECK_REFS") == "develop" else "main")
+    r = subprocess.run(["gh", "api", f"repos/drishti-platform/.github/contents/profile/README.md?ref={ref}", "-q", ".content"],
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise SourceError("ORG: gh api failed: " + r.stderr.strip()[:200])

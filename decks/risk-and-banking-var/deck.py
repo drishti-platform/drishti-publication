@@ -22,21 +22,25 @@ R = "README.md"
 FACTS = [
     Fact("rk-engines", "RK", R, 20, "Market and counterparty risk as engines"),
     Fact("rk-summary", "RK", R, (5, 7), "each figure explained and with its formula workbook"),
-    Fact("rk-nohost", "RK", R, 24, "The product is built and proven without any host"),
-    Fact("rk-api", "RK", R, (24, 25), "compiles against the engine API"),
-    Fact("rk-two-files", "RK", R, (25, 27), "A host receives two files"),
-    Fact("rk-pins", "RK", R, 28, "installs the two JARs into its own folder"),
-    Fact("rk-market", "RK", R, 38, "the MR cube, FRTB-SA"),
-    Fact("rk-ccr", "RK", R, 39, "the SA-CCR and FVA playgrounds"),
-    Fact("rk-nb", "RK", R, 40, "modules with no engine registered"),
-    Fact("rk-tck", "RK", R, (46, 47), "recorded results of Drishti's own figures"),
-    Fact("rk-bit", "RK", "CHANGELOG.md", 6, "the default path is unchanged to the bit"),
-    Fact("api-bytes", "API", R, (76, 77), "two runs give the same bytes"),
+    Fact("rk-nohost", "RK", R, 34, "proven without any host by the API's kit"),
+    Fact("rk-api", "RK", R, 34, "Every engine here is built on the engine API"),
+    Fact("rk-two-files", "RK", R, 41, "A host receives two files"),
+    Fact("rk-pins", "RK", R, (44, 45), "installs the two JARs into its own engines folder"),
+    Fact("rk-market", "RK", R, 30, "sensitivity ladders, FRTB-SA, the regulatory report, limits"),
+    Fact("rk-quant", "RK", R, 52, "the one home of finance formulas: VaR, ES, backtests, stress windows, exposure, SIMM and FRTB-SA maths as pure functions over arrays"),
+    Fact("rk-quant2", "RK", R, 52, "depends on Drishti Math and the JDK only, never prices"),
+    Fact("rk-quant3", "RK", "CHANGELOG.md", 8, "the finance formulas of the VaR, exposure, SIMM and FRTB-SA lines moved out of risk-market and risk-ccr"),
+    Fact("rk-stream", "RK", "CHANGELOG.md", 6, "Kept books are built by streaming"),
+    Fact("rk-ccr", "RK", R, 31, "the SA-CCR and FVA playgrounds"),
+    Fact("rk-nb", "RK", R, 32, "modules with no engine registered"),
+    Fact("rk-tck", "RK", R, 70, "answers recorded from Drishti's own figures"),
+    Fact("rk-bit", "RK", "CHANGELOG.md", 14, "the default path is unchanged to the bit"),
+    Fact("api-bytes", "API", R, (87, 88), "two runs give the same bytes"),
     Fact("bk-app", "BK", R, (13, 15), "two modules on the one Drishti framework"),
     Fact("bk-oneway", "BK", R, (15, 16), "the framework names nothing here"),
-    Fact("bk-install", "BK", R, (47, 49), "The application's own folder"),
-    Fact("bk-synthetic", "BK", R, 80, "synthetic"),
-    Fact("bk-docs", "BK", R, 82, "Documents"),
+    Fact("bk-install", "BK", R, 60, "The application's own folder"),
+    Fact("bk-synthetic", "BK", R, 88, "synthetic"),
+    Fact("bk-docs", "BK", R, 97, "Documents"),
     Fact("vg-question", "BK", V, 150, "How much could this set of trades lose in one day, at 99% confidence"),
     Fact("vg-any", "BK", V, (154, 155), "Drishti answers it for any set of trades"),
     Fact("vg-reprice", "BK", V, (155, 156), "It never reprices anything"),
@@ -58,30 +62,29 @@ FACTS = [
     Fact("vg-rates", "BK", V, 286, "DESK:RATES by book VaR 74,633,680"),
     Fact("vg-rates-add", "BK", V, 294, "The components add up to the desk's VaR to the dollar"),
     Fact("vg-rates-hedge", "BK", V, (295, 296), "incremental VaR is negative"),
-    Fact("vg-sm", "BK", V, (3419, 3420), "Smoothed is a per-view choice, never stored and never official"),
-    Fact("vg-sm-weights", "BK", V, 3427, "the weights are 32 : 16 : 8 : 4 : 2 : 1 over 63"),
-    Fact("vg-sm-example", "BK", V, 3435, "3720 / 63 = 59.047619 (standard 50)"),
-    Fact("vg-sm-refuse", "BK", V, (3446, 3447), "A decay outside 0.20 to 0.80, or not a number, is refused in words (400) and never clamped"),
-    Fact("vg-sm-key", "BK", V, (3447, 3448), "a standard and a smoothed answer never share a cache entry"),
-    Fact("vg-sm-comp", "BK", V, (3443, 3444), "ES, component ES and the parametric figures are unchanged"),
-    Fact("vg-sm-page", "BK2", V, 3451, "(beside Parametric) is Standard or Smoothed"),
-    Fact("vg-sm-badge", "BK2", "CHANGELOG.md", 9, "Smoothed — not the official VaR"),
-    Fact("vg-sm-screen", "BK", V, 3451, "the VaR 99% figure of the Rates desk is 86.51m against 74.63m on Standard"),
+    Fact("vg-sm", "BK", V, (3354, 3355), "Smoothed is a per-view choice, never stored and never official"),
+    Fact("vg-sm-weights", "BK", V, 3362, "the weights are 32 : 16 : 8 : 4 : 2 : 1 over 63"),
+    Fact("vg-sm-example", "BK", V, 3370, "3720 / 63 = 59.047619 (standard 50)"),
+    Fact("vg-sm-refuse", "BK", V, (3381, 3382), "A decay outside 0.20 to 0.80, or not a number, is refused in words (400) and never clamped"),
+    Fact("vg-sm-key", "BK", V, (3382, 3383), "a standard and a smoothed answer never share a cache entry"),
+    Fact("vg-sm-comp", "BK", V, 3379, "ES, component ES and the parametric figures are unchanged"),
+    Fact("vg-sm-page", "BK2", V, 3386, "(beside Parametric) is Standard or Smoothed"),
+    Fact("vg-sm-badge", "BK2", "CHANGELOG.md", 40, "Smoothed — not the official VaR"),
+    Fact("vg-sm-screen", "BK", V, 3388, "the VaR 99% figure of the Rates desk is 86.51m against 74.63m on Standard"),
     Fact("vg-pv-fit", "BK", V, (1029, 1030), "the normal distribution fitted to the scope's own scenario P&L vector"),
     Fact("vg-pv-never", "BK", V, (1030, 1031), "cross-check, never the official VaR"),
     Fact("vg-pv-hist", "BK", V, (1031, 1032), "limits, limit use, backtesting, official records and regulatory reports stay historical"),
-    Fact("vg-pv-z", "BK", V, 4082, "2.3263 at 99%"),
-    Fact("vg-pv-pos", "BK", V, (4124, 4126), "Positive: the scenario tail is heavier than the normal predicts"),
-    Fact("vg-pv-onestat", "BK", V, (4126, 4127), "so one extreme day moves it"),
-    Fact("vg-pv-bank", "BK", V, 6892, "parametric VaR 122,130,910 USD = z·σ − μ = 2.3263 × 53,901,012 − (3,261,595)"),
-    Fact("vg-pv-read", "BK", V, (6912, 6914), "a negative gap of −10,089,265 (−8.3%)"),
-    Fact("vg-pv-milder", "BK", V, (6913, 6914), "the bank's worst days were milder than a normal with the same σ predicts"),
-    Fact("vg-mem", "BK", V, (5050, 5053), "0.72 GB a date on average"),
-    Fact("vg-mem-formula", "BK", V, 5051, "0.77 GB a book"),
-    Fact("vg-nb-age", "BK", V, (3484, 3487), "The design listed age-weighted"),
-    Fact("vg-nb-dgv", "BK", V, 3952, "Delta-gamma-vega VaR, on request (design, not built: parked)"),
-    Fact("vg-nb-factor", "BK", V, 4019, "Statistical factor VaR, estimated from scenario P&L (design, not built: parked)"),
-    Fact("org-next", "ORG", "What's next", None, "The native maths module grows from the Drishti Math preview"),
+    Fact("vg-pv-z", "BK", V, 3910, "2.3263 at 99%"),
+    Fact("vg-pv-pos", "BK", V, 3953, "Positive: the scenario tail is heavier than the normal predicts"),
+    Fact("vg-pv-onestat", "BK", V, 3955, "so one extreme day moves it"),
+    Fact("vg-pv-bank", "BK", V, 6536, "parametric VaR 122,130,910 USD = z·σ − μ = 2.3263 × 53,901,012 − (3,261,595)"),
+    Fact("vg-pv-read", "BK", V, 6556, "a negative gap of −10,089,265 (−8.3%)"),
+    Fact("vg-pv-milder", "BK", V, 6557, "the bank's worst days were milder than a normal with the same σ predicts"),
+    Fact("vg-mem", "BK", V, 4810, "0.72 GB a date on average"),
+    Fact("vg-mem-formula", "BK", V, 4808, "0.77 GB a book"),
+    Fact("vg-nb-age", "BK", V, 3421, "age-weighted and filtered methods"),
+    Fact("vg-nb-dgv", "BK", V, 3884, "Delta-gamma-vega VaR (sensitivities times factor shocks, beside full revaluation) is not built"),
+    Fact("vg-nb-factor", "BK", V, 3888, "Statistical factor VaR (drivers estimated from scenario P&L) is not built"),
 ]
 
 
@@ -167,10 +170,10 @@ def build(d):
                   "Positive means the tail is heavier than the normal predicts. One extreme day moves the gap."],
                  ["vg-pv-bank", "vg-pv-read", "vg-pv-milder", "vg-pv-pos", "vg-pv-onestat"], img_w=6.3, side_size=16)
     d.cards("Exposure, FRTB-SA and SIMM on the same pattern", [
-        ("Market risk engine", "Historical and parametric VaR and ES, backtesting, currencies and scenario FX, intraday overlay, what-if on supplied vectors, system baskets, regulatory reports, sensitivities, the MR cube, FRTB-SA."),
+        ("Market risk engine", "Historical and parametric VaR and ES, backtesting, currencies and scenario FX, intraday overlay, what-if on supplied vectors, system baskets, sensitivity ladders, FRTB-SA, the regulatory report, limits."),
         ("Counterparty risk engine", "Exposure from supplied simulator paths (EE, EPE, EEPE, PFE), netting and collateral, pre-deal check, what-if paths, the official exposure, SIMM, the SA-CCR and FVA playgrounds."),
-        ("The same pattern", "Each figure is explained and comes with its formula workbook, on one shared risk kernel."),
-    ], ["rk-market", "rk-ccr", "rk-summary"], card_h=3.6)
+        ("Drishti Quant", "One home for the finance formulas, pure functions over arrays that never price; every figure is explained, with its formula workbook, on one shared risk kernel."),
+    ], ["rk-market", "rk-ccr", "rk-summary", "rk-quant", "rk-quant2", "rk-quant3", "rk-stream"], card_h=3.6)
     d.chapter_opener("03", "Evidence", "Evidence: the demo bank, proof without a host, and memory at scale.")
     s = d.content("The demo bank: {fig:F-VAR-DESKS-N} desks", ["vg-desks", "vg-credit", "vg-parts", "bk-synthetic"])
     rows = [[n, "{fig:F-VAR-DESK-%s}" % n] for n in ["COMM", "CREDIT", "EQD", "FI", "FX", "INFL", "MM", "RATES", "SFT", "STRUCT"]]
@@ -202,11 +205,10 @@ def build(d):
         ("Backtest on the headline", "The bank's headline carries its backtest result as a zone."),
     ], ["rk-two-files", "bk-install", "vg-stamp", "vg-backtest"], cols=2, card_h=2.2)
     d.chapter_opener("05", "Roadmap", "Roadmap: what is not built, said plainly.")
-    s = d.content("Not built", ["vg-nb-age", "vg-nb-dgv", "vg-nb-factor", "rk-nb", "org-next"])
+    s = d.content("Not built", ["vg-nb-age", "vg-nb-dgv", "vg-nb-factor", "rk-nb"])
     items = [("NOT BUILT", "Age-weighted and filtered methods."), ("NOT BUILT", "Delta-gamma-vega VaR on request."),
              ("NOT BUILT", "Statistical factor VaR, estimated from scenario P&L."),
-             ("NOT BUILT", "Liquidity and climate engines: modules with no registered engine."),
-             ("PLANNED", "Native maths grows from the Drishti Math preview.")]
+             ("NOT BUILT", "Liquidity and climate engines: modules with no registered engine.")]
     y = 1.95
     for pill, txt in items:
         s.pill(pill, T.MARGIN, y + 0.07)

@@ -160,10 +160,10 @@ def build(d):
         "The Glue check creates a database and a table written by Drishti's loader, reads it back bit for bit and drops it. A zero exit means Glue works end to end."],
         ["cg-dry", "cg-env", "cg-dry-print", "cg-glue-check"])
     d.bullets("The same answers on every store", [
-        "A case is data. The parity kit runs it on each store: Delta, Iceberg and plain files.",
+        "A case is data. The parity kit runs it on each store: Delta, Iceberg, plain files, PostgreSQL and Aerospike.",
         "The same case runs again with the lake in memory and with the lake on S3, against an in-process S3 simulator.",
         "A store conforms when its answer equals the others'. No difference is declared today.",
-        "The {fig:F-LK-STORES} stores are feature-identical, on local disk, on S3 or in memory."],
+        "The {fig:F-LK-STORES} stores are feature-identical; the file stores run on local disk, on S3 or in memory."],
         ["lk-matrix", "lk-conform", "lk-none", "lk-identical"])
     d.chapter_opener("04", "Operating it", "Operating it: maintenance, rolling upgrades, three machines, recovery and cost.")
     d.bullets("Maintenance and storage tiers by business date", [

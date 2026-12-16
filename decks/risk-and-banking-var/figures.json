@@ -7,7 +7,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 150,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -16,7 +16,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 156,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -25,7 +25,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 181,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -34,7 +34,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 182,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -43,7 +43,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 182,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -52,7 +52,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 212,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -61,7 +61,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 213,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -70,7 +70,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 217,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -79,7 +79,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 218,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -88,7 +88,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 289,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -97,7 +97,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 290,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -106,7 +106,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 291,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -115,7 +115,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 286,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -124,7 +124,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 289,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -132,8 +132,8 @@
       "display": "6",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 3420,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 3358,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -141,8 +141,8 @@
       "display": "0.5",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 3420,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 3359,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -150,8 +150,8 @@
       "display": "32 : 16 : 8 : 4 : 2 : 1 over 63",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 3427,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 3365,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -159,8 +159,8 @@
       "display": "50.8%",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 3427,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 3365,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -168,8 +168,8 @@
       "display": "59.047619",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 3435,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 3373,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -177,8 +177,8 @@
       "display": "50",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 3435,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 3373,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -186,8 +186,8 @@
       "display": "0.20 to 0.80",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 3420,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 3359,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -195,8 +195,8 @@
       "display": "86.51m",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 3451,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 3391,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -204,8 +204,8 @@
       "display": "74.63m",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 3451,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 3391,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -213,8 +213,8 @@
       "display": "2.3263",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 4082,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 3913,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -223,7 +223,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 247,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -231,8 +231,8 @@
       "display": "122,130,910",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 6892,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 6539,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -240,8 +240,8 @@
       "display": "53,901,012",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 6892,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 6539,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -249,8 +249,8 @@
       "display": "3,261,595",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 6892,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 6539,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -258,8 +258,8 @@
       "display": "−10,089,265",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 6892,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 6539,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -267,8 +267,8 @@
       "display": "−8.3%",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 6892,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 6539,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -277,7 +277,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 265,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -286,7 +286,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 269,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -295,7 +295,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 270,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -304,7 +304,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 271,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -313,7 +313,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 272,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -322,7 +322,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 273,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -331,7 +331,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 274,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -340,7 +340,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 275,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -349,7 +349,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 276,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -358,7 +358,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 277,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -367,7 +367,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 278,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -376,7 +376,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 280,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     },
     {
@@ -385,7 +385,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 280,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -394,7 +394,7 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 250,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -402,8 +402,8 @@
       "display": "1,000,000",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 5050,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 4810,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -411,8 +411,8 @@
       "display": "6 GB",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 5052,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 4815,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -420,8 +420,8 @@
       "display": "0.77 GB",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 5051,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 4811,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -429,8 +429,8 @@
       "display": "0.58 GB",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 5053,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 4813,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -438,8 +438,8 @@
       "display": "0.86 GB",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 5053,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 4813,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "regex"
     },
     {
@@ -447,8 +447,8 @@
       "display": "0.72 GB",
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 5053,
-      "blob": "ea93a93538d6d3a74e11da04be4e69a773913d7a",
+      "line": 4813,
+      "blob": "49cf8a6eb0dc8e8746b919431a7345050770d486",
       "check": "derived"
     }
   ]

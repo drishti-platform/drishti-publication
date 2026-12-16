@@ -23,7 +23,7 @@ FACTS = [
     Fact("gn-what", "GN", R, (13, 14), "variants, genes, samples and cohorts"),
     Fact("gn-oneframework", "GN", R, (13, 15), "on the one Drishti framework (one server, one console)"),
     Fact("gn-module", "GN", R, (14, 15), "It is a module"),
-    Fact("gn-nomix", "GN", R, (15, 16), "Genomics and banking never mix in one install"),
+    Fact("gn-nomix", "GN", R, 14, "Genomics and Banking never mix in one install"),
     Fact("gn-oneway", "GN", R, 18, "the framework knows nothing of it"),
     Fact("gn-sdk", "GN", "module.yaml", (16, 17), "built from the Module SDK alone"),
     Fact("gn-third", "GN", "module.yaml", (27, 28), "it reaches no kernel internals"),
@@ -45,22 +45,22 @@ FACTS = [
     Fact("gn-explain", "GN", G, (70, 72), "Every mark opens the server's Explain"),
     Fact("gn-explain2", "GN", G, (70, 71), "the steps with their tables and row counts"),
     Fact("gn-demo", "GN", G, (27, 28), "120 variants, 24 samples in two cohorts, eight genes"),
-    Fact("gn-synthetic", "GN", R, 55, "Every sample and variant shipped is synthetic"),
+    Fact("gn-synthetic", "GN", R, 30, "every sample and variant shipped is synthetic"),
     Fact("en-wb", "EN", R, 29, "genomics-workbench"),
     Fact("en-wb-in", "EN", R, 29, "nine contracts of the genomics and protein packs"),
     Fact("en-status", "EN", R, 9, "all five engines are built and pass their unit tests and the whole kit"),
     Fact("en-recorded", "EN", R, (48, 49), "expected tables from Drishti's committed answers.json"),
     Fact("en-fixture", "EN", R, 48, "60 samples, 300 variants"),
     Fact("en-installs", "EN", R, 34, "genomics-workbench is installed by the Drishti Genomics application into its own engines folder"),
-    Fact("gn-install", "GN", R, (49, 51), "writes the application's own folder"),
-    Fact("gn-install2", "GN", R, (50, 51), "genomics.ini"),
-    Fact("gn-never", "GN", R, (50, 51), "are never written"),
-    Fact("gn-run", "GN", R, (53, 54), "Genomics and Banking never mix in one install"),
-    Fact("org-next", "ORG", "What's next", None, "the console runs on the published client, and API 1.0 is declared"),
+    Fact("gn-install", "GN", R, 55, "writes the application's own folder"),
+    Fact("gn-install2", "GN", R, 55, "genomics.ini"),
+    Fact("gn-never", "GN", R, 56, "are never written"),
+    Fact("gn-run", "GN", R, 14, "Genomics and Banking never mix in one install"),
+    Fact("api-promise", "API", "CHANGELOG.md", 6, "1.0.0 is declared with the Python SDK and the closed published surface"),
     Fact("ra-research", "RA", R, 167, "for research and clinical-research display only"),
-    Fact("gn-docs", "GN", R, (45, 47), "Deployment"),
-    Fact("gn-docs2", "GN", R, (45, 47), "QA"),
-    Fact("gn-docs3", "GN", R, (54, 54), "To load your own files"),
+    Fact("gn-docs", "GN", R, 79, "Deployment"),
+    Fact("gn-docs2", "GN", R, 58, "QA"),
+    Fact("gn-docs3", "GN", R, 58, "To load your own files"),
     Fact("gn-docs4", "GN", G, (25, 27), "Load your own genomics files"),
 ]
 
@@ -74,7 +74,7 @@ def build(d):
         ("What it brings", "{fig:F-GN-PACKS} packs, {fig:F-GN-KINDS} kinds and {fig:F-GN-WORDS} command words; a loader for VCF files and tables; six visuals; Explain on every mark."),
         ("What is proven", "About {fig:F-GN-SHOWCASE} synthetic, seeded rows, and an engine that passes the engine kit on a recorded fixture."),
         ("What is planned", "No genomics-specific plan is published; two platform items apply.", "PLANNED"),
-    ], ["gn-oneframework", "gn-sdk", "gn-packs", "gn-showcase", "org-next"],
+    ], ["gn-oneframework", "gn-sdk", "gn-packs", "gn-showcase", "api-promise"],
         "Five questions: what it is, why it exists, what it brings, what is proven, what is planned. Everything shown is synthetic.")
     d.chapter_opener("01", "Why", "Why: a second field tests that the platform is not about finance.")
     d.two_col("A second field tests the platform",
@@ -132,10 +132,10 @@ def build(d):
         "The framework install and the base and secret settings are never written.",
         "Genomics and Banking never mix in one install."], ["gn-install", "gn-install2", "gn-never", "gn-run"])
     d.chapter_opener("05", "Roadmap", "Roadmap: no genomics-specific plan is published.")
-    s = d.content("What comes next", ["org-next", "ra-research"])
-    s.text(T.MARGIN, 1.85, 12.1, 0.9, "No genomics-specific plan is published. Two platform items apply to every application:", size=18, name="Roadmap intro")
+    s = d.content("What comes next", ["api-promise", "ra-research"])
+    s.text(T.MARGIN, 1.85, 12.1, 0.9, "No genomics-specific plan is published. One platform item applies to every application:", size=18, name="Roadmap intro")
     y = 2.9
-    for txt in ["The console runs on the published client.", "The first stable API is declared."]:
+    for txt in ["The first stable API is declared with its Python SDK."]:
         s.pill("PLANNED", T.MARGIN, y + 0.07)
         s.text(2.2, y, 10.5, 0.5, txt, size=20, anchor="m", name="Roadmap item")
         y += 0.9

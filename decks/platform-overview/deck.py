@@ -32,11 +32,11 @@ FACTS = [
     Fact("fw-modules-ship", "FW", R, (40, 42), "Reference data, external data, news and events, and market data are the modules that ship"),
     Fact("fw-admin-modules", "FW", R, (42, 44), "An administrator adds and removes modules on a running single server and grants them to roles"),
     Fact("fw-app-own-repo", "FW", R, (57, 59), "A whole application of one field is its own repository"),
-    Fact("fw-four-parts", "FW", R, (61, 62), "It is built from four parts"),
-    Fact("fw-kernel", "FW", R, 65, "domain-free"),
-    Fact("fw-console", "FW", R, 66, "in front of one kernel or a cluster"),
-    Fact("fw-engines", "FW", R, 67, "computations delivered as JARs built against a JDK-only API"),
-    Fact("fw-modules", "FW", R, 68, "never brings connectors or credentials"),
+    Fact("fw-four-parts", "FW", R, 69, "It is built from four parts"),
+    Fact("fw-kernel", "FW", R, 73, "domain-free"),
+    Fact("fw-console", "FW", R, 74, "in front of one kernel or a cluster"),
+    Fact("fw-engines", "FW", R, 75, "computations delivered as JARs built against a JDK-only API"),
+    Fact("fw-modules", "FW", R, 76, "never brings connectors or credentials"),
     Fact("fw-no-install", "FW", R, (125, 126), "Drishti never makes an environment and never installs a package"),
     Fact("fw-production", "FW", R, (153, 157), "an upgrade switches one link and a rollback switches it back"),
     Fact("fw-docs", "FW", R, (177, 193), "DEPLOYMENT_AND_QA_GUIDE.md"),
@@ -66,19 +66,22 @@ FACTS = [
     Fact("lk-not-query", "LK", R, 31, "It is not a query engine and not a catalog service"),
     Fact("lk-tck", "LK", "docs/TCK.md", (4, 6), "a store is conformant when its answer equals the others'"),
     Fact("lk-declared", "LK", "docs/TCK.md", (5, 6), "which today declares none"),
-    Fact("api-engines", "API", R, (47, 49), "No engine is compiled into a host"),
-    Fact("api-laws", "API", R, 61, "the sixteen laws"),
-    Fact("api-same-bytes", "API", R, (76, 77), "two runs give the same bytes"),
-    Fact("api-jdk", "API", R, 75, "It needs a JDK 21 and nothing else"),
-    Fact("api-promise", "API", "CHANGELOG.md", 6, "a promise of no further break"),
-    Fact("rk-jars", "RK", R, (25, 27), "A host receives two files"),
+    Fact("api-engines", "API", R, (58, 59), "No engine is compiled into a host"),
+    Fact("api-laws", "API", R, 72, "the sixteen laws"),
+    Fact("api-same-bytes", "API", R, (87, 88), "two runs give the same bytes"),
+    Fact("api-jdk", "API", R, 86, "It needs a JDK 21 and nothing else"),
+    Fact("lk-rm-azure", "LK", "docs/ROADMAP.md", 20, "Azure and GCS as StorageProviders"),
+    Fact("el-rm-1", "EL", "docs/ROADMAP.md", (21, 22), "Helpers for Python, Java and Node"),
+    Fact("ma-flight", "MA", "README.md", 43, "remote Python workers over Arrow Flight: design only"),
+    Fact("api-promise", "API", "CHANGELOG.md", 29, "a promise of no further break"),
+    Fact("rk-jars", "RK", R, 41, "A host receives two files"),
     Fact("ai-optional", "AI", R, 12, "AI is optional by rule"),
     Fact("gn-sdk", "GN", "module.yaml", (16, 17), "built from the Module SDK alone"),
-    Fact("gn-nomix", "GN", R, (15, 16), "Genomics and banking never mix in one install"),
+    Fact("gn-nomix", "GN", R, 14, "Genomics and Banking never mix in one install"),
     Fact("gn-invented", "GN", "docs/guide.md", (52, 54), "Everything is invented"),
     Fact("bk-app", "BK", R, (13, 15), "two modules on the one Drishti framework"),
     Fact("bk-var", "BK", "modules/banking/guides/VAR_GUIDE.md", (247, 252), "VaR 99% 112,041,646 USD"),
-    Fact("bk-synthetic", "BK", R, 80, "synthetic"),
+    Fact("bk-synthetic", "BK", R, 88, "synthetic"),
     Fact("org-what", "ORG", "", None, "explains every figure"),
     Fact("org-described", "ORG", "", None, "Screens are described, not coded."),
     Fact("org-safe", "ORG", "", None, "Nothing generated runs."),
@@ -86,8 +89,13 @@ FACTS = [
     Fact("org-alone", "ORG", "", None, "The parts stand alone."),
     Fact("org-products", "ORG", "Products", None, "Drishti Rachana"),
     Fact("org-apps", "ORG", "Applications", None, "Drishti Genomics"),
-    Fact("org-preview", "ORG", "Recent releases", None, "not yet used by any product"),
-    Fact("org-next", "ORG", "What's next", None, "the Sutra painter becomes the only report painter"),
+    Fact("org-math", "ORG", "Products", None, "maths, statistics, optimisation, simulation and frames for large data"),
+    Fact("org-quant", "ORG", "Products", None, "and Drishti Quant, the finance formulas"),
+    Fact("org-lake5", "ORG", "Products", None, "one storage API over Delta, Iceberg, files, PostgreSQL, Aerospike and memory"),
+    Fact("fw-pyfn", "FW", "README.md", 63, "Python functions in one catalogue with the engines' declared functions"),
+    Fact("fw-frames", "FW", "README.md", 64, "is run as one plan over the tables the person may read, on the Java engine or on Polars"),
+    Fact("fw-kept", "FW", "README.md", 65, "builds queue for a slot, so a second open waits and says so instead of failing"),
+    Fact("fw-mcpfeed", "FW", "README.md", 66, "a live table can follow a SAJHA streaming tool"),
 ]
 
 
@@ -105,9 +113,8 @@ def build(d):
                           "library, and applications on top."),
         ("Who it is for", "People who must explain a figure, and the architects, developers and analysts who build the screens, "
                           "engines and modules behind it."),
-        ("Where it is going", "Not built yet: the Sutra painter as the only report painter, settled BI names, the first stable API "
-                              "and native maths.", "PLANNED"),
-    ], ["org-what", "fw-what", "org-described", "org-safe", "org-next"],
+        ("Where it is going", "Not built yet: the first stable API, declared with its Python SDK, and the designs listed in each product's roadmap.", "PLANNED"),
+    ], ["org-what", "fw-what", "org-described", "org-safe", "api-promise"],
         "Five questions: what it is, what is different, what is in it, who it is for, and where it is going.")
     # 3 opener
     d.chapter_opener("01", "Why", "Why this exists: a new question should not need a new screen, a new copy and a new report.")
@@ -158,15 +165,18 @@ def build(d):
               "No framework, no build step, no CDN. The server computes every figure; Elements draws it."],
         box_h=2.9)
     # 10
-    s = d.content("One lake over Delta, Iceberg, files and memory", ["lk-stores", "lk-loads", "lk-healthy", "lk-not-query"])
+    s = d.content("One lake over five stores", ["lk-stores", "lk-loads", "lk-healthy", "lk-not-query"])
     s.box(T.MARGIN, 1.85, 12.13, 0.6, "FFFFFF", name="Interface banner", rounded=True, line=d.colour)
     s.text(T.MARGIN, 1.85, 12.13, 0.6, "One interface: read, write, load and keep healthy", size=18, bold=True, color=d.colour,
            align="c", anchor="m", name="Interface text")
-    for i, (nm, sub) in enumerate([("Delta", "official libraries"), ("Iceberg", "official libraries"), ("Plain files", "JSON Lines day files")]):
-        x = T.MARGIN + i * (3.84 + 0.305)
-        s.box(x, 2.65, 3.84, 1.25, "F3DEE2", name="Store box", rounded=True)
-        s.text(x, 2.7, 3.84, 0.55, nm, size=22, bold=True, color=d.colour, align="c", anchor="m", name="Store name")
-        s.text(x, 3.22, 3.84, 0.65, sub + "; local, on S3 or in memory", size=14, color=T.GREY, align="c", name="Store note")
+    bw = 2.3
+    gap = (12.13 - 5 * bw) / 4
+    for i, (nm, sub) in enumerate([("Delta", "official libraries"), ("Iceberg", "official libraries"), ("Plain files", "JSON Lines day files"),
+                                   ("PostgreSQL", "one table, one segment log"), ("Aerospike", "one table, one segment log")]):
+        x = T.MARGIN + i * (bw + gap)
+        s.box(x, 2.65, bw, 1.25, "F3DEE2", name="Store box", rounded=True)
+        s.text(x, 2.7, bw, 0.55, nm, size=20, bold=True, color=d.colour, align="c", anchor="m", name="Store name")
+        s.text(x, 3.22, bw, 0.65, sub, size=13, color=T.GREY, align="c", name="Store note")
     s.text(T.MARGIN, 4.15, 12.13, 2.4, [
         "The {fig:F-LK-STORES} stores are feature-identical, and a parity kit proves it case by case.",
         "Loads JSON Lines (plain, gzip, zstd, zip, tar) concurrently.",
@@ -176,12 +186,13 @@ def build(d):
     # 11
     d.two_col("Engines by contract; modules bring a field",
               ("Engines", ["An engine is a JAR made somewhere else, built against an API that needs only a JDK.",
-                           "A host loads it from its lib folder, checks the versions it was built against and refuses, in one sentence, what does not fit.",
-                           "No engine is compiled into a host. Drishti Risk is two such JARs, one engine each."]),
+                           "A host loads it from its lib folder and refuses, in one sentence, what does not fit.",
+                           "No engine is compiled into a host; Drishti Risk is two such JARs.",
+                           "Compute stays on the server: pack Python functions, frames, queued engine builds and MCP live feeds."]),
               ("Modules", ["A module brings a field: its data shapes, measures, screens and rules. It never brings connectors or credentials.",
                            "An administrator adds and removes modules on a running single server and grants them to roles.",
-                           "Reference, external, news and market data are the modules that ship with the framework."]),
-              ["api-engines", "fw-engines", "rk-jars", "fw-modules", "fw-admin-modules", "fw-modules-ship"])
+                          ]),
+              ["api-engines", "fw-engines", "rk-jars", "fw-pyfn", "fw-frames", "fw-kept", "fw-mcpfeed", "fw-modules", "fw-admin-modules", "fw-modules-ship"])
     # 12
     s = d.content("GenUI that is safe", ["fw-genui", "ra-mcp", "ra-two-paths", "org-safe"])
     bw, aw = 2.45, 0.5
@@ -207,17 +218,17 @@ def build(d):
         "There is no arrow from your data to the agent: that absence is the design."],
            size=20, bullet=True, space_after=8, count_bullets=True, name="GenUI bullets")
     # 13
-    s = d.content("The products, and the parts that stand alone", ["org-products", "org-apps", "org-preview", "fw-alone", "org-alone"])
+    s = d.content("The products, and the parts that stand alone", ["org-products", "org-apps", "org-math", "org-quant", "org-lake5", "fw-alone", "org-alone"])
     s.text(T.MARGIN, 1.75, 6.4, 0.4, "Products", size=18, bold=True, color=d.colour, name="Products heading")
     d.rows_list(s, T.MARGIN, 2.15, 6.4, [
         ("Drishti", "the framework: server, console, modules, lakes, cluster, pivot and BI, roles, masks, audit"),
         ("Rachana", "the Sutra language, its compiler, fragment libraries, the Data Protocol and Studio"),
         ("Elements", "plain JavaScript libraries for data-heavy screens, and the Sutra painter"),
-        ("Lake", "one storage API over Delta, Iceberg, files and memory, with a parity kit"),
+        ("Lake", "one storage API over Delta, Iceberg, files, PostgreSQL, Aerospike and memory, with a parity kit"),
         ("Tools", "shared, domain-free Java utilities"),
         ("API", "how to extend Drishti: the module API, the engine API and kit, the HTTP surface, the Python client"),
         ("Platform Engines", "the first-party engines: capacity, genomics workbench, indicators, query and Python"),
-        ("Risk", "market and counterparty credit risk as engines, one JAR for any host"),
+        ("Risk", "market and counterparty credit risk as engines, with Drishti Quant, the finance formulas"),
         ("AI", "model providers, guards, the MCP client and tool packs in one optional add-on"),
     ], 0.5, name_w=1.5)
     s.text(7.4, 1.75, 5.3, 0.4, "Applications", size=18, bold=True, color=d.colour, name="Applications heading")
@@ -226,7 +237,7 @@ def build(d):
         ("Genomics", "variants, genes, samples and cohorts, built on the Module SDK alone"),
         ("GenUI sample", "a standalone FastAPI application: ask, an agent writes a Sutra, the page paints it"),
         ("Rūpaka", "BI and GenBI on Sutra, installed as a module"),
-        ("Math", "not yet used by any product", "PREVIEW"),
+        ("Math", "maths, statistics, optimisation, simulation and frames for large data"),
     ], 0.62, name_w=1.35)
     s.box(7.4, 5.5, 5.33, 1.0, "F3DEE2", name="Callout", rounded=True)
     s.text(7.5, 5.52, 5.13, 0.96, "The parts stand alone: Rachana and Elements in your own Flask or FastAPI application, Lake as a Delta "
@@ -300,19 +311,17 @@ def build(d):
     # 22 opener
     d.chapter_opener("05", "Roadmap", "Roadmap: planned work only; none of it is built.")
     # 23
-    s = d.content("What comes next", ["org-next", "api-promise"])
-    s.text(T.MARGIN, 1.8, 12.1, 0.4, "Not built yet. The next breaking release is planned to bring:", size=18, bold=True, color=d.colour, name="Roadmap intro")
-    items = ["The Sutra painter becomes the only report painter.", "BI names are settled.", "The console runs on the published client.",
-             "The first stable API is declared: a promise of no further break."]
+    s = d.content("What comes next", ["api-promise", "lk-rm-azure", "el-rm-1", "ma-flight"])
+    s.text(T.MARGIN, 1.8, 12.1, 0.4, "Not built yet:", size=18, bold=True, color=d.colour, name="Roadmap intro")
+    items = [("PLANNED", "The first stable API is declared, with its Python SDK."),
+             ("NOT BUILT", "Azure and GCS storage back-ends for the lake."),
+             ("NOT BUILT", "Helpers that build a screen's ViewModel from Python, Java and Node."),
+             ("NOT BUILT", "Remote Python workers over Arrow Flight: a design only.")]
     y = 2.4
-    for it in items:
-        s.pill("PLANNED", T.MARGIN, y + 0.07)
+    for pill, it in items:
+        s.pill(pill, T.MARGIN, y + 0.07)
         s.text(2.2, y, 10.5, 0.45, it, size=18, anchor="m", name="Roadmap item")
-        y += 0.68
-    s.line(T.MARGIN, y + 0.1, 12.73, y + 0.1, name="Roadmap rule")
-    s.text(T.MARGIN, y + 0.2, 12.1, 0.35, "Beside it:", size=16, bold=True, color=d.colour, name="Roadmap beside")
-    s.pill("PLANNED", T.MARGIN, y + 0.67)
-    s.text(2.2, y + 0.6, 10.5, 0.45, "Native maths grows from the Drishti Math preview.", size=18, anchor="m", name="Roadmap item")
+        y += 0.8
     # 24 opener
     d.chapter_opener("A", "Appendix", "Appendix: how the numbers were derived, and related documents.")
     # 25
@@ -325,6 +334,6 @@ def build(d):
          "{fig:F-BM-GRID-ROWS} synthetic rows", "Benchmark document, the grid engine at one million rows"),
     ], ["Framework README", "How it fits", "Deployment and QA guide", "Benchmark document", "Cluster guide"],
         ["Drishti Risk and Banking VaR", "Drishti on AWS", "Drishti Rachana and Sutra", "Drishti Elements", "Drishti Lake",
-         "Drishti Rūpaka", "Drishti Genomics", "Drishti API", "Drishti GenUI sample", "Drishti Math (preview)"],
+         "Drishti Rūpaka", "Drishti Genomics", "Drishti API", "Drishti GenUI sample", "Drishti Math"],
         ["fw-docs", "fw-counts-table", "bm-machine"],
         "Derivations and related documents. The other decks are named here; they are listed in the repository README.")

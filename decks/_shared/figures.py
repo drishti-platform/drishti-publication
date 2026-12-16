@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from . import sources as S
 
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
-         "eleven": 11, "twelve": 12, "thirteen": 13, "sixteen": 16}
+         "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "sixteen": 16}
 NUM_TOKEN = re.compile(r"(?<![A-Za-z\d.,])\d(?:[\d,]*\d)?(?:\.\d+)?%?")
 
 
@@ -57,18 +57,18 @@ CG = "docs/guides/CLUSTER_GUIDE.md"
 VG = "modules/banking/guides/VAR_GUIDE.md"
 
 _LIST = [
-    _f("F-FW-LOC-PRODUCT", "731k lines", "FW", RD, 216, r"(\d+)k lines of product code", "731"),
-    _f("F-FW-LOC-TESTS", "281k lines", "FW", RD, 216, r"(\d+)k lines of tests", "281"),
-    _f("F-FW-LOC-DOCS", "213k lines", "FW", RD, 216, r"(\d+)k lines of documentation", "213"),
-    Figure(id="F-FW-TEST-SHARE", display="38%", kind="derived", derive=("share", "F-FW-LOC-TESTS", "F-FW-LOC-PRODUCT"),
-           expect="38", code="FW", path=RD, line=216,
+    _f("F-FW-LOC-PRODUCT", "735k lines", "FW", RD, 215, r"(\d+)k lines of product code", "735"),
+    _f("F-FW-LOC-TESTS", "289k lines", "FW", RD, 215, r"(\d+)k lines of tests", "289"),
+    _f("F-FW-LOC-DOCS", "213k lines", "FW", RD, 215, r"(\d+)k lines of documentation", "213"),
+    Figure(id="F-FW-TEST-SHARE", display="39%", kind="derived", derive=("share", "F-FW-LOC-TESTS", "F-FW-LOC-PRODUCT"),
+           expect="39", code="FW", path=RD, line=215,
            how=("Share of test code", "lines of tests divided by lines of product code, rounded to a whole percent",
                 "{fig:F-FW-LOC-TESTS} and {fig:F-FW-LOC-PRODUCT}", "Framework README, By the numbers")),
-    _f("F-FW-TEST-FILES", "1,605", "FW", RD, 232, r"Test files \| ([\d,]+):", "1605"),
-    _f("F-FW-ROUTES", "598", "FW", RD, 224, r"Console routes \| (\d+)", "598"),
-    _f("F-FW-REST", "702", "FW", RD, 225, r"Server REST handlers \| (\d+)", "702"),
-    _f("F-FW-PLUGINS", "13", "FW", RD, 229, r"(\d+) plugins \(a driver", "13"),
-    _f("F-FW-BUILTIN", "9", "FW", RD, 229, r"and (\d+) built-in types", "9"),
+    _f("F-FW-TEST-FILES", "1,664", "FW", RD, 231, r"Test files \| ([\d,]+):", "1664"),
+    _f("F-FW-ROUTES", "599", "FW", RD, 223, r"Console routes \| (\d+)", "599"),
+    _f("F-FW-REST", "704", "FW", RD, 224, r"Server REST handlers \| (\d+)", "704"),
+    _f("F-FW-PLUGINS", "12", "FW", RD, 228, r"(\d+) plugins \(a driver", "12"),
+    _f("F-FW-BUILTIN", "11", "FW", RD, 228, r"and (\d+) built-in types", "11"),
     _f("F-BM-MACHINE", "12 cores, 24 threads, 61 GB", "FW", BM, (95, 96),
        r"(\d+) cores, \d+ hardware threads.*?Memory \| \d+ GB", "12"),
     _f("F-BM-PIVOT-ROWS", "10,000,000", "FW", BM, 208, r"([\d,]+) rows of the synthetic", "10000000"),
@@ -86,12 +86,12 @@ _LIST = [
     _f("F-BM-GRID-SORT", "206.6 ms", "FW", BM, 335, r"sort by a number.*?\| ([\d.]+) /", "206.6"),
     _f("F-BM-GRID-HEAP", "313 MB", "FW", BM, 342, r"heap at the end \| (\d+) MB", "313"),
     _f("F-RA-MCP-TOOLS", "nine", "RA", RD, 53, r"(nine) MCP tools", "9"),
-    _f("F-RA-CONF-AREAS", "thirteen", "RA", RD, 48, r"cases in (thirteen) areas", "13",
-       count=("RA", "conformance/1", "dirs", 13)),
-    _f("F-EL-LIBRARIES", "73", "EL", RD, 33, r"is (\d+) libraries in \d+ layers", "73",
-       count=("EL", "elements", "prefix:drishti-", 73)),
-    _f("F-API-LAWS", "sixteen", "API", RD, 61, r"the (sixteen) laws", "16"),
-    _f("F-LK-STORES", "three", "LK", RD, 30, r"The (three) stores are feature-identical", "3"),
+    _f("F-RA-CONF-AREAS", "fourteen", "RA", RD, 48, r"cases in (fourteen) areas", "14",
+       count=("RA", "conformance/1", "dirs", 14)),
+    _f("F-EL-LIBRARIES", "76", "EL", RD, 33, r"is (\d+) libraries in \d+ layers", "76",
+       count=("EL", "elements", "prefix:drishti-", 76)),
+    _f("F-API-LAWS", "sixteen", "API", RD, 72, r"the (sixteen) laws", "16"),
+    _f("F-LK-STORES", "five", "LK", RD, 30, r"The (five) stores \(Delta, Iceberg, files, PostgreSQL, Aerospike\)", "5"),
     _f("F-AWS-MACHINES", "three", "FW", CG, 552, r"is (three) identical machines", "3"),
     _f("F-VAR-BANK", "112,041,646", "BK", VG, 247, r"VaR 99% ([\d,]+) USD", "112041646"),
     _f("F-VAR-TRADES", "9,572", "BK", VG, 252, r"(\d+) trades in \d+ positions", "9572"),
@@ -205,7 +205,7 @@ _DESKS = [("COMM", "17,514,512", 269), ("CREDIT", "130,670,864", 270), ("EQD", "
           ("SFT", "1,536,322", 277), ("STRUCT", "9,987,431", 278)]
 
 _LIST += [
-    _f("F-LK-CASES", "71", "LK", "tck/cases.txt", 0, "", "71", kind="count_lines"),
+    _f("F-LK-CASES", "73", "LK", "tck/cases.txt", 0, "", "73", kind="count_lines"),
     _d("F-VAR-SCENARIOS", "509", 156, r"each of (\d+) historical scenario days", "509"),
     _d("F-VAR-CONF-99", "99%", 150, r"at (99)% confidence", "99"),
     _d("F-VAR-CONF-ES", "97.5%", 182, r"\u03b1 = (97\.5)%: the mean", "97.5"),
@@ -225,28 +225,28 @@ _LIST += [
     _d("F-VAR-RATES-C2", "25,280,825", 290, r"BOOK-RATES-2 [\d,]+ ([\d,]+) ", "25280825"),
     _d("F-VAR-RATES-C3", "18,740,573", 291, r"BOOK-RATES-3 [\d,]+ ([\d,]+) ", "18740573", kind="derived", derive=("custom", "rates"), how=("The rates desk", "the three books' components add up to the desk's VaR", "the three components of the table", "VaR guide, components add up")),
     _d("F-VAR-RATES-INCR1", "\u22125,131,638", 289, r"BOOK-RATES-1 [\d,]+ [\d,]+ [\d.]+ (-[\d,]+) ", "-5131638"),
-    _d("F-SM-DECAY", "0.5", 3420, r"(0\.5) as shipped", "0.5"),
-    _d("F-SM-RANGE", "0.20 to 0.80", 3420, r"\u03bb \((0\.20 to 0\.80),", "0.20 to 0.80"),
-    _d("F-SM-WINDOW", "6", 3420, r"W = min\(k, (6)\)", "6"),
-    _d("F-SM-WEIGHTS", "32 : 16 : 8 : 4 : 2 : 1 over 63", 3427, r"weights are (32 : 16 : 8 : 4 : 2 : 1) over 63", "32 : 16 : 8 : 4 : 2 : 1",
+    _d("F-SM-DECAY", "0.5", 3359, r"(0\.5) as shipped", "0.5"),
+    _d("F-SM-RANGE", "0.20 to 0.80", 3359, r"\u03bb \((0\.20 to 0\.80),", "0.20 to 0.80"),
+    _d("F-SM-WINDOW", "6", 3358, r"W = min\(k, (6)\)", "6"),
+    _d("F-SM-WEIGHTS", "32 : 16 : 8 : 4 : 2 : 1 over 63", 3365, r"weights are (32 : 16 : 8 : 4 : 2 : 1) over 63", "32 : 16 : 8 : 4 : 2 : 1",
        kind="derived", derive=("custom", "weights"), how=("Smoothing weights", "powers of the decay scaled to whole numbers; the VaR day's share is the heaviest weight over the sum of weights", "decay {fig:F-SM-DECAY}, window {fig:F-SM-WINDOW}", "VaR guide, the smoothed tail point")),
-    _d("F-SM-SHARE", "50.8%", 3427, r"VaR day weighs (50\.8)%", "50.8", kind="derived", derive=("custom", "share"), how=("Smoothing weights", "", "", "")),
-    _d("F-SM-EXAMPLE", "59.047619", 3435, r"= (59\.047619) \(standard 50\)", "59.047619", kind="derived", derive=("custom", "example"), how=("Worked smoothed VaR", "the weighted sum of the six tail losses over the sum of weights, for the six worst losses of the worked example", "the weights above", "VaR guide, the smoothed tail point")),
-    _d("F-SM-STD", "50", 3435, r"\(standard (50)\)", "50"),
-    _d("F-SM-SCREEN-S", "86.51m", 3451, r"is (86\.51m) against", "86.51m"),
-    _d("F-SM-SCREEN-STD", "74.63m", 3451, r"against (74\.63m) on Standard", "74.63m"),
-    _d("F-PV-Z99", "2.3263", 4082, r"(2\.3263) at 99%", "2.3263", kind="derived", derive=("custom", "z99"), how=("Parametric VaR and its gap", "z is the inverse normal at the confidence; VaR is z times the standard deviation, minus the mean P&L; the gap is historical minus parametric, in percent the gap over the parametric VaR", "{fig:F-VAR-BANK}, {fig:F-PV-SIGMA}, {fig:F-PV-MU}", "VaR guide, parametric VaR")),
-    _d("F-PV-SIGMA", "53,901,012", 6892, r"\u00d7 ([\d,]+) \u2212 \(", "53901012"),
-    _d("F-PV-MU", "3,261,595", 6892, r"\u2212 \(([\d,]+)\)", "3261595"),
-    _d("F-PV-VAR", "122,130,910", 6892, r"parametric VaR ([\d,]+) USD", "122130910", kind="derived", derive=("custom", "pv"), how=("Parametric VaR and its gap", "", "", "")),
-    _d("F-PV-GAP", "\u221210,089,265", 6892, r"fat-tail gap (-[\d,]+) ", "-10089265", kind="derived", derive=("custom", "gap"), how=("Parametric VaR and its gap", "", "", "")),
-    _d("F-PV-GAP-PCT", "\u22128.3%", 6892, r"fat-tail gap -[\d,]+ \((-[\d.]+)%\)", "-8.3", kind="derived", derive=("custom", "gap_pct"), how=("Parametric VaR and its gap", "", "", "")),
-    _d("F-MEM-POS", "1,000,000", 5050, r"T = P = ([\d,]+)", "1000000"),
-    _d("F-MEM-HEAP", "6 GB", 5052, r"-Xmx(6)g", "6"),
-    _d("F-MEM-FORMULA", "0.77 GB", 5051, r"\u2248 (0\.77) GB a book", "0.77", estimate=True, how=("Memory at scale", "by formula: the sum of the terms for columns, nodes, scenarios and names; measured: the mean of the two dates' heap after collection", "{fig:F-MEM-POS} positions, {fig:F-MEM-A} and {fig:F-MEM-B}", "VaR guide, memory and scale")),
-    _d("F-MEM-A", "0.58 GB", 5053, r"took (0\.58) and 0\.86 GB", "0.58"),
-    _d("F-MEM-B", "0.86 GB", 5053, r"0\.58 and (0\.86) GB", "0.86"),
-    _d("F-MEM-AVG", "0.72 GB", 5053, r"(0\.72) GB a date on average", "0.72", kind="derived", derive=("custom", "mem"), how=("Memory at scale", "", "", "")),
+    _d("F-SM-SHARE", "50.8%", 3365, r"VaR day weighs (50\.8)%", "50.8", kind="derived", derive=("custom", "share"), how=("Smoothing weights", "", "", "")),
+    _d("F-SM-EXAMPLE", "59.047619", 3373, r"= (59\.047619) \(standard 50\)", "59.047619", kind="derived", derive=("custom", "example"), how=("Worked smoothed VaR", "the weighted sum of the six tail losses over the sum of weights, for the six worst losses of the worked example", "the weights above", "VaR guide, the smoothed tail point")),
+    _d("F-SM-STD", "50", 3373, r"\(standard (50)\)", "50"),
+    _d("F-SM-SCREEN-S", "86.51m", 3391, r"is (86\.51m) against", "86.51m"),
+    _d("F-SM-SCREEN-STD", "74.63m", 3391, r"against (74\.63m) on Standard", "74.63m"),
+    _d("F-PV-Z99", "2.3263", 3913, r"(2\.3263) at 99%", "2.3263", kind="derived", derive=("custom", "z99"), how=("Parametric VaR and its gap", "z is the inverse normal at the confidence; VaR is z times the standard deviation, minus the mean P&L; the gap is historical minus parametric, in percent the gap over the parametric VaR", "{fig:F-VAR-BANK}, {fig:F-PV-SIGMA}, {fig:F-PV-MU}", "VaR guide, parametric VaR")),
+    _d("F-PV-SIGMA", "53,901,012", 6539, r"\u00d7 ([\d,]+) \u2212 \(", "53901012"),
+    _d("F-PV-MU", "3,261,595", 6539, r"\u2212 \(([\d,]+)\)", "3261595"),
+    _d("F-PV-VAR", "122,130,910", 6539, r"parametric VaR ([\d,]+) USD", "122130910", kind="derived", derive=("custom", "pv"), how=("Parametric VaR and its gap", "", "", "")),
+    _d("F-PV-GAP", "\u221210,089,265", 6539, r"fat-tail gap (-[\d,]+) ", "-10089265", kind="derived", derive=("custom", "gap"), how=("Parametric VaR and its gap", "", "", "")),
+    _d("F-PV-GAP-PCT", "\u22128.3%", 6539, r"fat-tail gap -[\d,]+ \((-[\d.]+)%\)", "-8.3", kind="derived", derive=("custom", "gap_pct"), how=("Parametric VaR and its gap", "", "", "")),
+    _d("F-MEM-POS", "1,000,000", 4810, r"T = P = ([\d,]+)", "1000000"),
+    _d("F-MEM-HEAP", "6 GB", 4815, r"-Xmx(6)g", "6"),
+    _d("F-MEM-FORMULA", "0.77 GB", 4811, r"\u2248 (0\.77) GB a book", "0.77", estimate=True, how=("Memory at scale", "by formula: the sum of the terms for columns, nodes, scenarios and names; measured: the mean of the two dates' heap after collection", "{fig:F-MEM-POS} positions, {fig:F-MEM-A} and {fig:F-MEM-B}", "VaR guide, memory and scale")),
+    _d("F-MEM-A", "0.58 GB", 4813, r"took (0\.58) and 0\.86 GB", "0.58"),
+    _d("F-MEM-B", "0.86 GB", 4813, r"0\.58 and (0\.86) GB", "0.86"),
+    _d("F-MEM-AVG", "0.72 GB", 4813, r"(0\.72) GB a date on average", "0.72", kind="derived", derive=("custom", "mem"), how=("Memory at scale", "", "", "")),
 ]
 for _n, _v, _l in _DESKS:
     _LIST.append(_d("F-VAR-DESK-" + _n, _v, _l, r"\| " + _n + r" \| ([\d,]+) \|", _v.replace(",", "")))
@@ -398,14 +398,14 @@ FIGURES.update({f.id: f for f in _RA})
 
 
 # --- Elements figures ----------------------------------------------------------------------------
-_EL_FAMS = [("Foundation", 7, 37), ("Chart", 6, 38), ("Data", 2, 39), ("Designer", 3, 40), ("Events", 5, 41), ("Graph", 2, 42),
-            ("Grid", 18, 43), ("Inputs", 6, 44), ("Linked", 4, 45), ("Maps", 1, 46), ("Modules", 1, 47), ("Tables", 1, 48),
+_EL_FAMS = [("Foundation", 7, 37), ("Chart", 8, 38), ("Data", 2, 39), ("Designer", 3, 40), ("Events", 5, 41), ("Graph", 2, 42),
+            ("Grid", 19, 43), ("Inputs", 6, 44), ("Linked", 4, 45), ("Maps", 1, 46), ("Modules", 1, 47), ("Tables", 1, 48),
             ("Tree", 6, 49), ("Views", 11, 50)]
 _EL = [_f("F-EL-FAM-" + n.upper(), str(c), "EL", RD, ln, r"\| " + n + r" \| (\d+) \|", str(c)) for n, c, ln in _EL_FAMS]
 _EL += [
     _f("F-EL-LAYERS", "7", "EL", RD, 33, r"libraries in (\d+) layers", "7"),
-    _f("F-EL-SHA", "384", "EL", RD, 93, r"SHA-(384) hash", "384"),
-    Figure(id="F-EL-SUM", display="73", kind="derived", derive=("custom", "el_sum"), expect="73", code="EL", path=RD, line=(37, 50),
+    _f("F-EL-SHA", "384", "EL", RD, 102, r"SHA-(384) hash", "384"),
+    Figure(id="F-EL-SUM", display="76", kind="derived", derive=("custom", "el_sum"), expect="76", code="EL", path=RD, line=(37, 50),
            how=("Libraries by family", "the fourteen family counts of the table added up", "the family counts", "Elements README, The libraries")),
 ]
 _LIST += _EL
@@ -414,8 +414,8 @@ FIGURES.update({f.id: f for f in _EL})
 
 @extra("el_sum")
 def _el_sum():
-    return sum(c for _, c, _ in _EL_FAMS) == 73 and all(_cap("F-EL-FAM-" + n.upper()) == c for n, c, _ in _EL_FAMS), \
-        "the family counts do not add up to 73"
+    return sum(c for _, c, _ in _EL_FAMS) == 76 and all(_cap("F-EL-FAM-" + n.upper()) == c for n, c, _ in _EL_FAMS), \
+        "the family counts do not add up to 76"
 
 
 # --- Lake figures (benchmark document) -------------------------------------------------------------
@@ -506,11 +506,11 @@ def _api_groups():
 
 EXTRA["api_groups"] = lambda: (_api_groups() == 9, "the kit's groups are not nine")
 _API = [
-    _f("F-API-ENGINE-IFACES", "two", "API", RD, 57, r"\((two) interfaces, eight methods\)", "2"),
-    _f("F-API-ENGINE-METHODS", "eight", "API", RD, 57, r"two interfaces, (eight) methods", "8"),
-    _f("F-API-LIFE", "five", "API", RD, 146, r"the (five) lifecycle methods", "5"),
-    _f("F-API-OBS", "two", "API", RD, 147, r"and (two) observability methods", "2"),
-    Figure(id="F-API-GROUPS", display="nine", kind="derived", derive=("custom", "api_groups"), expect="9", code="API", path=RD, line=(79, 89),
+    _f("F-API-ENGINE-IFACES", "two", "API", RD, 66, r"\((two) interfaces, eight methods\)", "2"),
+    _f("F-API-ENGINE-METHODS", "eight", "API", RD, 66, r"two interfaces, (eight) methods", "8"),
+    _f("F-API-LIFE", "five", "API", RD, 157, r"the (five) lifecycle methods", "5"),
+    _f("F-API-OBS", "two", "API", RD, 158, r"and (two) observability methods", "2"),
+    Figure(id="F-API-GROUPS", display="nine", kind="derived", derive=("custom", "api_groups"), expect="9", code="API", path=RD, line=(86, 96),
            how=("Kit groups", "the rows of the kit's table of groups counted at the release tag", "the table in the Drishti API README",
                 "Drishti API README, The kit")),
 ]
@@ -532,9 +532,9 @@ FIGURES.update({f.id: f for f in _GS})
 
 # --- Math figures ----------------------------------------------------------------------------------------
 _MA = [
-    _f("F-MA-TUTORIALS", "twelve", "MA", "README.md", 96, r"Tutorial (12)", "12",
-       count=("MA", "docs/tutorials", "prefix:", 12)),
-    _f("F-MA-RECIPES", "twenty", "MA", "README.md", 97, r"Cookbook\]\(docs/COOKBOOK.md\): (twenty) short recipes", "twenty"),
+    _f("F-MA-TUTORIALS", "fourteen", "MA", "README.md", 110, r"Tutorial (14)", "14",
+       count=("MA", "docs/tutorials", "prefix:", 14)),
+    _f("F-MA-RECIPES", "twenty", "MA", "README.md", 111, r"Cookbook\]\(docs/COOKBOOK.md\): (twenty) short recipes", "twenty"),
 ]
 _LIST += _MA
 FIGURES.update({f.id: f for f in _MA})

@@ -30,20 +30,25 @@ FACTS = [
     Fact("ru-designer2", "RU", R, 33, "a report page with cross-filtering"),
     Fact("ru-passage", "RU", R, 34, "Passage to Design Brief to board, then tweak or design afresh, all from the UI; AI is optional"),
     Fact("ru-compute", "RU", R, 35, "push-down, thinning, streamed Arrow, honest caps"),
+    Fact("ru-looks", "RU", R, 34, "Charts with their looks as words of the panel"),
+    Fact("ru-histogram", "RU", R, 34, "a histogram of a numeric field with a drag brush that filters every other panel"),
+    Fact("ru-matrix-map", "RU", R, 34, "matrices with a colour scale per figure, maps that zoom into a clicked country and box charts"),
+    Fact("ru-live-chart", "RU", "CHANGELOG.md", 8, "The live chart leaves the old painter"),
+    Fact("ru-map-filter", "RU", "CHANGELOG.md", 7, "A map filters by a click and shades a zoomed country's regions"),
     Fact("ru-functions", "RU", R, 36, "User Python and Java analytic functions on the pivot function contract"),
     Fact("ru-uploads", "RU", R, 37, "Per-user private uploads (CSV, JSON, Parquet) and sharing of boards and data"),
     Fact("ru-bedrock", "RU", R, 38, "Rachana and Elements as the bedrock"),
-    Fact("ru-standalone", "RU", R, (42, 43), "only through the published API"),
-    Fact("ru-nocopy", "RU", R, (43, 44), "It holds no copy of the data and works out no figure"),
-    Fact("ru-user-rules", "RU", R, (44, 45), "as the person the token names, with their row rules and masks"),
-    Fact("ru-needs", "RU", R, 47, "Python 3.10 or later with PyYAML"),
-    Fact("ru-noinstall", "RU", R, 47, "nothing is installed"),
-    Fact("ru-token", "RU", R, (47, 48), "a config file that holds a token is refused"),
-    Fact("ru-controls", "RU", R, (68, 69), "the host filters nothing itself"),
-    Fact("ru-token-scope", "RU", R, (45, 45), "a personal API token"),
-    Fact("ru-preview", "RU", "CHANGELOG.md", 6, "the Sutra painter of the report page is a preview behind"),
-    Fact("ru-preview2", "RU", "CHANGELOG.md", 6, "The Studio canvas preview and the standalone Sutra host always use the Sutra painter"),
-    Fact("org-next", "ORG", "What's next", None, "the Sutra painter becomes the only report painter, BI names are settled"),
+    Fact("ru-standalone", "RU", R, 57, "only through the published API"),
+    Fact("ru-nocopy", "RU", R, 58, "It holds no copy of the data and works out no figure"),
+    Fact("ru-user-rules", "RU", R, 59, "as the person the token names, with their row rules and masks"),
+    Fact("ru-needs", "RU", R, 62, "Python 3.10 or later with PyYAML"),
+    Fact("ru-noinstall", "RU", R, 62, "nothing is installed"),
+    Fact("ru-token", "RU", R, 63, "a config file that holds a token is refused"),
+    Fact("ru-controls", "RU", R, 84, "the host filters nothing itself"),
+    Fact("ru-token-scope", "RU", R, 60, "a personal API token"),
+    Fact("ru-exit", "RU", "CHANGELOG.md", 39, "The setting goes in i11 when the ported browser tests are green under sutra"),
+    Fact("ru-nine", "RU", "CHANGELOG.md", 35, "Nine more visual types leave the old painter"),
+    Fact("ru-matrix-box", "RU", "CHANGELOG.md", 10, "Matrix, map and box leave the old painter"),
     Fact("bm-pivot-limits", "FW", B, (204, 205), "other lanes running beside it"),
     Fact("bm-pivot-read", "FW", B, 232, "one run, one machine"),
     Fact("bm-pivot-chart", "FW", B, (228, 229), "the thinning together"),
@@ -53,9 +58,9 @@ FACTS = [
     Fact("bm-gate", "FW", B, (290, 292), "A small, always-on guard for the BI engine"),
     Fact("bm-gate-fig", "FW", B, (313, 318), "warm p95"),
     Fact("bm-gate-limits", "FW", B, (310, 311), "One run on the reference workstation"),
-    Fact("ru-docs", "RU", R, (77, 83), "QA_GUIDE.md"),
-    Fact("ru-docs2", "RU", R, (79, 85), "ARCHITECTURE_AND_DESIGN.md"),
-    Fact("ru-docs3", "RU", R, 85, "own README, Help, guide and tutorial"),
+    Fact("ru-docs", "RU", R, 96, "QA_GUIDE.md"),
+    Fact("ru-docs2", "RU", R, 98, "ARCHITECTURE_AND_DESIGN.md"),
+    Fact("ru-docs3", "RU", R, 100, "own README, Help, guide and tutorial"),
 ]
 
 
@@ -67,8 +72,8 @@ def build(d):
         ("What is different", "One dashboard document, one designer, and numbers computed on the server."),
         ("What is in it", "Reports on a model, boards, governance, themes and Python visuals, served as Sutra; very large data handled on the server."),
         ("Two forms", "A module in Drishti, granted per user or role, and a standalone host that reads only through the published API."),
-        ("Where it is going", "Today the Sutra painter on report pages is a preview behind a setting. Planned: it becomes the only report painter.", "PLANNED"),
-    ], ["ru-tag", "ru-what", "ru-covers", "ru-two", "ru-preview"],
+        ("Where it is going", "Matrix, map, box, live chart and the explorer views are now drawn by the Sutra painter. The old painter goes when its exit condition is met.", "PLANNED"),
+    ], ["ru-tag", "ru-what", "ru-covers", "ru-two", "ru-matrix-box", "ru-nine", "ru-exit"],
         "Five questions: what it is, what is different, what is in it, the two forms, where it is going.")
     d.chapter_opener("01", "Why", "Why: one dashboard document, one designer, and numbers that the server computes.")
     d.bullets("One dashboard document, one designer, numbers computed on the server", [
@@ -90,6 +95,13 @@ def build(d):
                  "A report page with a cross-filter on one desk. Synthetic data.",
                  ["The canvas of Rachana Studio, hosted in Drishti.", "Properties, rules and the passage flow.", "A report page with cross-filtering."],
                  ["ru-designer", "ru-designer2"], img_w=7.3, side_size=18)
+    d.bullets("Charts, maps and live charts from the server's figures", [
+        "A chart takes its looks as words of the panel: label density, position and style, value and category axes, legend, tone-word colours and small multiples.",
+        "A histogram of a numeric field has a drag brush that filters every other panel.",
+        "A matrix has a colour scale per figure; a map zooms into a clicked country, shades its regions and filters by a click; a box chart shows the server's outliers.",
+        "A live chart is a plain line chart that keeps its points on the report page.",
+        "All of it is drawn by the Elements painter from figures the server computed."],
+        ["ru-looks", "ru-histogram", "ru-matrix-map", "ru-map-filter", "ru-live-chart"])
     d.bullets("Server-side compute for large data", [
         "Push-down, thinning, streamed Arrow and honest caps.",
         "A chart is thinned on the server, and its answer carries the points in and out, the method and the rule in words.",
@@ -128,15 +140,15 @@ def build(d):
         "The token is a personal API token of the user. A config file that holds a token is refused: it comes from the environment.",
         "The host filters nothing itself: a slicer's list and its choices go through the server.",
         "It needs Python 3.10 or later with PyYAML; nothing is installed."], ["ru-granted", "ru-user-rules", "ru-token", "ru-token-scope", "ru-controls", "ru-needs", "ru-noinstall"])
-    d.chapter_opener("05", "Roadmap", "Roadmap: the Sutra painter of the report page is a preview today.")
-    s = d.content("What comes next", ["ru-preview", "ru-preview2", "org-next"])
-    s.text(T.MARGIN, 1.85, 12.1, 1.0, ["Today the Sutra painter of the report page is a preview behind a setting. The Studio canvas preview and the standalone host always use it."],
+    d.chapter_opener("05", "Roadmap", "Roadmap: more report visuals move to the Sutra painter; the old painter goes when its exit condition is met.")
+    s = d.content("What comes next", ["ru-matrix-box", "ru-nine", "ru-exit"])
+    s.text(T.MARGIN, 1.85, 12.1, 1.2, ["Matrix, map, box, live chart and the explorer views are now drawn by the Sutra painter, from the server's figures. The Studio canvas preview and the standalone host always use it."],
            size=18, name="Today")
-    items = [("PLANNED", "The Sutra painter becomes the only report painter."), ("PLANNED", "BI names are settled.")]
-    y = 3.2
+    items = [("PLANNED", "The old painter and its setting go once the ported browser tests are green under the Sutra painter.")]
+    y = 3.4
     for pill, txt in items:
         s.pill(pill, T.MARGIN, y + 0.07)
-        s.text(2.2, y, 10.5, 0.5, txt, size=20, anchor="m", name="Roadmap item")
+        s.text(2.2, y, 10.5, 0.8, txt, size=20, anchor="m", name="Roadmap item")
         y += 0.9
     d.chapter_opener("A", "Appendix", "Appendix: how the numbers were derived, and related documents.")
     d.derivation(extra_rows=[

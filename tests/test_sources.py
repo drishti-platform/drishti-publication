@@ -44,7 +44,7 @@ class Register(unittest.TestCase):
             self.assertTrue(f.display)
         self.assertTrue(FG.fig("F-FW-TEST-SHARE").marked)
         self.assertFalse(FG.fig("F-FW-LOC-PRODUCT").marked)
-        self.assertEqual(FG.fig("F-FW-TEST-SHARE").tokens(), ["38%"])
+        self.assertEqual(FG.fig("F-FW-TEST-SHARE").tokens(), ["39%"])
         self.assertEqual(FG.fig("F-BM-MACHINE").tokens(), ["12", "24", "61"])
 
 

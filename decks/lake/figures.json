@@ -3,20 +3,20 @@
   "figures": [
     {
       "id": "F-LK-CASES",
-      "display": "71",
+      "display": "73",
       "source": "LK",
       "path": "tck/cases.txt",
       "line": 0,
-      "blob": "42df8760a48bf34f2d0ea3bbcfa8b892e091304c",
+      "blob": "2a286b69bea5928849bc1dc161bfbba97fca6ee3",
       "check": "count_lines"
     },
     {
       "id": "F-LK-STORES",
-      "display": "three",
+      "display": "five",
       "source": "LK",
       "path": "README.md",
       "line": 30,
-      "blob": "2672603281490f39d3c38098c1d7092b65891069",
+      "blob": "e04706c7071f1f73871416fbfccb7ccab889ad7d",
       "check": "regex"
     },
     {

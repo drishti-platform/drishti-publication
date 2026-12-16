@@ -35,7 +35,7 @@ DECK_COLOURS = {
     "genomics": "1F6F66",
     "api": "2F3B4C",
     "genui-sample": "1E5B3A",
-    "math-preview": "4D5A1E",
+    "math": "4D5A1E",
 }
 
 CHAPTERS = [("01", "Why"), ("02", "How it works"), ("03", "Evidence"),
