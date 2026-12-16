@@ -13,7 +13,7 @@ DECK = {
     "stem": "Drishti-Elements",
     "subject": "Drishti Elements: plain JavaScript libraries for data-heavy screens",
     "keywords": "Drishti; Elements; JavaScript; grid; charts; pivot; painter",
-    "date": "2026-12-13",
+    "date": "2026-12-16",
     "date_text": "December 2026",
     "audience_line": "For front-end developers",
     "allowed_numbers": ["2026", "99", "260", "1250000", "340000", "560000"],  # the last four sit in the quick-start sample

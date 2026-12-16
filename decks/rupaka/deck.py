@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-Rupaka",
     "subject": "Drishti Rūpaka: BI and GenBI on Sutra, one designer, numbers computed on the server",
     "keywords": "Drishti; Rupaka; BI; GenBI; Sutra; dashboards",
-    "date": "2026-12-13",
+    "date": "2026-12-16",
     "date_text": "December 2026",
     "audience_line": "For analysts and BI leads",
     "allowed_numbers": ["2026", "99", "95", "3.10"],

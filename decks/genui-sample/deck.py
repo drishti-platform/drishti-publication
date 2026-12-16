@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-GenUI-Sample",
     "subject": "Drishti GenUI Sample: an agent describes the screen, a checked description is painted",
     "keywords": "Drishti; generative UI; Sutra; MCP; Rachana; Elements",
-    "date": "2026-12-13",
+    "date": "2026-12-16",
     "date_text": "December 2026",
     "audience_line": "For architects and security reviewers",
     "allowed_numbers": ["2026", "3.10", "3.13", "1", "2", "3", "4"],

@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-Risk-and-Banking-VaR",
     "subject": "Market and counterparty risk as engines, and VaR in the banking application: method, worked numbers, evidence and limits",
     "keywords": "Drishti; Risk; VaR; expected shortfall; banking; explainable",
-    "date": "2026-12-13",
+    "date": "2026-12-16",
     "date_text": "December 2026",
     "audience_line": "For risk heads, quant developers and architects",
     "allowed_numbers": ["2026"],

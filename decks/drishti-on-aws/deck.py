@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-on-AWS",
     "subject": "Running Drishti on AWS: the lake in S3, nodes on ECS with EFS, the daily load, operation, recovery and cost estimates",
     "keywords": "Drishti; AWS; S3; ECS; EFS; Delta; Iceberg",
-    "date": "2026-12-13",
+    "date": "2026-12-16",
     "date_text": "December 2026",
     "audience_line": "For platform and infrastructure teams",
     "allowed_numbers": ["2026"],

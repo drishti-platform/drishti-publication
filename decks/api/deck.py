@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-API",
     "subject": "Drishti API: how to extend Drishti, in one place: contracts, kits and a Python client",
     "keywords": "Drishti; API; engine; module; SDK; kit; extension",
-    "date": "2026-12-13",
+    "date": "2026-12-16",
     "date_text": "December 2026",
     "audience_line": "For developers who extend Drishti",
     "allowed_numbers": ["2026", "21"],

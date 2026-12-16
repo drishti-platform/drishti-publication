@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-Genomics",
     "subject": "Drishti Genomics: variants, genes, samples and cohorts on the one Drishti framework, with no finance in it",
     "keywords": "Drishti; Genomics; variants; cohorts; module; synthetic data",
-    "date": "2026-12-13",
+    "date": "2026-12-16",
     "date_text": "December 2026",
     "audience_line": "For architects and research informatics teams",
     "allowed_numbers": ["2026"],

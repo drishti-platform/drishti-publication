@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-Platform-Overview",
     "subject": "An overview of the Drishti platform: what it is, how it works, the evidence, how it is run and what is planned",
     "keywords": "Drishti; platform; analytics; explainable; overview",
-    "date": "2026-12-13",
+    "date": "2026-12-16",
     "date_text": "December 2026",
     "audience_line": "For architects, risk heads, developers and analysts",
     "allowed_numbers": ["2026", "99"],  # a year; "99th percentile",

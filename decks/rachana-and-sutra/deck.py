@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-Rachana-and-Sutra",
     "subject": "Rachana and the Sutra language: describe a screen, supply the data, get a UI",
     "keywords": "Drishti; Rachana; Sutra; ViewModel; GenUI; Studio",
-    "date": "2026-12-13",
+    "date": "2026-12-16",
     "date_text": "December 2026",
     "audience_line": "For developers and analysts who write screens",
     "allowed_numbers": ["2026", "21", "20", "3.13", "3.10", "1", "3", "9"]  # the last three sit in the sample Sutra,

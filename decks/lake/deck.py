@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-Lake",
     "subject": "Drishti Lake: Delta, Iceberg and plain files, loaded and read as one lake",
     "keywords": "Drishti; Lake; Delta; Iceberg; Parquet; parity kit",
-    "date": "2026-12-13",
+    "date": "2026-12-16",
     "date_text": "December 2026",
     "audience_line": "For data engineers and architects",
     "allowed_numbers": ["2026", "21", "3.13", "3.11"],
