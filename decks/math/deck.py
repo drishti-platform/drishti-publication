@@ -87,7 +87,7 @@ def build(d):
         "It has no Drishti dependency.",
         "It is not published to any registry: consumers build it from source."], ["ma-takes", "ma-nodep", "ma-noreg"])
     d.bullets("Finance sits one level up", [
-        "Value-at-risk, expected shortfall, backtests, SIMM, FRTB and exposure are Drishti Quant's.",
+        "Value-at-risk, expected shortfall, backtests, FRTB and exposure are Drishti Quant's.",
         "Drishti Quant lives in the risk product; this library stays free of finance words.",
         "A guard keeps finance terms out of every public name."], ["ma-finance", "ma-takes"])
     d.chapter_opener("02", "How it works", "How it works: views, one summation order, linear algebra, memory, parallel chunks, applied maths, frames and native libraries.")
