@@ -169,9 +169,9 @@ def build(d):
                   "The gap is {fig:F-PV-GAP} ({fig:F-PV-GAP-PCT}): negative here, the bank's worst days were milder than a normal with the same σ predicts.",
                   "Positive means the tail is heavier than the normal predicts. One extreme day moves the gap."],
                  ["vg-pv-bank", "vg-pv-read", "vg-pv-milder", "vg-pv-pos", "vg-pv-onestat"], img_w=6.3, side_size=16)
-    d.cards("Exposure, FRTB-SA and SIMM on the same pattern", [
+    d.cards("Exposure and FRTB-SA on the same pattern", [
         ("Market risk engine", "Historical and parametric VaR and ES, backtesting, currencies and scenario FX, intraday overlay, what-if on supplied vectors, system baskets, sensitivity ladders, FRTB-SA, the regulatory report, limits."),
-        ("Counterparty risk engine", "Exposure from supplied simulator paths (EE, EPE, EEPE, PFE), netting and collateral, pre-deal check, what-if paths, the official exposure, SIMM, the SA-CCR and FVA playgrounds."),
+        ("Counterparty risk engine", "Exposure from supplied simulator paths (EE, EPE, EEPE, PFE), netting and collateral, pre-deal check, what-if paths, the official exposure, the SA-CCR and FVA playgrounds."),
         ("Drishti Quant", "One home for the finance formulas, pure functions over arrays that never price; every figure is explained, with its formula workbook, on one shared risk kernel."),
     ], ["rk-market", "rk-ccr", "rk-summary", "rk-quant", "rk-quant2", "rk-quant3", "rk-stream"], card_h=3.6)
     d.chapter_opener("03", "Evidence", "Evidence: the demo bank, proof without a host, and memory at scale.")
@@ -217,5 +217,5 @@ def build(d):
     d.chapter_opener("A", "Appendix", "Appendix: how the numbers were derived, and related documents.")
     d.derivation(facts=["vg-k99", "vg-sm-weights", "vg-pv-bank", "vg-mem"])
     d.related(["The VaR guide (the method, worked numbers, the explorer and the playground)", "The exposure guide", "The FRTB-SA guide",
-               "The SIMM guide", "The regulatory VaR reporting guide", "The Drishti Risk README",
+               "The regulatory VaR reporting guide", "The Drishti Risk README",
                "The deck Drishti Platform Overview"], ["bk-docs"])
