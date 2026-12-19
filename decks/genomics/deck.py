@@ -56,7 +56,7 @@ FACTS = [
     Fact("gn-install2", "GN", R, 55, "genomics.ini"),
     Fact("gn-never", "GN", R, 56, "are never written"),
     Fact("gn-run", "GN", R, 14, "Genomics and Banking never mix in one install"),
-    Fact("api-promise", "API", "CHANGELOG.md", 6, "1.0.0 is declared with the Python SDK and the closed published surface"),
+    Fact("api-promise", "API", "CHANGELOG.md", 60, "1.0.0 is declared with the Python SDK and the closed published surface"),
     Fact("ra-research", "RA", R, 167, "for research and clinical-research display only"),
     Fact("gn-docs", "GN", R, 79, "Deployment"),
     Fact("gn-docs2", "GN", R, 58, "QA"),

@@ -18,6 +18,7 @@ DECK = {
 }
 
 R, D = "README.md", "docs/admin/BENCHMARK.md"
+OG = "docs/guides/OPERATIONS_GUIDE.md"
 FACTS = [
     Fact("fw-tagline", "FW", R, (14, 16), "Any data. Any domain. One grammar."),
     Fact("fw-sentinel", "FW", R, (14, 16), "Drishti is its sentinel."),
@@ -66,14 +67,13 @@ FACTS = [
     Fact("lk-not-query", "LK", R, 31, "It is not a query engine and not a catalog service"),
     Fact("lk-tck", "LK", "docs/TCK.md", (4, 6), "a store is conformant when its answer equals the others'"),
     Fact("lk-declared", "LK", "docs/TCK.md", (5, 6), "which today declares none"),
-    Fact("api-engines", "API", R, (58, 59), "No engine is compiled into a host"),
-    Fact("api-laws", "API", R, 72, "the sixteen laws"),
-    Fact("api-same-bytes", "API", R, (87, 88), "two runs give the same bytes"),
-    Fact("api-jdk", "API", R, 86, "It needs a JDK 21 and nothing else"),
+    Fact("api-engines", "API", R, (73, 74), "No engine is compiled into a host"),
+    Fact("api-laws", "API", R, 87, "the sixteen laws"),
+    Fact("api-same-bytes", "API", R, (102, 103), "two runs give the same bytes"),
+    Fact("api-jdk", "API", R, 101, "It needs a JDK 21 and nothing else"),
     Fact("lk-rm-azure", "LK", "docs/ROADMAP.md", 20, "Azure and GCS as StorageProviders"),
     Fact("el-rm-1", "EL", "docs/ROADMAP.md", (21, 22), "Helpers for Python, Java and Node"),
     Fact("ma-flight", "MA", "README.md", 43, "remote Python workers over Arrow Flight: design only"),
-    Fact("api-promise", "API", "CHANGELOG.md", 29, "a promise of no further break"),
     Fact("rk-jars", "RK", R, 41, "A host receives two files"),
     Fact("ai-optional", "AI", R, 12, "AI is optional by rule"),
     Fact("gn-sdk", "GN", "module.yaml", (16, 17), "built from the Module SDK alone"),
@@ -92,6 +92,19 @@ FACTS = [
     Fact("org-math", "ORG", "Products", None, "maths, statistics, optimisation, simulation and frames for large data"),
     Fact("org-quant", "ORG", "Products", None, "and Drishti Quant, the finance formulas"),
     Fact("org-lake5", "ORG", "Products", None, "one storage API over Delta, Iceberg, files, PostgreSQL, Aerospike and memory"),
+    Fact("hm-one", "FW", OG, (1079, 1080), "one file per date, mapped into memory"),
+    Fact("hm-tiers", "FW", OG, 1086, "Resident"),
+    Fact("hm-mapped", "FW", OG, 1087, "Mapped"),
+    Fact("hm-cold", "FW", OG, 1088, "no file: the answer is read through the lake"),
+    Fact("hm-stores", "FW", OG, (1081, 1082), "a reader never says which tier answered"),
+    Fact("hm-fresh", "FW", OG, 1110, "Freshness"),
+    Fact("hm-clean", "FW", OG, 1117, "hot files only, never the lake"),
+    Fact("hm-node", "FW", OG, 1127, "node-local"),
+    Fact("api10-three", "API", "README.md", 54, "API 1.0 is three surfaces, each pinned by a file a test keeps equal to the code"),
+    Fact("api10-java", "API", "README.md", 58, "the plugin SPI, the module API, the Analytics API and the engine API"),
+    Fact("api10-py", "API", "README.md", 59, "drishti_sdk.settings"),
+    Fact("api10-http", "API", "README.md", 60, "every route under /api/v1 with its stability"),
+    Fact("api10-grow", "API", "README.md", 62, "a minor release only adds"),
     Fact("fw-pyfn", "FW", "README.md", 63, "Python functions in one catalogue with the engines' declared functions"),
     Fact("fw-frames", "FW", "README.md", 64, "is run as one plan over the tables the person may read, on the Java engine or on Polars"),
     Fact("fw-kept", "FW", "README.md", 65, "builds queue for a slot, so a second open waits and says so instead of failing"),
@@ -113,27 +126,19 @@ def build(d):
                           "library, and applications on top."),
         ("Who it is for", "People who must explain a figure, and the architects, developers and analysts who build the screens, "
                           "engines and modules behind it."),
-        ("Where it is going", "Not built yet: the first stable API, declared with its Python SDK, and the designs listed in each product's roadmap.", "PLANNED"),
-    ], ["org-what", "fw-what", "org-described", "org-safe", "api-promise"],
+        ("Where it is going", "Not built yet: the designs listed in each product's roadmap. The API, with its Python SDK and published HTTP surface, is built.", "PLANNED"),
+    ], ["org-what", "fw-what", "org-described", "org-safe", "api10-three"],
         "Five questions: what it is, what is different, what is in it, who it is for, and where it is going.")
     # 3 opener
     d.chapter_opener("01", "Why", "Why this exists: a new question should not need a new screen, a new copy and a new report.")
     # 4
     d.two_col("A new question should not need a new screen, a new copy and a new report",
-              ("The usual route", ["A new question needs a new screen.", "It needs a new copy of the data.",
-                                   "And it needs a new report."]),
+              ("The usual route", ["A new question needs a new screen, a new copy of the data and a new report."]),
               ("The route Drishti takes", ["Screens, reports and dashboards are described, not coded, in one grammar.",
                                            "Data is read where it lives and kept in one lake.",
-                                           "Every figure explains itself: where it came from, how it was calculated and why it moved."]),
-              ["fw-described", "fw-what"], "Framing only. It makes no claim about any other product.")
-    # 5
-    d.two_col("Platform first; banking risk is the first application, not the definition",
-              ("The platform", ["Everything specific to a field is a module or an application.",
-                                "A field of your own is a new module, or a whole application beside the framework, not a new product."]),
-              ("Applications on it", ["Banking risk is the first application.",
-                                      "Genomics runs on the same framework with no finance in it.",
-                                      "Genomics is built from the Module SDK alone; the framework knows nothing of it."]),
-              ["org-field", "fw-field-module", "gn-sdk", "fw-app-own-repo"])
+                                           "Every figure explains itself: where it came from, how it was calculated and why it moved.",
+                                           "Platform first: banking risk is the first application, not the definition; genomics runs on the same framework."]),
+              ["fw-described", "fw-what", "org-field", "fw-field-module", "gn-sdk", "fw-app-own-repo"], "Framing only. It makes no claim about any other product.")
     # 6 opener
     d.chapter_opener("02", "How it works", "How it works: connect, keep, aggregate, explain; then the parts that do it.")
     # 7
@@ -179,7 +184,7 @@ def build(d):
         s.text(x, 3.22, bw, 0.65, sub, size=13, color=T.GREY, align="c", name="Store note")
     s.text(T.MARGIN, 4.15, 12.13, 2.4, [
         "The {fig:F-LK-STORES} stores are feature-identical, and a parity kit proves it case by case.",
-        "Loads JSON Lines (plain, gzip, zstd, zip, tar) concurrently.",
+        "Loads JSON Lines (plain, gzip, zstd, zip, tar) and Parquet files concurrently.",
         "Keeps tables healthy: retention, delete by date, undo of a load, relocation, one maintenance command.",
         "It is not a query engine and not a catalogue service."], size=20, bullet=True, space_after=8,
            count_bullets=True, name="Lake bullets")
@@ -193,6 +198,15 @@ def build(d):
                            "An administrator adds and removes modules on a running single server and grants them to roles.",
                           ]),
               ["api-engines", "fw-engines", "rk-jars", "fw-pyfn", "fw-frames", "fw-kept", "fw-mcpfeed", "fw-modules", "fw-admin-modules", "fw-modules-ship"])
+    # 11b hot memory
+    d.cards("Hot memory: the newest dates are one file each, mapped", [
+        ("Resident", "The newest five dates a table holds: the date's file, mapped and locked in RAM where the system allows."),
+        ("Mapped", "The next dates, up to fifteen: the same file; the operating system keeps or drops its pages."),
+        ("Cold", "Everything older: no file, the answer is read through the lake. A reader never says which tier answered."),
+        ("Under every store", "One service per node under Delta, Iceberg, files, PostgreSQL and Aerospike."),
+        ("Kept fresh", "Checked every fifteen minutes and on a load; a changed date is rebuilt and swapped in one step."),
+        ("Never the lake", "Clean-up removes hot files only. Files are node-local: each node keeps its own."),
+    ], ["hm-one", "hm-tiers", "hm-mapped", "hm-cold", "hm-stores", "hm-fresh", "hm-clean", "hm-node"], card_h=2.15, size=16)
     # 12
     s = d.content("GenUI that is safe", ["fw-genui", "ra-mcp", "ra-two-paths", "org-safe"])
     bw, aw = 2.45, 0.5
@@ -218,7 +232,7 @@ def build(d):
         "There is no arrow from your data to the agent: that absence is the design."],
            size=20, bullet=True, space_after=8, count_bullets=True, name="GenUI bullets")
     # 13
-    s = d.content("The products, and the parts that stand alone", ["org-products", "org-apps", "org-math", "org-quant", "org-lake5", "fw-alone", "org-alone"])
+    s = d.content("The products, and the parts that stand alone", ["org-products", "org-apps", "org-math", "org-quant", "org-lake5", "fw-alone", "org-alone", "api10-java", "api10-py", "api10-http", "api10-grow"])
     s.text(T.MARGIN, 1.75, 6.4, 0.4, "Products", size=18, bold=True, color=d.colour, name="Products heading")
     d.rows_list(s, T.MARGIN, 2.15, 6.4, [
         ("Drishti", "the framework: server, console, modules, lakes, cluster, pivot and BI, roles, masks, audit"),
@@ -226,7 +240,7 @@ def build(d):
         ("Elements", "plain JavaScript libraries for data-heavy screens, and the Sutra painter"),
         ("Lake", "one storage API over Delta, Iceberg, files, PostgreSQL, Aerospike and memory, with a parity kit"),
         ("Tools", "shared, domain-free Java utilities"),
-        ("API", "how to extend Drishti: the module API, the engine API and kit, the HTTP surface, the Python client"),
+        ("API", "how to extend Drishti, one stable promise: the module and engine APIs, the HTTP surface and the Python SDK"),
         ("Platform Engines", "the first-party engines: capacity, genomics workbench, indicators, query and Python"),
         ("Risk", "market and counterparty credit risk as engines, with Drishti Quant, the finance formulas"),
         ("AI", "model providers, guards, the MCP client and tool packs in one optional add-on"),
@@ -311,10 +325,9 @@ def build(d):
     # 22 opener
     d.chapter_opener("05", "Roadmap", "Roadmap: planned work only; none of it is built.")
     # 23
-    s = d.content("What comes next", ["api-promise", "lk-rm-azure", "el-rm-1", "ma-flight"])
+    s = d.content("What comes next", ["lk-rm-azure", "el-rm-1", "ma-flight"])
     s.text(T.MARGIN, 1.8, 12.1, 0.4, "Not built yet:", size=18, bold=True, color=d.colour, name="Roadmap intro")
-    items = [("PLANNED", "The first stable API is declared, with its Python SDK."),
-             ("NOT BUILT", "Azure and GCS storage back-ends for the lake."),
+    items = [("NOT BUILT", "Azure and GCS storage back-ends for the lake."),
              ("NOT BUILT", "Helpers that build a screen's ViewModel from Python, Java and Node."),
              ("NOT BUILT", "Remote Python workers over Arrow Flight: a design only.")]
     y = 2.4

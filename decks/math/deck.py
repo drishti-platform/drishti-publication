@@ -128,7 +128,7 @@ def build(d):
         "Tests use fixed seeds and small sizes."], ["ma-tut", "ma-cook", "ma-docs-guides", "ma-docs-ref", "ma-seeds"])
     d.chapter_opener("04", "Operating it", "Operating it: build from source, and health in words.")
     d.bullets("Built from source, with health in words", [
-        "Java only; Java 21 and a Maven cache are enough to build.",
+        "Java only; a current JDK and a Maven cache are enough to build.",
         "Built from source with the Maven wrapper; no registry is involved.",
         "A health call reports UP, DEGRADED or DOWN, with reasons in words.",
         "A layer test keeps the packages in order and forbids cycles."], ["ma-build", "ma-java21", "ma-health", "ma-layers", "ma-noreg"])

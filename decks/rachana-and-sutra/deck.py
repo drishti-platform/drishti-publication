@@ -55,12 +55,12 @@ FACTS = [
     Fact("ra-rm-4", "RA", "docs/ROADMAP.md", (144, 145), "a Sutra is drawable as soon as its head"),
     Fact("ra-rm-5", "RA", "docs/ROADMAP.md", (151, 152), "writes a few lines of Sutra"),
     Fact("ra-lang18", "RA", R, 46, "levels 1.0 to 1.8"),
-    Fact("ra-looks", "RA", "CHANGELOG.md", 24, "the looks of a chart"),
-    Fact("ra-looks2", "RA", "CHANGELOG.md", 24, "never a hex colour: the theme owns colour"),
-    Fact("ra-fmt", "RA", "CHANGELOG.md", 20, "a chart figure with its own format"),
-    Fact("ra-map-drill", "RA", "CHANGELOG.md", 22, "drill: true"),
-    Fact("ra-box", "RA", "CHANGELOG.md", 22, "a box chart's outliers"),
-    Fact("ra-live-bucket", "RA", "CHANGELOG.md", 22, "a live chart's bucket"),
+    Fact("ra-looks", "RA", "CHANGELOG.md", 57, "the looks of a chart"),
+    Fact("ra-looks2", "RA", "CHANGELOG.md", 57, "never a hex colour: the theme owns colour"),
+    Fact("ra-fmt", "RA", "CHANGELOG.md", 53, "a chart figure with its own format"),
+    Fact("ra-map-drill", "RA", "CHANGELOG.md", 55, "drill: true"),
+    Fact("ra-box", "RA", "CHANGELOG.md", 55, "a box chart's outliers"),
+    Fact("ra-live-bucket", "RA", "CHANGELOG.md", 55, "a live chart's bucket"),
     Fact("ra-docs", "RA", R, (98, 114), "WRITING_SUTRAS.md"),
     Fact("ra-docs2", "RA", R, (108, 111), "PROTOCOL.md"),
     Fact("ra-docs3", "RA", R, (110, 111), "GENUI_KIT.md"),
@@ -151,7 +151,7 @@ def build(d):
         ["Server", "teams", "Sutras over files, databases and REST; live updates, sign-in, edits with approvals"],
         ["Drishti", "enterprises", "the Drishti product, built on Rachana"],
     ], [2.0, 3.2, 6.93], ["ra-modes", "ra-modes2", "ra-install", "ra-reqs"], size=15,
-        below="Installed from the checkout, never from a package registry. It needs JDK 21, Node 20 or later and Python 3.13 (3.10 is the minimum).")
+        below="Installed from the checkout, never from a package registry. It needs a current JDK, Node 20 or later and Python 3.13 (3.10 is the minimum).")
     d.chapter_opener("05", "Roadmap", "Roadmap: proposals for later language growth, none of it built.")
     s = d.content("Proposed language growth", ["ra-rm-intro", "ra-rm-additive", "ra-rm-1", "ra-rm-2", "ra-rm-3", "ra-rm-4", "ra-rm-5"])
     s.pill("PROPOSED", T.MARGIN, 1.85)

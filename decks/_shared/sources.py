@@ -46,12 +46,12 @@ def clone_path(code: str) -> str:
 
 # Until the release tags exist, DRISHTI_DECK_REFS=develop reads the products at their integration branches (math: the cut branch);
 # the build then checks every fact there. A release build runs without it, at the tags above.
-DEVELOP_REFS = {"MA": "cut/i11"}
+DEVELOP_REFS = {"MA": "origin/develop"}
 
 
 def tag_of(code: str) -> str:
     if os.environ.get("DRISHTI_DECK_REFS") == "develop":
-        return DEVELOP_REFS.get(code, "origin/i11/develop")
+        return DEVELOP_REFS.get(code, "origin/develop")
     return REPOS[code][1]
 
 

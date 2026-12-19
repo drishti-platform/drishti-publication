@@ -24,7 +24,7 @@ FACTS = [
     Fact("lk-one", "LK", R, (22, 24), "One lake. Every store."),
     Fact("lk-what", "LK", R, 24, "Delta, Iceberg, plain files, PostgreSQL and Aerospike, loaded and read as one lake"),
     Fact("lk-official", "LK", R, (26, 28), "through the official libraries"),
-    Fact("lk-loads", "LK", R, (28, 29), "loads JSON Lines (plain, gzip, zstd, zip, tar) concurrently"),
+    Fact("lk-loads", "LK", R, (28, 29), "loads JSON Lines (plain, gzip, zstd, zip, tar) and Parquet files concurrently"),
     Fact("lk-inbox", "LK", R, (28, 28), "takes hand-overs from an inbox"),
     Fact("lk-healthy", "LK", R, (28, 30), "retention, delete by date, undo of a load, relocation"),
     Fact("lk-one-cmd", "LK", R, (29, 30), "one maintenance command for every store"),
@@ -112,7 +112,7 @@ def build(d):
         ["tck, tools", "the parity kit, its runner, the checks and the benchmark scripts"],
     ], [3.6, 8.53], ["lk-parts", "lk-rowstore", "lk-dbstores", "lk-io", "lk-memory", "lk-contracts", "lk-python"], size=12)
     d.two_col("The loader and the inbox",
-              ("The loader", ["Loads JSON Lines: plain, gzip, zstd, zip and tar.", "Loads concurrently.",
+              ("The loader", ["Loads JSON Lines (plain, gzip, zstd, zip and tar) and Parquet files.", "Loads concurrently.",
                               "Archives, child kinds, load modes and rejects."]),
               ("The inbox", ["Takes hand-overs from an inbox: .ready files, routed to the lake of the kind's connector.",
                              "A ledger and routes keep track of what arrived."]),
@@ -158,7 +158,7 @@ def build(d):
         ["The whole check", "python3 tools/ci/check.py"],
         ["Install a release", "on its tag only"],
     ], [4.5, 7.63], ["lk-cmd-verify", "lk-cmd-tck", "lk-cmd-check", "lk-cmd-install", "lk-no-tree", "lk-reqs", "lk-nodeps", "lk-postgres"], size=16,
-        below="Never install from a working tree. Needs JDK 21 or later and Python 3.13 (3.11 is the minimum). PostgreSQL can also read a lake's tables in place.")
+        below="Never install from a working tree. Needs a current JDK and Python 3.13 (3.11 is the minimum). PostgreSQL can also read a lake's tables in place.")
     d.chapter_opener("05", "Roadmap", "Roadmap: wanted, not built.")
     s = d.content("Wanted, not built", ["lk-rm-intro", "lk-rm-expose", "lk-rm-azure", "lk-rm-batch"])
     items = [("PROPOSED", "Showing a table in the other format, Delta as Iceberg or the reverse, without a copy."),
