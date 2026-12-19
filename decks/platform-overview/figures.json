@@ -119,6 +119,15 @@
       "check": "regex"
     },
     {
+      "id": "F-BM-GRID-ROWS",
+      "display": "1,000,000",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 324,
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
+      "check": "regex"
+    },
+    {
       "id": "F-BM-PIVOT-COLD",
       "display": "941 ms",
       "source": "FW",
@@ -133,15 +142,6 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 222,
-      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
-      "check": "regex"
-    },
-    {
-      "id": "F-BM-HEAP-CAP",
-      "display": "384 MB",
-      "source": "FW",
-      "path": "docs/admin/BENCHMARK.md",
-      "line": 213,
       "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
@@ -164,41 +164,20 @@
       "check": "regex"
     },
     {
+      "id": "F-BM-HEAP-CAP",
+      "display": "384 MB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 213,
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
+      "check": "regex"
+    },
+    {
       "id": "F-BM-PEAK-RSS",
       "display": "601 MB",
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 229,
-      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
-      "check": "regex"
-    },
-    {
-      "id": "F-BM-HEAP-USED",
-      "display": "327 MB",
-      "source": "FW",
-      "path": "docs/admin/BENCHMARK.md",
-      "line": 229,
-      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
-      "check": "regex"
-    },
-    {
-      "id": "F-BM-MACHINE",
-      "display": "12 cores, 24 threads, 61 GB",
-      "source": "FW",
-      "path": "docs/admin/BENCHMARK.md",
-      "line": [
-        95,
-        96
-      ],
-      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
-      "check": "regex"
-    },
-    {
-      "id": "F-BM-GRID-ROWS",
-      "display": "1,000,000",
-      "source": "FW",
-      "path": "docs/admin/BENCHMARK.md",
-      "line": 324,
       "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },
@@ -221,15 +200,6 @@
       "check": "regex"
     },
     {
-      "id": "F-BM-GRID-FRAME-MAX",
-      "display": "3.563 ms",
-      "source": "FW",
-      "path": "docs/admin/BENCHMARK.md",
-      "line": 337,
-      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
-      "check": "regex"
-    },
-    {
       "id": "F-BM-GRID-SORT",
       "display": "206.6 ms",
       "source": "FW",
@@ -244,6 +214,27 @@
       "source": "FW",
       "path": "docs/admin/BENCHMARK.md",
       "line": 342,
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-MACHINE",
+      "display": "12 cores, 24 threads, 61 GB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": [
+        95,
+        96
+      ],
+      "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
+      "check": "regex"
+    },
+    {
+      "id": "F-BM-HEAP-USED",
+      "display": "327 MB",
+      "source": "FW",
+      "path": "docs/admin/BENCHMARK.md",
+      "line": 229,
       "blob": "1ebd38cd47688d6f6e523462e15531e8b43d6090",
       "check": "regex"
     },

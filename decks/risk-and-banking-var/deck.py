@@ -19,6 +19,7 @@ DECK = {
 
 V = "modules/banking/guides/VAR_GUIDE.md"
 R = "README.md"
+EG = "modules/banking/guides/EXPOSURE_GUIDE.md"
 FACTS = [
     Fact("rk-engines", "RK", R, 20, "Market and counterparty risk as engines"),
     Fact("rk-summary", "RK", R, (5, 7), "each figure explained and with its formula workbook"),
@@ -27,6 +28,10 @@ FACTS = [
     Fact("rk-two-files", "RK", R, 41, "A host receives two files"),
     Fact("rk-pins", "RK", R, (44, 45), "installs the two JARs into its own engines folder"),
     Fact("rk-market", "RK", R, 30, "sensitivity ladders, FRTB-SA, the regulatory report, limits"),
+    Fact("cs-moved", "BK", V, 822, "causes that add up exactly to the change"),
+    Fact("cs-waterfall", "BK", V, 838, "Click a step"),
+    Fact("cs-predeal", "BK", EG, 439, "What does this trade do to the counterparty's PFE before I deal?"),
+    Fact("cs-verdict", "BK", EG, 467, "the decision (approve, refer, decline)"),
     Fact("rk-quant", "RK", R, 52, "the one home of finance formulas: VaR, ES, backtests, stress windows, exposure and FRTB-SA maths as pure functions over arrays"),
     Fact("rk-quant2", "RK", R, 52, "depends on Drishti Math and the JDK only, never prices"),
     Fact("rk-quant3", "RK", "CHANGELOG.md", 20, "the finance formulas of the VaR, exposure, SIMM and FRTB-SA lines moved out of risk-market and risk-ccr"),
@@ -113,11 +118,12 @@ def build(d):
               ["vg-question", "vg-any", "vg-reprice", "vg-vectors", "vg-computed"])
     d.two_col("Risk as engines, on a platform that is not about banking",
               ("Drishti Risk", ["Two engine JARs over a shared risk kernel: market risk and counterparty credit risk.",
-                                "Built and proven without any host: it compiles against the engine API, which needs only a JDK."]),
+                                "Built and proven without any host: it compiles against the engine API, which needs only a JDK.",
+                                "The engine kit runs on a laptop: hand-written cases and recorded results; two runs give the same bytes, and adding the smoothed rule changed nothing else."]),
               ("Drishti Banking", ["The banking application: two modules on the one Drishti framework.",
                                    "It pins the Risk engines and installs the two JARs into its own folder.",
                                    "Dependencies run one way: the framework names nothing of Banking."]),
-              ["rk-two-files", "rk-api", "rk-nohost", "bk-app", "rk-pins", "bk-oneway"])
+              ["rk-two-files", "rk-api", "rk-nohost", "rk-tck", "rk-bit", "api-bytes", "bk-app", "rk-pins", "bk-oneway"])
     d.chapter_opener("02", "How it works", "How it works: add the vectors, read the tail, then the measures and their cross-checks.")
     d.flow("Add the vectors, then read the tail", [
         ("A vector a trade", "{fig:F-VAR-SCENARIOS} values: the P&L the trade would make on each scenario day."),
@@ -156,19 +162,14 @@ def build(d):
                   "Components add up to the smoothed VaR; ES and the parametric figures are unchanged.",
                   "On the VaR page, the market-risk lens and the Playground; the Tail point selector sits beside Parametric, and the badge reads Smoothed — not the official VaR. The rates desk reads {fig:F-SM-SCREEN-S} against {fig:F-SM-SCREEN-STD} on Standard."],
                  ["vg-sm-refuse", "vg-sm-key", "vg-sm-comp", "vg-sm-screen", "vg-sm-page", "vg-sm-badge", "bk-synthetic"], img_w=7.0, side_size=16)
-    d.code("Parametric VaR: a cross-check, never the official figure",
-           "parametric VaR = z · σ − μ\n\nz = the normal quantile at the confidence\nσ, μ = spread and mean of the scope's\n      own P&L vector\n\ngap = historical VaR − parametric VaR",
-           ["vg-pv-fit", "vg-pv-never", "vg-pv-hist", "vg-pv-z"],
-           side=["A normal distribution fitted to the scope's own scenario P&L vector.",
-                 "Limits, limit use, backtests, official records and regulatory reports stay historical.",
-                 "z at {fig:F-VAR-CONF-99} is {fig:F-PV-Z99}."], code_w=6.6, size=15)
     d.image_side("The fat-tail gap on the demo bank", img("01-bank-parametric.jpg"),
                  "The Drishti VaR explorer for the demo bank with parametric VaR, the normal curve and the fat-tail gap",
                  "The explorer with Parametric on. Synthetic data.",
-                 ["Historical {fig:F-VAR-BANK}; parametric {fig:F-PV-VAR} = {fig:F-PV-Z99} × {fig:F-PV-SIGMA} − {fig:F-PV-MU}.",
+                 ["A cross-check, never the official figure: a normal distribution fitted to the scope's own scenario P&L vector; limits, backtests and reports stay historical.",
+                  "Historical {fig:F-VAR-BANK}; parametric {fig:F-PV-VAR} = {fig:F-PV-Z99} × {fig:F-PV-SIGMA} − {fig:F-PV-MU}.",
                   "The gap is {fig:F-PV-GAP} ({fig:F-PV-GAP-PCT}): negative here, the bank's worst days were milder than a normal with the same σ predicts.",
                   "Positive means the tail is heavier than the normal predicts. One extreme day moves the gap."],
-                 ["vg-pv-bank", "vg-pv-read", "vg-pv-milder", "vg-pv-pos", "vg-pv-onestat"], img_w=6.3, side_size=16)
+                 ["vg-pv-fit", "vg-pv-never", "vg-pv-hist", "vg-pv-z", "vg-pv-bank", "vg-pv-read", "vg-pv-milder", "vg-pv-pos", "vg-pv-onestat"], img_w=6.3, side_size=15)
     d.cards("Exposure and FRTB-SA on the same pattern", [
         ("Market risk engine", "Historical and parametric VaR and ES, backtesting, currencies and scenario FX, intraday overlay, what-if on supplied vectors, system baskets, sensitivity ladders, FRTB-SA, the regulatory report, limits."),
         ("Counterparty risk engine", "Exposure from supplied simulator paths (EE, EPE, EEPE, PFE), netting and collateral, pre-deal check, what-if paths, the official exposure, the SA-CCR and FVA playgrounds."),
@@ -183,11 +184,6 @@ def build(d):
         "Across the two divisions, diversification is {fig:F-VAR-DIVERS}.",
         "The credit desk alone has a larger VaR than the bank: other desks gain on its worst days.",
         "All data is synthetic."], size=T.PT_BODY, bullet=True, space_after=10, count_bullets=True, name="Bank bullets")
-    d.bullets("Proven without a host", [
-        "Compiled against the engine API only, which needs a JDK and nothing else.",
-        "The engine kit runs on a laptop with a JDK: cases written by hand, and recorded results of Drishti's own figures.",
-        "Adding the smoothed rule changed nothing else: the default path is unchanged to the bit.",
-        "Two runs of the kit give the same bytes."], ["rk-nohost", "rk-tck", "rk-bit", "api-bytes"])
     d.tiles("Memory at {fig:F-MEM-POS} positions", [
         ("positions in the test", "{fig:F-MEM-POS}"),
         ("Java heap allowed", "{fig:F-MEM-HEAP}"),
@@ -197,6 +193,20 @@ def build(d):
         ("heap a date, on average", "{fig:F-MEM-AVG}"),
     ], ["vg-mem", "vg-mem-formula"], cols=3,
         caption="Measured on a single server with two dates open. The formula predicted {fig:F-MEM-FORMULA} a book; the measured average is {fig:F-MEM-AVG} a date.")
+    d.two_col("Case: the rates desk's VaR is higher than yesterday",
+              ("The situation", ["The head of a desk sees VaR up on the day and asks why before the morning meeting.",
+                                 "The answer has to add up, not only point at a likely cause."]),
+              ("How Drishti answers", ["Explain opens at Why it moved: causes that add up exactly to the change, and who drove each one.",
+                                       "The waterfall comes first; click a step and its biggest contributors are listed in plain words.",
+                                       "The formula, the inputs and the checks are folded below for an audit."]),
+              ["cs-moved", "cs-waterfall"], "Generic case on the synthetic demo data.")
+    d.two_col("Case: may we take this trade on?",
+              ("The situation", ["A trader wants to deal with a counterparty that is already near its limit.",
+                                 "The question is what this trade does to the counterparty's exposure before it is done."]),
+              ("How Drishti answers", ["A pre-deal check adds the trade to the counterparty's netting set and computes the exposure again.",
+                                       "It shows the limit use before and after and a verdict: approve, refer or decline.",
+                                       "The same Explain control opens the formula behind every figure."]),
+              ["cs-predeal", "cs-verdict"], "Generic case on the synthetic demo data.")
     d.chapter_opener("04", "Operating it", "Operating it: installing, and what every answer carries.")
     d.cards("Installing and controls", [
         ("Two engine JARs", "A host copies one JAR for each engine into its engine folder."),

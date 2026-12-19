@@ -19,6 +19,10 @@ DECK = {
 
 R, D = "README.md", "docs/admin/BENCHMARK.md"
 OG = "docs/guides/OPERATIONS_GUIDE.md"
+UG = "docs/guides/USER_GUIDE.md"
+AR = "docs/architecture/ARCHITECTURE.md"
+VG = "modules/banking/guides/VAR_GUIDE.md"
+EG = "modules/banking/guides/EXPOSURE_GUIDE.md"
 FACTS = [
     Fact("fw-tagline", "FW", R, (14, 16), "Any data. Any domain. One grammar."),
     Fact("fw-sentinel", "FW", R, (14, 16), "Drishti is its sentinel."),
@@ -105,6 +109,16 @@ FACTS = [
     Fact("api10-py", "API", "README.md", 59, "drishti_sdk.settings"),
     Fact("api10-http", "API", "README.md", 60, "every route under /api/v1 with its stability"),
     Fact("api10-grow", "API", "README.md", 62, "a minor release only adds"),
+    Fact("lv-engine", "FW", UG, (1305, 1306), "a snapshot read from the durable store, then every change merged in by key and version"),
+    Fact("lv-decl", "FW", UG, 1307, "A blotter is a declaration, a YAML file"),
+    Fact("lv-noorders", "FW", UG, 1307, "a blotter sends no orders"),
+    Fact("lv-grid", "FW", UG, 1331, "new rows ride in green"),
+    Fact("lv-pivot", "FW", UG, 1335, "opens the Pivot on the same kind"),
+    Fact("lv-rate", "FW", AR, (624, 625), "four grid writes and four pushed frames a second per table, newest row per key"),
+    Fact("cs-moved", "BK", VG, 822, "causes that add up exactly to the change"),
+    Fact("cs-predeal", "BK", EG, 439, "What does this trade do to the counterparty's PFE before I deal?"),
+    Fact("cs-verdict", "BK", EG, 467, "the decision (approve, refer, decline)"),
+    Fact("cs-country", "FW", R, 51, "A person opens a country, a series or a news item by its command word"),
     Fact("fw-pyfn", "FW", "README.md", 63, "Python functions in one catalogue with the engines' declared functions"),
     Fact("fw-frames", "FW", "README.md", 64, "is run as one plan over the tables the person may read, on the Java engine or on Polars"),
     Fact("fw-kept", "FW", "README.md", 65, "builds queue for a slot, so a second open waits and says so instead of failing"),
@@ -152,13 +166,13 @@ def build(d):
               "Many users at once, with roles, masks, four eyes and an audit trail, on one machine or a cluster."],
         box_h=2.6)
     # 8
-    s = d.content("Four building blocks: kernel, console, engines, modules", ["fw-four-parts", "fw-kernel", "fw-console", "fw-engines", "fw-modules"])
+    s = d.content("Four building blocks: kernel, console, engines, modules", ["fw-four-parts", "fw-kernel", "fw-console", "fw-engines", "fw-modules", "api-engines", "rk-jars", "fw-pyfn", "fw-frames", "fw-kept", "fw-mcpfeed", "fw-admin-modules", "fw-modules-ship"])
     s.table(T.MARGIN, 1.85, 12.13, ["Block", "What it is"], [
         ["**Kernel**", "The server, domain-free: connectors and lakes, screens in one grammar, the table layer and the pivot, Explain, the cluster and audit."],
         ["**Console**", "The web tier, in front of one kernel or a cluster. It draws what the server decides and speaks to the server through its API."],
-        ["**Engines**", "Computations delivered as JARs built against a JDK-only API. They are started, suspended and removed without touching the kernel."],
-        ["**Modules**", "Packages that bring a field: its data shapes, measures, screens and rules. A module declares the data it needs and never brings connectors or credentials."],
-    ], [2.2, 9.93], size=18, max_h=4.6)
+        ["**Engines**", "Computations delivered as JARs built against a JDK-only API, started, suspended and removed without touching the kernel. No engine is compiled into a host. Compute stays on the server: pack Python functions, frames, queued engine builds and MCP live feeds."],
+        ["**Modules**", "Packages that bring a field: its data shapes, measures, screens and rules. A module never brings connectors or credentials. An administrator adds and removes modules on a running single server and grants them to roles."],
+    ], [2.2, 9.93], size=16, max_h=4.7)
     # 9
     d.flow("Screens are described, not coded", [
         ("Sutra", "A short YAML file: what a screen shows and where each value comes from. No code, no pixels."),
@@ -188,16 +202,15 @@ def build(d):
         "Keeps tables healthy: retention, delete by date, undo of a load, relocation, one maintenance command.",
         "It is not a query engine and not a catalogue service."], size=20, bullet=True, space_after=8,
            count_bullets=True, name="Lake bullets")
-    # 11
-    d.two_col("Engines by contract; modules bring a field",
-              ("Engines", ["An engine is a JAR made somewhere else, built against an API that needs only a JDK.",
-                           "A host loads it from its lib folder and refuses, in one sentence, what does not fit.",
-                           "No engine is compiled into a host; Drishti Risk is two such JARs.",
-                           "Compute stays on the server: pack Python functions, frames, queued engine builds and MCP live feeds."]),
-              ("Modules", ["A module brings a field: its data shapes, measures, screens and rules. It never brings connectors or credentials.",
-                           "An administrator adds and removes modules on a running single server and grants them to roles.",
-                          ]),
-              ["api-engines", "fw-engines", "rk-jars", "fw-pyfn", "fw-frames", "fw-kept", "fw-mcpfeed", "fw-modules", "fw-admin-modules", "fw-modules-ship"])
+    # live results
+    d.cards("Live results: a snapshot, then every change merged by key", [
+        ("One engine", "A set of records is shown live: a snapshot read from the durable store, then every change merged in by key and version."),
+        ("A blotter is a declaration", "A YAML file, so a new blotter is a configuration job, not a project. A blotter sends no orders: Drishti never acts on a source system."),
+        ("The grid", "New rows ride in green, amended rows in amber, changed cells flash; subtotals stay current as rows tick."),
+        ("Straight to the pivot", "The pivot opens on the same kind with the grid's filters and grouping."),
+        ("Paced for the browser", "A feed at message-queue rate costs a browser at most four grid writes and four pushed frames a second per table, newest row per key."),
+        ("Same engine, other pages", "Search results, bare command words, monitors and previews run on it; a BI table is its static case."),
+    ], ["lv-engine", "lv-decl", "lv-noorders", "lv-grid", "lv-pivot", "lv-rate"], card_h=2.15, size=16)
     # 11b hot memory
     d.cards("Hot memory: the newest dates are one file each, mapped", [
         ("Resident", "The newest five dates a table holds: the date's file, mapped and locked in RAM where the system allows."),
@@ -270,30 +283,27 @@ def build(d):
         ("built-in connector types", "{fig:F-FW-BUILTIN}"),
     ], ["fw-counts", "fw-counts-table"],
         caption="Counted from the files the repository tracks; sample data and vendored libraries are not counted. A connector plugin is a driver or a native library each.")
-    # 16
-    d.tiles("Measured: a pivot over {fig:F-BM-PIVOT-ROWS} rows on one server", [
-        ("Pivot over {fig:F-BM-PIVOT-ROWS} rows, first ask", "{fig:F-BM-PIVOT-COLD}"),
-        ("The same pivot, median of three asks", "{fig:F-BM-PIVOT-WARM}"),
+    # 16 (pivot and grid)
+    d.tiles("Measured: a pivot of {fig:F-BM-PIVOT-ROWS} rows, a grid of {fig:F-BM-GRID-ROWS}", [
+        ("Pivot, first ask", "{fig:F-BM-PIVOT-COLD}"),
+        ("The same pivot, median of three", "{fig:F-BM-PIVOT-WARM}"),
+        ("Thinned line chart, first ask", "{fig:F-BM-CHART-COLD}"),
+        ("The same chart, median of three", "{fig:F-BM-CHART-WARM}"),
         ("Java heap, capped for the run", "{fig:F-BM-HEAP-CAP}"),
-        ("Thinned line chart of it, first ask", "{fig:F-BM-CHART-COLD}"),
-        ("The same chart, median of three asks", "{fig:F-BM-CHART-WARM}"),
-        ("Peak memory of the whole run; {fig:F-BM-HEAP-USED} of it Java heap", "{fig:F-BM-PEAK-RSS}"),
-    ], ["bm-pivot-limits", "bm-pivot-read", "bm-pivot-chart", "bm-machine"], cols=3,
-        caption=["One run on one workstation ({fig:F-BM-MACHINE}), with other work running beside it. The data is a synthetic trade table "
-                 "and the chart is thinned on the server.",
-                 "It shows what one node needs for this path, not what your data will do."])
-    # 17
-    d.tiles("Measured: the grid engine at {fig:F-BM-GRID-ROWS} rows", [
-        ("synthetic rows in the page", "{fig:F-BM-GRID-ROWS}"),
-        ("scroll frame, median", "{fig:F-BM-GRID-FRAME-MED}"),
-        ("scroll frame, 99th percentile", "{fig:F-BM-GRID-FRAME-P99}"),
-        ("scroll frame, the worst one", "{fig:F-BM-GRID-FRAME-MAX}"),
-        ("sort by a number", "{fig:F-BM-GRID-SORT}"),
-        ("heap at the end", "{fig:F-BM-GRID-HEAP}"),
-    ], ["bm-grid", "bm-grid-frame", "bm-grid-server"], cols=3,
-        caption=["Measured without a browser, on one workstation: the visible window at a random position and the text of every drawn cell. "
-                 "A frame costs well under a millisecond.",
-                 "In the console every total is the server's."])
+        ("Peak memory of the whole run", "{fig:F-BM-PEAK-RSS}"),
+        ("Grid scroll frame, median", "{fig:F-BM-GRID-FRAME-MED}"),
+        ("Grid scroll frame, 99th percentile", "{fig:F-BM-GRID-FRAME-P99}"),
+        ("Grid sort by a number", "{fig:F-BM-GRID-SORT}"),
+        ("Grid heap at the end", "{fig:F-BM-GRID-HEAP}"),
+    ], ["bm-pivot-limits", "bm-pivot-read", "bm-pivot-chart", "bm-machine", "bm-grid", "bm-grid-frame", "bm-grid-server"], cols=5, tile_h=1.45,
+        caption="One run on one workstation ({fig:F-BM-MACHINE}) with other work beside it, on synthetic data; {fig:F-BM-HEAP-USED} of the peak was Java heap. The grid ran without a browser. It shows what one node needs, not what your data will do.")
+    # cases
+    d.cards("Three questions, three answers, one grammar", [
+        ("Why did it move?", "Causes that add up exactly to the change, and who drove each one. Open the figure and the answer is one click away."),
+        ("May we deal?", "A pre-deal check shows the counterparty's exposure with and without the trade, the limit use before and after, and a verdict: approve, refer or decline."),
+        ("How is an economy?", "Open a country, a series or a news item by its command word; the answer opens to where it came from and how it was calculated."),
+    ], ["cs-moved", "cs-predeal", "cs-verdict", "cs-country"], card_h=2.8, size=18,
+        notes="Generic cases on the synthetic demo data. The first two are the Banking application, the third is the public-data modules; the same explain control sits behind each.")
     # 18
     d.image_side("Two fields on one framework", os.path.join(HERE, "img", "01-explorer-desk.jpg"),
                  "The Drishti VaR explorer for the rates desk of the demo bank, with synthetic data",

@@ -209,15 +209,6 @@
       "check": "regex"
     },
     {
-      "id": "F-PV-Z99",
-      "display": "2.3263",
-      "source": "BK",
-      "path": "modules/banking/guides/VAR_GUIDE.md",
-      "line": 3908,
-      "blob": "065994d9db8ec28b534aa3c5097238a63cc0729d",
-      "check": "derived"
-    },
-    {
       "id": "F-VAR-BANK",
       "display": "112,041,646",
       "source": "BK",
@@ -232,6 +223,15 @@
       "source": "BK",
       "path": "modules/banking/guides/VAR_GUIDE.md",
       "line": 6532,
+      "blob": "065994d9db8ec28b534aa3c5097238a63cc0729d",
+      "check": "derived"
+    },
+    {
+      "id": "F-PV-Z99",
+      "display": "2.3263",
+      "source": "BK",
+      "path": "modules/banking/guides/VAR_GUIDE.md",
+      "line": 3908,
       "blob": "065994d9db8ec28b534aa3c5097238a63cc0729d",
       "check": "derived"
     },
