@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 HOME = os.path.expanduser(os.environ.get("DRISHTI_PLATFORM_HOME", "~/IdeaProjects/drishti-platform"))
-MATH_HOME = os.path.expanduser(os.environ.get("DRISHTI_MATH_HOME", "~/IdeaProjects/drishti-lanes/drishti-math"))
+MATH_HOME = os.path.expanduser(os.environ.get("DRISHTI_MATH_HOME") or os.path.normpath(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "..", "drishti-math")))   # the drishti-math folder beside this repository
 
 # code -> (clone folder name or absolute path, tag)
 REPOS = {
