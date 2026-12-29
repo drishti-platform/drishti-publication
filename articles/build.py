@@ -15,20 +15,16 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEADER_MD = "<!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->"
 
-POST_LIMIT = 1300
-WORDS_MIN, WORDS_MAX = 3000, 3800
+POST_LIMIT = 2200
+WORDS_MIN, WORDS_MAX = 1500, 2200
 
 # Each article names the register figures it shows. Every number in the text must come from those figures
 # (or ALLOWED); every named figure must appear in the text and verify at its product tag.
 ARTICLES = {
     "articles/medium/2026-12-from-gen-ai-to-gen-ui.md": {
-        "figures_used": [
-            "F-GS-FRAGMENTS", "F-GS-LIBRARIES", "F-GS-THEMES", "F-GS-TOOLS-BUILD", "F-GS-TOOLS-STREAM", "F-RA-MCP-TOOLS",
-            "F-GS-STR-PANELS", "F-GS-STR-HEAD", "F-GS-STR-PANEL", "F-GS-STR-TOTAL", "F-GS-STR-QUIET", "F-GS-STR-TOTAL-TIME",
-            "F-FW-GENUI-TTL",
-        ],
-        # Citation years and the one model name in a reference title, plus the Python the sample needs (all in the text of the sample's README).
-        "allowed_numbers": ["1999", "2015", "2017", "2023", "3", "3.10"],
+        "figures_used": ["F-GS-FRAGMENTS", "F-GS-LIBRARIES", "F-RA-MCP-TOOLS", "F-FW-GENUI-TTL"],
+        # The ladder is drawn in a code block, so the text needs no number of its own.
+        "allowed_numbers": [],
     },
 }
 POSTS = ["posts/linkedin/2026-12-from-gen-ai-to-gen-ui.md"]

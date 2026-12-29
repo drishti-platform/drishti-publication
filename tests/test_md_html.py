@@ -65,7 +65,7 @@ class Limits(unittest.TestCase):
         self.assertEqual(problems, [])
 
     def test_post_over_limit_fails(self):
-        self.assertGreater(len(B.strip_header(HDR + "x" * 1301)), B.POST_LIMIT)
+        self.assertGreater(len(B.strip_header(HDR + "x" * (B.POST_LIMIT + 1))), B.POST_LIMIT)
 
 
 class Article(unittest.TestCase):
