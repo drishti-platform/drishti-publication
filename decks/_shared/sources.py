@@ -15,21 +15,21 @@ MATH_HOME = os.path.expanduser(os.environ.get("DRISHTI_MATH_HOME") or os.path.no
 
 # code -> (clone folder name or absolute path, tag)
 REPOS = {
-    "FW": ("drishti", "v2.9.11.i_11"),
-    "RA": ("drishti-rachana", "v1.9.0"),
-    "EL": ("drishti-elements", "v4.1.0"),
-    "LK": ("drishti-lake", "v0.10.0"),
-    "API": ("drishti-api", "v0.11.0"),
-    "AI": ("drishti-ai", "v0.9.1"),
-    "EN": ("drishti-engines", "v0.4.0"),
-    "RK": ("drishti-risk", "v0.3.0"),
-    "RU": ("drishti-rupaka", "v0.11.0"),
-    "BK": ("drishti-banking", "v1.3.0"),
-    "BK2": ("drishti-banking", "v1.3.0"),
-    "GN": ("drishti-genomics", "v0.1.4"),
-    "GS": ("drishti-genui-sample", "v1.4.0"),
-    "IX": ("drishti-platform", "i11"),
-    "MA": (MATH_HOME, "v0.2.0"),
+    "FW": ("drishti", "v2.9.11.i_13"),
+    "RA": ("drishti-rachana", "v1.10.1"),
+    "EL": ("drishti-elements", "v4.2.1"),
+    "LK": ("drishti-lake", "v0.11.1"),
+    "API": ("drishti-api", "v1.1.0"),
+    "AI": ("drishti-ai", "v0.10.1"),
+    "EN": ("drishti-engines", "v0.6.0"),
+    "RK": ("drishti-risk", "v0.6.0"),
+    "RU": ("drishti-rupaka", "v0.13.0"),
+    "BK": ("drishti-banking", "v1.6.0"),
+    "BK2": ("drishti-banking", "v1.6.0"),
+    "GN": ("drishti-genomics", "v0.2.1"),
+    "GS": ("drishti-genui-sample", "v1.5.1"),
+    "IX": ("drishti-platform", "s13"),
+    "MA": (MATH_HOME, "v0.3.0"),
 }
 ORG = "ORG"
 WINDOW = 3  # a needle may sit this many lines from the cited line

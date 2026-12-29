@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-Rupaka",
     "subject": "Drishti Rūpaka: BI and GenBI on Sutra, one designer, numbers computed on the server",
     "keywords": "Drishti; Rupaka; BI; GenBI; Sutra; dashboards",
-    "date": "2026-12-16",
+    "date": "2026-12-29",
     "date_text": "December 2026",
     "audience_line": "For analysts and BI leads",
     "allowed_numbers": ["2026", "99", "95", "3.10"],
@@ -26,15 +26,15 @@ FACTS = [
     Fact("ru-two", "RU", R, (7, 8), "It runs in two forms from one code base"),
     Fact("ru-granted", "RU", R, 8, "granted per user or role"),
     Fact("ru-covers", "RU", R, 32, "Reports on a model, boards, governance, themes and Python visuals, served as Sutra"),
-    Fact("ru-designer", "RU", R, 33, "One designer: the canvas of Rachana Studio"),
-    Fact("ru-designer2", "RU", R, 33, "a report page with cross-filtering"),
+    Fact("ru-designer", "RU", R, 33, "The canvas of Rachana Studio"),
+    Fact("ru-designer2", "RU", R, 32, "a report page with cross-filtering"),
     Fact("ru-passage", "RU", R, 34, "Passage to Design Brief to board, then tweak or design afresh, all from the UI; AI is optional"),
     Fact("ru-compute", "RU", R, 35, "push-down, thinning, streamed Arrow, honest caps"),
     Fact("ru-looks", "RU", R, 34, "Charts with their looks as words of the panel"),
     Fact("ru-histogram", "RU", R, 34, "a histogram of a numeric field with a drag brush that filters every other panel"),
     Fact("ru-matrix-map", "RU", R, 34, "matrices with a colour scale per figure, maps that zoom into a clicked country and box charts"),
-    Fact("ru-live-chart", "RU", "CHANGELOG.md", 30, "The live chart leaves the old painter"),
-    Fact("ru-map-filter", "RU", "CHANGELOG.md", 29, "A map filters by a click and shades a zoomed country's regions"),
+    Fact("ru-live-chart", "RU", "CHANGELOG.md", 59, "The live chart leaves the old painter"),
+    Fact("ru-map-filter", "RU", "CHANGELOG.md", 58, "A map filters by a click and shades a zoomed country's regions"),
     Fact("ru-functions", "RU", R, 36, "User Python and Java analytic functions on the pivot function contract"),
     Fact("ru-uploads", "RU", R, 37, "Per-user private uploads (CSV, JSON, Parquet) and sharing of boards and data"),
     Fact("ru-bedrock", "RU", R, 38, "Rachana and Elements as the bedrock"),
@@ -46,9 +46,9 @@ FACTS = [
     Fact("ru-token", "RU", R, 63, "a config file that holds a token is refused"),
     Fact("ru-controls", "RU", R, 84, "the host filters nothing itself"),
     Fact("ru-token-scope", "RU", R, 60, "a personal API token"),
-    Fact("ru-exit", "RU", "CHANGELOG.md", 59, "The setting goes in i11 when the ported browser tests are green under sutra"),
-    Fact("ru-nine", "RU", "CHANGELOG.md", 55, "Nine more visual types leave the old painter"),
-    Fact("ru-matrix-box", "RU", "CHANGELOG.md", 33, "Matrix, map and box leave the old painter"),
+    Fact("ru-exit", "RU", "CHANGELOG.md", 88, "The setting goes in i11 when the ported browser tests are green under sutra"),
+    Fact("ru-nine", "RU", "CHANGELOG.md", 84, "Nine more visual types leave the old painter"),
+    Fact("ru-matrix-box", "RU", "CHANGELOG.md", 62, "Matrix, map and box leave the old painter"),
     Fact("bm-pivot-limits", "FW", B, (204, 205), "other lanes running beside it"),
     Fact("bm-pivot-read", "FW", B, 232, "one run, one machine"),
     Fact("bm-pivot-chart", "FW", B, (228, 229), "the thinning together"),
@@ -78,7 +78,7 @@ def build(d):
     d.chapter_opener("01", "Why", "Why: one dashboard document, one designer, and numbers that the server computes.")
     d.bullets("One dashboard document, one designer, numbers computed on the server", [
         "One dashboard document: a board is a Sutra, the Rachana screen description.",
-        "One designer: the canvas of Rachana Studio, with a report page and cross-filtering.",
+        "Design on the canvas of Rachana Studio or in the report designer, with a report page and cross-filtering.",
         "Numbers computed on the server, as the user, with their row rules and masks.",
         "Rachana and Elements are the bedrock."], ["ru-tag", "ru-designer", "ru-user-rules", "ru-bedrock"])
     d.chapter_opener("02", "How it works", "How it works: a board is a Sutra; write it, drag it or describe it; one designer; server-side compute; two forms.")
@@ -91,9 +91,9 @@ def build(d):
         ("Design Brief", "The passage becomes a brief."),
         ("Board", "The brief becomes a board: tweak it, or design afresh, all from the UI."),
     ], ["ru-what", "ru-passage"], note=["Or write the Sutra, or drag the board together in the designer.", "AI is optional."], box_h=2.3)
-    d.image_side("One designer", img("report-cross-filter.jpg"), "A Rupaka report page with cross-filtering on the rates desk, synthetic data",
+    d.image_side("The designer and the report page", img("report-cross-filter.jpg"), "A Rupaka report page with cross-filtering on the rates desk, synthetic data",
                  "A report page with a cross-filter on one desk. Synthetic data.",
-                 ["The canvas of Rachana Studio, hosted in Drishti.", "Properties, rules and the passage flow.", "A report page with cross-filtering."],
+                 ["The report designer, and the canvas of Rachana Studio, hosted in Drishti.", "Properties, rules and the passage flow.", "A report page with cross-filtering."],
                  ["ru-designer", "ru-designer2"], img_w=7.3, side_size=18)
     d.bullets("Charts, maps and live charts from the server's figures", [
         "A chart takes its looks as words of the panel: label density, position and style, value and category axes, legend, tone-word colours and small multiples.",

@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-GenUI-Sample",
     "subject": "Drishti GenUI Sample: an agent describes the screen, a checked description is painted",
     "keywords": "Drishti; generative UI; Sutra; MCP; Rachana; Elements",
-    "date": "2026-12-16",
+    "date": "2026-12-29",
     "date_text": "December 2026",
     "audience_line": "For architects and security reviewers",
     "allowed_numbers": ["2026", "3.10", "3.13", "1", "2", "3", "4"],
@@ -20,11 +20,11 @@ DECK = {
 R = "README.md"
 M = "MEDIUM_POST.md"
 FACTS = [
-    Fact("gs-looks", "GS", "CHANGELOG.md", 6, "A chart panel may carry labelDensity, labelPosition, labelStyle, valueAxis, categoryAxis, legend, tones and multiples"),
-    Fact("gs-map", "GS", "CHANGELOG.md", 5, "A map panel with interact: { as: filter, by: [..] } gives the place a click picks"),
-    Fact("gs-chip", "GS", "CHANGELOG.md", 8, "shows one chip (Feed waiting, Feed stale, Feed off) in its head"),
-    Fact("gs-keys", "GS", "CHANGELOG.md", 7, "the keyboard table and the in-place view"),
-    Fact("gs-fit", "GS", "CHANGELOG.md", 10, "The line chart of a board is no longer empty"),
+    Fact("gs-looks", "GS", "CHANGELOG.md", 18, "A chart panel may carry labelDensity, labelPosition, labelStyle, valueAxis, categoryAxis, legend, tones and multiples"),
+    Fact("gs-map", "GS", "CHANGELOG.md", 17, "A map panel with interact: { as: filter, by: [..] } gives the place a click picks"),
+    Fact("gs-chip", "GS", "CHANGELOG.md", 20, "shows one chip (Feed waiting, Feed stale, Feed off) in its head"),
+    Fact("gs-keys", "GS", "CHANGELOG.md", 19, "the keyboard table and the in-place view"),
+    Fact("gs-fit", "GS", "CHANGELOG.md", 22, "The line chart of a board is no longer empty"),
     Fact("gs-what", "GS", R, 4, "A standalone, full-featured sample of generative UI"),
     Fact("gs-synthetic", "GS", R, (6, 7), "Everything is synthetic. No model, no network, no Drishti server"),
     Fact("gs-tools", "GS", R, (4, 5), "assembles a Sutra"),
