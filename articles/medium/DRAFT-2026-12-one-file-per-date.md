@@ -28,9 +28,11 @@ Three reasons, all of them boring.
 
 **The file is derived, never the source.** The lake stays the one place the data lives. A hot file is a copy that can be deleted at any time and rebuilt from the lake. The clean-up that removes old hot files is written so that it can only ever touch the hot folder: every delete goes through one function that resolves the real path and refuses anything outside it, and the server will not start if the hot folder is, holds or lies inside a lake root.
 
-**It sits under every store.** The platform keeps tables in Delta, Iceberg, plain files, PostgreSQL or Aerospike, and I wanted the choice of store to change where the bytes live and nothing else. The hot file has the same layout whatever the store underneath, so the tier above does not care. A parity kit holds each store's answers equal to the others', case by case, and I treat a difference between two stores as a defect, not a limit to document.
+**It sits under every store.** The platform reads tables from Delta, Iceberg, PostgreSQL or Aerospike, and I wanted the choice of store to change where the bytes live and nothing else. The hot file has the same layout whatever the store underneath, so the tier above does not care. A parity kit holds each store's answers equal to the others', case by case, and I treat a difference between two stores as a defect, not a limit to document.
 
-**It is honest about being stale.** Every fifteen minutes, and when a load says it is ready, each entry's day stamps are compared with the store's. If nothing changed, only the *checked* time moves. If something changed, only that date is rebuilt and swapped in one step; a request in flight finishes on the old file. If the store cannot be asked, the file is still served and marked as *unchecked since*, and the health goes to degraded after two missed checks.
+**It does not serve stale data without saying so.** Every read compares what the date's file was made from with what the table holds of that date, in the snapshot the node knows. If they differ, the file is not used: the read goes to the lake and the file is made again in the background, once, however many people ask. A check every fifteen minutes, and on a load signal, is there only for speed: it has the new file ready before somebody asks. If the store cannot be asked, the file is still served and marked as *unchecked since*, and the health goes to degraded after two missed checks.
+
+A date that changes all the time gets little from this: after each change its first reads come from the lake.
 
 ## The detail that took longest: when is it safe to unmap?
 

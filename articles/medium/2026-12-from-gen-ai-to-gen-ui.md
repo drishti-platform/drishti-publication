@@ -11,7 +11,7 @@ Somebody has to build that screen. Today that is a developer with a backlog, a d
 
 This post is about a fourth option I have been building and testing in my spare time: the model does not write the screen. It writes a **description** of the screen, a checker validates it, and the platform draws it. I will show a real example, the architecture, what is built and what is not, and how it sits beside other approaches I have read about.
 
-Everything here comes from the code and documentation of a public sample, [drishti-genui-sample](https://github.com/drishti-platform/drishti-genui-sample), at release 1.3.0, and from the platform's guides. It is one person's work. **All of its data is synthetic**, a fictional bank with invented desks and trades, and its default agent is a deterministic mock, not a model. Where something is not built, I say so. 
+Everything here comes from the code and documentation of a public sample, [drishti-genui-sample](https://github.com/drishti-platform/drishti-genui-sample), and from the platform's guides. It is one person's work. **All of its data is synthetic**, a fictional bank with invented desks and trades, and its default agent is a deterministic mock, not a model. Where something is not built, I say so. 
 
 ---
 
@@ -197,17 +197,17 @@ From there the repository's guides cover three steps, each optional:
 
 ## Related work: where this sits
 
-This is a young field and I do not claim a survey. These are the neighbours I know best.
+This is a young field and I do not claim a survey. These are the neighbouring ideas I know best.
 
-**Free-form generated HTML and React.** Tools such as Vercel's v0 and the generative-UI features of common AI SDKs have a model write markup or components, often streamed into a preview. That is fast and flexible, and excellent when a developer will read and ship the result. The trade-off is review: the output is code and needs the scrutiny code needs.
+**Free-form generated HTML and components.** Some tools have a model write markup or components, often streamed into a preview. That is fast and flexible, and excellent when a developer will read and ship the result. The trade-off is review: the output is code and needs the scrutiny code needs.
 
 **Declarative visualisation grammars.** Wilkinson's *The Grammar of Graphics* and Vega-Lite (Satyanarayan et al., 2017) are the clearest precedent: describe the chart, let a renderer draw it, and the description can be checked. A Sutra is in the same family but covers a *page*, with controls, filters, links, row actions and live tables.
 
-**Declarative UI specs.** JSON-Schema-driven forms and Microsoft's Adaptive Cards describe UI as data that a host renders in its own style. They are card-sized and action-oriented rather than analytical dashboards.
+**Declarative UI specs.** JSON-Schema-driven forms and card formats describe UI as data that a host renders in its own style. They are card-sized and action-oriented rather than analytical dashboards.
 
 **Server-driven UI.** Mobile teams have long sent screen descriptions from the server so layouts change without an app release. The mechanism is close. The difference is the author: here it is a model, so the checker and the bounded repair loop carry far more weight.
 
-**BI builders.** Power BI, Tableau and Apache Superset are mature and well governed. An agent does not replace them. It addresses the long tail of one-off questions nobody will queue a dashboard for.
+**BI builders.** Established BI tools are mature and well governed. An agent does not replace them. It addresses the long tail of one-off questions nobody will queue a dashboard for.
 
 **Natural language to visualisation research.** DataTone (Gao et al., UIST 2015) asks the user to resolve ambiguity. Data Formulator (Wang, Thompson, Lee, 2023) mixes AI with direct manipulation. Chat2VIS (Maddigan and Susnjak, 2023) and LIDA (Dibia, ACL 2023 demos) generate plotting code from a prompt. Most of this work targets the single chart, and many systems execute generated code in a sandbox.
 
@@ -256,5 +256,4 @@ Gen AI gave us a model that can write anything. Gen UI, as I would like it to wo
 - Wang, C., Thompson, J., Lee, B. **Data Formulator: AI-powered Concept-driven Visualization Authoring.** IEEE TVCG, 2023.
 - Maddigan, P., Susnjak, T. **Chat2VIS: Generating Data Visualizations via Natural Language Using ChatGPT, Codex and GPT-3 Large Language Models.** IEEE Access, 2023.
 - Dibia, V. **LIDA: A Tool for Automatic Generation of Grammar-Agnostic Visualizations and Infographics using Large Language Models.** ACL 2023 (System Demonstrations).
-- **Adaptive Cards**, Microsoft. https://adaptivecards.io
 - **Model Context Protocol.** https://modelcontextprotocol.io

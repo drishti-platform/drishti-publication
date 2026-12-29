@@ -29,9 +29,6 @@ ARTICLES = {
         ],
         # Citation years and the one model name in a reference title, plus the Python the sample needs (all in the text of the sample's README).
         "allowed_numbers": ["1999", "2015", "2017", "2023", "3", "3.10"],
-        # The one place the article names the sample's release, as the published edition did. Removed once before the release lint
-        # and the number check; a second occurrence is a failure.
-        "release_mention": "release 1.3.0",
     },
 }
 POSTS = ["posts/linkedin/2026-12-from-gen-ai-to-gen-ui.md"]
@@ -188,11 +185,6 @@ def check_article(rel, spec, problems):
     ids = spec["figures_used"]
     for msg in figures.verify_all(ids):
         problems.append("%s: %s" % (rel, msg))
-    mention = spec.get("release_mention")
-    if mention:
-        if md.count(mention) != 1:
-            problems.append("%s: the release mention '%s' must appear exactly once" % (rel, mention))
-        md = md.replace(mention, "", 1)
     text = prose(md)
     allowed = set(spec.get("allowed_numbers", []))
     shown = set()
