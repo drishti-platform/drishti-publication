@@ -14,7 +14,7 @@ The decks: Platform Overview (`platform-overview`), Risk and Banking VaR (`risk-
 (`genui-sample`).
 
 Build one deck or all, with an interpreter that has `python-pptx` and Pillow (LibreOffice makes the PDF): `python decks/build.py <deck>` or
-`python decks/build.py --all`; `--check-only` runs the checks and writes nothing. Claims are checked at the release tags listed in
+`python decks/build.py --all`; `--check-only` runs the checks and writes nothing. Claims are checked at the release tags and commits listed in
 `decks/_shared/sources.py`, in the clones under `DRISHTI_PLATFORM_HOME`. The article HTML is made with `python articles/build.py`.
 
 Every deck is built from its script, so it can be rebuilt when the products change. Decks are arranged in chapters, carry no release

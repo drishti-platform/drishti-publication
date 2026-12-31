@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-Rachana-and-Sutra",
     "subject": "Rachana and the Sutra language: describe a screen, supply the data, get a UI",
     "keywords": "Drishti; Rachana; Sutra; ViewModel; GenUI; Studio",
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "date_text": "December 2026",
     "audience_line": "For developers and analysts who write screens",
     "allowed_numbers": ["2026", "21", "20", "3.13", "3.10", "1", "3", "9"]  # the last three sit in the sample Sutra,
@@ -64,6 +64,10 @@ FACTS = [
     Fact("ra-docs", "RA", R, (98, 114), "WRITING_SUTRAS.md"),
     Fact("ra-docs2", "RA", R, (108, 111), "PROTOCOL.md"),
     Fact("ra-docs3", "RA", R, (110, 111), "GENUI_KIT.md"),
+    Fact("new-apps", "RA15", "README.md", 46, "pages linked by one application document, with flows in steps"),
+    Fact("new-code", "RA15", "README.md", 47, "drawn by a reviewed script in a sandbox, with a static check"),
+    Fact("new-tools", "RA15", "README.md", 48, "a tool-call log, off as shipped"),
+    Fact("new-data", "RA15", "README.md", 49, "Data sources for SQL and REST tables from one file"),
 ]
 
 SUTRA = """sutra: sales-overview
@@ -131,6 +135,12 @@ def build(d):
         "A map drills into a clicked country; a box chart names the server's outliers and counts; a live chart asks for time buckets.",
         "The server works every figure out; the Sutra only says where it goes."],
         ["ra-lang18", "ra-looks", "ra-looks2", "ra-fmt", "ra-map-drill", "ra-box", "ra-live-bucket"])
+    d.bullets("From one page to an application", [
+        "Pages are linked by one application document, with flows in steps, edited tables that send change requests, what-if and preview.",
+        "A code panel is drawn by a reviewed script in a sandbox, with a static check and one declaration hash.",
+        "The GenUI kit's application tools describe, check, preview, drive, test and propose; their call log is off as shipped.",
+        "SQL and REST tables come from one file, and a form's approval is stamped by the server."],
+        ["new-apps", "new-code", "new-tools", "new-data"])
     d.table_slide("The GenUI kit", ["", "Control path", "Data path"], [
         ["**Carries**", "fragment docs, table shapes (column names and types), the Sutra text, problems, board ids", "rows"],
         ["**Through the model**", "yes", "never: the agent names a table's source, the kit fetches it as the user"],

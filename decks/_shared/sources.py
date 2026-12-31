@@ -30,6 +30,11 @@ REPOS = {
     "GS": ("drishti-genui-sample", "v1.5.1"),
     "IX": ("drishti-platform", "s13"),
     "MA": (MATH_HOME, "v0.3.0"),
+    # the newest sources, pinned by commit
+    "FW15": ("drishti", "7579f1cd38"),
+    "RA15": ("drishti-rachana", "df86c15c"),
+    "EL15": ("drishti-elements", "d26f29f6"),
+    "EV": ("drishti-events", "3279b85"),
 }
 ORG = "ORG"
 WINDOW = 3  # a needle may sit this many lines from the cited line

@@ -13,7 +13,7 @@ DECK = {
     "stem": "Drishti-Elements",
     "subject": "Drishti Elements: plain JavaScript libraries for data-heavy screens",
     "keywords": "Drishti; Elements; JavaScript; grid; charts; pivot; painter",
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "date_text": "December 2026",
     "audience_line": "For front-end developers",
     "allowed_numbers": ["2026", "99", "260", "1250000", "340000", "560000"],  # the last four sit in the quick-start sample
@@ -69,6 +69,11 @@ FACTS = [
     Fact("el-docs", "EL", R, 89, "docs/USING.md"),
     Fact("el-docs2", "EL", R, 107, "the docs site"),
     Fact("el-docs3", "EL", R, 193, "docs/RECIPES.md"),
+    Fact("new-schema", "EL15", R, 33, "so a tool or a model can write options that are checked"),
+    Fact("new-sandbox", "EL15", R, 34, "runs a reviewed script's drawing in a sandboxed frame with a closed vocabulary"),
+    Fact("new-arrow", "EL15", R, 35, "Arrow stays columnar in the data library"),
+    Fact("new-markup", "EL15", "CHANGELOG.md", 79, "no element writes HTML from an option"),
+    Fact("new-address", "EL15", "CHANGELOG.md", 89, "No address a Sutra writes"),
 ]
 
 
@@ -133,6 +138,12 @@ def build(d):
         "A view asked again with the same shape is redrawn in place: scroll position, selection and focus stay.",
         "Every library is loaded on demand, within its own size budget."],
         ["el-looks", "el-looks2", "el-maps", "el-maps2", "el-tables", "el-live-chip", "el-inplace", "el-ondemand"])
+    d.bullets("Checked options, contained drawing", [
+        "Every stable element has an option schema, so a tool or a model can write options that are checked.",
+        "No element writes HTML from an option, and a Sutra writes no address.",
+        "A new sandbox library, in preview, runs a reviewed script's drawing in a sandboxed frame with a closed vocabulary.",
+        "Arrow stays columnar in the data library, and the high-contrast theme is part of the kernel."],
+        ["new-schema", "new-markup", "new-address", "new-sandbox", "new-arrow"])
     d.flow("The painter: whole screens from a ViewModel", [
         ("A ViewModel", "The finished description of a screen, built by a server or by Rachana."),
         ("The painter", "Paints whole screens from it: grids, charts, maps, forms and live updates."),

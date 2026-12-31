@@ -11,7 +11,7 @@ DECK = {
     "stem": "Drishti-Platform-Overview",
     "subject": "An overview of the Drishti platform: what it is, how it works, the evidence, how it is run and what is planned",
     "keywords": "Drishti; platform; analytics; explainable; overview",
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "date_text": "December 2026",
     "audience_line": "For architects, risk heads, developers and analysts",
     "allowed_numbers": ["2026", "99"],  # a year; "99th percentile",
@@ -92,11 +92,11 @@ FACTS = [
     Fact("org-safe", "ORG", "", None, "Nothing generated runs."),
     Fact("org-field", "ORG", "", None, "Banking risk is the first application, not the definition of the platform"),
     Fact("org-alone", "ORG", "", None, "The parts stand alone."),
-    Fact("org-products", "ORG", "Products", None, "Drishti Rachana"),
-    Fact("org-apps", "ORG", "Applications", None, "Drishti Genomics"),
-    Fact("org-math", "ORG", "Products", None, "maths, statistics, optimisation, simulation and frames for large data"),
-    Fact("org-quant", "ORG", "Products", None, "and Drishti Quant, the finance formulas"),
-    Fact("org-lake5", "ORG", "Products", None, "one storage API over Delta, Iceberg, files, PostgreSQL, Aerospike and memory"),
+    Fact("org-products", "ORG", "Repositories", None, "the Sutra language, its compiler"),
+    Fact("org-apps", "ORG", "Repositories", None, "Drishti Genomics"),
+    Fact("org-math", "ORG", "Repositories", None, "maths, statistics, optimisation, simulation and frames"),
+    Fact("org-quant", "ORG", "Repositories", None, "and Drishti Quant, the finance formulas"),
+    Fact("org-lake5", "ORG", "Repositories", None, "one storage API over Delta, Iceberg, PostgreSQL, Aerospike and memory"),
     Fact("hm-one", "FW", OG, (1102, 1103), "one file per date, mapped into memory"),
     Fact("hm-tiers", "FW", OG, 1109, "Resident"),
     Fact("hm-mapped", "FW", OG, 1110, "Mapped"),
@@ -124,6 +124,17 @@ FACTS = [
     Fact("fw-frames", "FW", "README.md", 64, "is run as one plan over the tables the person may read, on the Java engine or on Polars"),
     Fact("fw-kept", "FW", "README.md", 65, "builds queue for a slot, so a second open waits and says so instead of failing"),
     Fact("fw-mcpfeed", "FW", "README.md", 66, "a live table can follow a SAJHA streaming tool"),
+    Fact("new-homes", "FW15", "CHANGELOG.md", 318, "A module's own Home is offered to everyone the module is offered to"),
+    Fact("new-play", "FW15", "CHANGELOG.md", 328, "opens any module's playground"),
+    Fact("new-alias", "FW15", "CHANGELOG.md", 330, "stays its alias"),
+    Fact("new-rows", "FW15", "CHANGELOG.md", 30, "no longer see rule-less tables unless the table declares rows: open"),
+    Fact("new-words", "FW15", "CHANGELOG.md", 334, "which is a reserved command word"),
+    Fact("new-econ", "FW15", "CHANGELOG.md", 335, "The Economist Home's quick list is FCST, MACRO and LABR"),
+    Fact("new-chain", "FW15", "CHANGELOG.md", 214, "check, store, propose and approval"),
+    Fact("new-sandbox", "FW15", "CHANGELOG.md", 219, "Code panels run in their own sandbox site, through a bridge that decides as the person"),
+    Fact("new-events", "EV", "README.md", 41, "Signals between applications of one person (or one group)"),
+    Fact("new-events-nodata", "EV", "README.md", 43, "Drishti Events never carries rows, views, frames or prices"),
+    Fact("new-events-join", "EV", "README.md", 34, "off by default"),
 ]
 
 
@@ -203,26 +214,17 @@ def build(d):
         "Keeps tables healthy: retention, delete by date, undo of a load, relocation, one maintenance command.",
         "It is not a query engine and not a catalogue service."], size=20, bullet=True, space_after=8,
            count_bullets=True, name="Lake bullets")
-    # live results
-    d.cards("Live results: a snapshot, then every change merged by key", [
-        ("One engine", "A set of records is shown live: a snapshot read from the durable store, then every change merged in by key and version."),
-        ("A blotter is a declaration", "A YAML file, so a new blotter is a configuration job, not a project. A blotter sends no orders: Drishti never acts on a source system."),
-        ("The grid", "New rows ride in green, amended rows in amber, changed cells flash; subtotals stay current as rows tick."),
-        ("Straight to the pivot", "The pivot opens on the same kind with the grid's filters and grouping."),
-        ("Paced for the browser", "At most four grid writes and four pushed frames a second per table, newest row per key; all of a person's followed visuals ride one stream."),
-        ("Same engine, other pages", "Search results, bare command words, monitors and previews run on it; a BI table is its static case."),
-    ], ["lv-engine", "lv-decl", "lv-noorders", "lv-grid", "lv-pivot", "lv-rate", "lv-stream"], card_h=2.15, size=16)
-    # 11b hot memory
-    d.cards("Hot memory: the newest dates are one file each, mapped", [
-        ("Resident", "The newest five dates a table holds: the date's file, mapped and locked in RAM where the system allows."),
-        ("Mapped", "The next dates, up to fifteen: the same file; the operating system keeps or drops its pages."),
-        ("Cold", "Everything older: no file, the answer is read through the lake. A reader never says which tier answered."),
-        ("Under the stores", "One service per node under Delta, Iceberg, PostgreSQL and Aerospike, and under the modules' own files."),
-        ("Kept fresh", "Checked every fifteen minutes and on a load; a changed date is rebuilt and swapped in one step."),
-        ("Never the lake", "Clean-up removes hot files only. Files are node-local: each node keeps its own."),
-    ], ["hm-one", "hm-tiers", "hm-mapped", "hm-cold", "hm-stores", "hm-fresh", "hm-clean", "hm-node"], card_h=2.15, size=16)
+    # live results and hot memory
+    d.cards("Live results, over hot memory", [
+        ("One engine", "A snapshot from the durable store, then every change merged by key and version. A blotter is a YAML declaration; it sends no orders."),
+        ("The grid and the pivot", "New rows ride in green, amended rows in amber; the pivot opens on the same kind with the same filters."),
+        ("Paced for the browser", "At most four grid writes and four pushed frames a second per table; a person's visuals ride one stream."),
+        ("Hot files", "The newest dates a table holds are one mapped file each: resident, then mapped. Older dates are read through the lake."),
+        ("Under the stores", "One service per node under the lake's stores; a reader never says which tier answered."),
+        ("Kept fresh", "Checked on a load and on a timer; clean-up removes hot files only, never the lake."),
+    ], ["lv-engine", "lv-decl", "lv-noorders", "lv-grid", "lv-pivot", "lv-rate", "lv-stream", "hm-one", "hm-tiers", "hm-mapped", "hm-cold", "hm-stores", "hm-fresh", "hm-clean", "hm-node"], card_h=2.15, size=16)
     # 12
-    s = d.content("GenUI that is safe", ["fw-genui", "ra-mcp", "ra-two-paths", "org-safe"])
+    s = d.content("GenUI that is safe", ["fw-genui", "ra-mcp", "ra-two-paths", "org-safe", "new-chain", "new-sandbox"])
     bw, aw = 2.45, 0.5
     names = [("AI assistant", "writes a Sutra"), ("MCP tools", "{fig:F-RA-MCP-TOOLS} tools"), ("Rachana", "checks and compiles"),
              ("Elements", "draws the screen")]
@@ -243,8 +245,18 @@ def build(d):
            align="r", anchor="m", name="Rows note")
     s.text(T.MARGIN, 4.95, 12.13, 1.6, [
         "The assistant writes a Sutra through MCP tools; Rachana checks and compiles it, and Elements draws it. Nothing generated runs.",
-        "There is no arrow from your data to the agent: that absence is the design."],
-           size=20, bullet=True, space_after=8, count_bullets=True, name="GenUI bullets")
+        "There is no arrow from your data to the agent: that absence is the design.",
+        "An application is checked, proposed and approved on the server; a code panel runs in a sandbox site of its own, through a bridge that decides as the person."],
+           size=16, bullet=True, space_after=8, count_bullets=True, name="GenUI bullets")
+    # what people meet
+    d.cards("What people meet: doors, words, rows and signals", [
+        ("Homes", "A module's own Home is offered to everyone entitled to the module."),
+        ("PLAY", "PLAY with a measure opens any module's playground; a module's older play word stays as its alias."),
+        ("Rows", "A person limited by a row rule sees no table without row rules, unless the table declares rows: open."),
+        ("Reserved words", "The kernel's page words, such as HEALTH and ALERTS, cannot be taken by a pack or a module."),
+        ("Economist Home", "Its quick list is FCST, MACRO and LABR: forecasts, macro indicators and labour."),
+        ("Drishti Events", "New: signals between one person's applications, never rows or prices. Joining the console is off by default."),
+    ], ["new-homes", "new-play", "new-alias", "new-rows", "new-words", "new-econ", "new-events", "new-events-nodata", "new-events-join"], card_h=2.15, size=16)
     # 13
     s = d.content("The products, and the parts that stand alone", ["org-products", "org-apps", "org-math", "org-quant", "org-lake5", "fw-alone", "org-alone", "api10-java", "api10-py", "api10-http", "api10-grow"])
     s.text(T.MARGIN, 1.75, 6.4, 0.4, "Products", size=18, bold=True, color=d.colour, name="Products heading")
