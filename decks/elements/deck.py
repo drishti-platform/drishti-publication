@@ -27,14 +27,14 @@ FACTS = [
     Fact("el-kernel", "EL", R, (21, 22), "A small kernel and independent libraries: a page loads only the ones it uses"),
     Fact("el-server", "EL", R, (22, 23), "The server computes every figure; Elements draws it"),
     Fact("el-contents", "EL", R, (20, 21), "a grid with a pivot, charts and maps"),
-    Fact("el-libs", "EL", R, 33, "76 libraries in 7 layers"),
+    Fact("el-libs", "EL15", R, 42, "81 libraries in 7 layers"),
     Fact("el-layers", "EL", R, (54, 56), "A library requires only libraries of a lower layer"),
     Fact("el-guard", "EL", R, (55, 56), "a guard in the gate holds both"),
     Fact("el-each", "EL", R, (54, 55), "its own manifest"),
-    Fact("el-fam1", "EL", R, (37, 41), "| Foundation | 7 |"),
-    Fact("el-fam2", "EL", R, (42, 46), "| Grid | 19 |"),
-    Fact("el-fam3", "EL", R, (47, 50), "| Views | 11 |"),
-    Fact("el-names", "EL", R, (37, 50), "drishti-grid-view"),
+    Fact("el-fam1", "EL15", R, (46, 51), "| Foundation | 7 |"),
+    Fact("el-fam2", "EL15", R, (52, 57), "| Grid | 18 |"),
+    Fact("el-fam3", "EL15", R, (58, 63), "| Views | 11 |"),
+    Fact("el-names", "EL15", R, (46, 63), "drishti-grid-view"),
     Fact("el-quick", "EL", R, (63, 77), "Drishti.elements.load('drishti-grid-view')"),
     Fact("el-quick2", "EL", R, 80, "new grid.Grid(document.getElementById('grid')"),
     Fact("el-painter", "EL", R, (20, 21), "whole screens painted from a ViewModel"),
@@ -79,9 +79,9 @@ FACTS = [
 
 def _family_rows():
     """Family names and the library names of each, read from the README table at the tag."""
-    text = S.git_show("EL", R).splitlines()
+    text = S.git_show("EL15", R).splitlines()
     rows = []
-    for ln in text[36:50]:
+    for ln in text[45:63]:
         m = re.match(r"\| (\w+) \| \d+ \| (.*) \|$", ln)
         names = re.findall(r"`drishti-([a-z0-9-]+)`", m.group(2))
         rows.append((m.group(1), names))
@@ -111,9 +111,9 @@ def build(d):
         "A library requires only libraries of a lower layer. A guard in the gate holds that rule.",
         "Nothing reaches into another library's source.",
         "A page loads only the libraries it names, and what those require."], ["el-libs", "el-each", "el-layers", "el-guard"])
-    pairs = [("Foundation", "Chart"), ("Data", "Designer"), ("Events", "Graph"), ("Grid", "Inputs"), ("Linked", "Maps"), ("Modules", "Tables"), ("Tree", "Views")]
+    pairs = [("Foundation", "Chart"), ("Data", "Designer"), ("Events", "Graph"), ("Grid", "Inputs"), ("Linked", "Maps"), ("Modules", "Tables"), ("Tree", "Views"), ("Kits", "Locale"), ("Math", "Sandbox")]
     rows = [[a, "{fig:F-EL-FAM-%s}" % a.upper(), b, "{fig:F-EL-FAM-%s}" % b.upper()] for a, b in pairs]
-    d.table_slide("The families", ["Family", "Libraries", "Family", "Libraries"], rows, [3.3, 2.75, 3.3, 2.78], ["el-fam1", "el-fam2", "el-fam3"], size=18,
+    d.table_slide("The families", ["Family", "Libraries", "Family", "Libraries"], rows, [3.3, 2.75, 3.3, 2.78], ["el-fam1", "el-fam2", "el-fam3"], size=14,
                   below="The family counts add up to {fig:F-EL-SUM}, the number of libraries.")
     code = """<link rel="stylesheet" href="/vendor/drishti/css/drishti_tokens.css">
 <script src="/vendor/drishti/elements/drishti-kernel/drishti_kernel.js"></script>
@@ -183,7 +183,7 @@ def build(d):
                                        "Already done: a page names the fine libraries it uses, and a scan renames the coarse names of an existing page."],
            size=16, bullet=True, space_after=6, count_bullets=True, name="Roadmap notes")
     d.chapter_opener("A", "Appendix", "Appendix: how the numbers were derived, the libraries by family, and related documents.")
-    d.derivation(extra_rows=[("Libraries {fig:F-EL-LIBRARIES}", "Counted, not derived: entries of the elements folder named drishti-, at the release tag",
+    d.derivation(extra_rows=[("Libraries {fig:F-EL-LIBRARIES}", "Counted, not derived: entries of the elements folder named drishti-, at the cited source",
                               "the repository tree", "Elements README, The libraries"),
                              ("Grid timings", "Measured, not derived: one run of the grid engine without a browser",
                               "{fig:F-BM-GRID-ROWS} synthetic rows", "Benchmark document, the grid engine at one million rows")],
@@ -192,11 +192,11 @@ def build(d):
     merged = []
     small = []
     for n, names in fams:
-        if len(names) == 1:
+        if len(names) <= 2:
             small.append((n, names))
         else:
             merged.append((n, names))
-    merged.append(("Maps, Modules, Tables", [x for _, nm in small for x in nm]))
+    merged.append((", ".join(n for n, _ in small), [x for _, nm in small for x in nm]))
     d.table_slide("The libraries by family (reference table)", ["Family", "Libraries (every name begins with drishti-)"],
                   [[n, ", ".join(names)] for n, names in merged], [2.2, 9.93], ["el-names"], size=10)
     d.related(["Using Elements: the widgets", "Views: the painter", "Events", "The libraries", "Design", "Recipes: how a host gets the libraries",

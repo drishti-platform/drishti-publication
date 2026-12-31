@@ -146,7 +146,7 @@ def build(d):
         ["**Through the model**", "yes", "never: the agent names a table's source, the kit fetches it as the user"],
         ["**Checked by**", "the compiler and the kit's rules", "the data tool's and Drishti's own rights, applied to the user"],
     ], [2.6, 5.0, 4.53], ["ra-genui", "ra-genui-nine", "ra-paths", "ra-paths2"], size=16,
-        below="The kit has {fig:F-RA-MCP-TOOLS} MCP tools that let an agent build a checked, live screen from the libraries. Rows never pass through the model.")
+        below="The kit has {fig:F-RA-MCP-TOOLS} MCP tools to write a screen, and application tools beside them, that let an agent build a checked, live screen from the libraries. Rows never pass through the model.")
     d.chapter_opener("03", "Evidence", "Evidence: a conformance suite defines the language.")
     d.bullets("The conformance suite defines the language", [
         "Cases in {fig:F-RA-CONF-AREAS} areas: a Sutra plus data in, the exact result out.",

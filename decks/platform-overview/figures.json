@@ -3,11 +3,11 @@
   "figures": [
     {
       "id": "F-EL-LIBRARIES",
-      "display": "76",
-      "source": "EL",
+      "display": "81",
+      "source": "EL15",
       "path": "README.md",
-      "line": 33,
-      "blob": "f485fa4dcfc3b8441f5c25c6060cc04b1c2abd73",
+      "line": 42,
+      "blob": "dc36dfea791a5e3523298b9918e46f2277edfcaa",
       "check": "regex+count"
     },
     {
