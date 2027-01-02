@@ -24,6 +24,12 @@ AR = "docs/architecture/ARCHITECTURE.md"
 VG = "modules/banking/guides/VAR_GUIDE.md"
 EG = "modules/banking/guides/EXPOSURE_GUIDE.md"
 FACTS = [
+    Fact("pn-name", "FW17", "RELEASE_NOTES.md", 20, "under one public name"),
+    Fact("pn-caller", "FW17", "RELEASE_NOTES.md", 33, "previews are read with only the modules that person is entitled to"),
+    Fact("pn-pivot", "FW17", "RELEASE_NOTES.md", 33, "A module's pivot sources"),
+    Fact("pn-limited", "FW17", "docs/OVERVIEW.md", 15, "limited availability"),
+    Fact("pn-labels", "FW17", "docs/OVERVIEW.md", 29, "shows how a field is built on Drishti"),
+    Fact("pn-back", "FW17", "docs/UPGRADE.md", 28, "This copy is your way back"),
     Fact("jb-page", "FW16", "RELEASE_NOTES.md", 47, "One page of everything the server does on a clock"),
     Fact("jb-one", "FW16", "RELEASE_NOTES.md", 59, "Everything timed is a job you can list"),
     Fact("ap-complete", "FW16", "RELEASE_NOTES.md", 48, "can run long jobs with progress, take file uploads, receive server notices"),
@@ -129,9 +135,7 @@ FACTS = [
     Fact("fw-mcpfeed", "FW", "README.md", 66, "a live table can follow a SAJHA streaming tool"),
     Fact("new-homes", "FW15", "CHANGELOG.md", 318, "A module's own Home is offered to everyone the module is offered to"),
     Fact("new-play", "FW15", "CHANGELOG.md", 328, "opens any module's playground"),
-    Fact("new-alias", "FW15", "CHANGELOG.md", 330, "stays its alias"),
     Fact("new-rows", "FW15", "CHANGELOG.md", 30, "no longer see rule-less tables unless the table declares rows: open"),
-    Fact("new-words", "FW15", "CHANGELOG.md", 334, "which is a reserved command word"),
     Fact("new-chain", "FW15", "CHANGELOG.md", 214, "check, store, propose and approval"),
     Fact("new-sandbox", "FW15", "CHANGELOG.md", 219, "Code panels run in their own sandbox site, through a bridge that decides as the person"),
     Fact("new-events", "EV", "README.md", 41, "Signals between applications of one person (or one group)"),
@@ -251,14 +255,14 @@ def build(d):
         "An application is approved on the server; it can run long jobs, take files and send notices. Code panels are a preview, off as shipped."],
            size=16, bullet=True, space_after=8, count_bullets=True, name="GenUI bullets")
     # what people meet
-    d.cards("What people meet: doors, words, rows and signals", [
-        ("Homes", "A module's own Home is offered to everyone entitled to the module."),
-        ("PLAY", "PLAY with a measure opens any module's playground; a module's older play word stays as its alias."),
-        ("Rows", "A person limited by a row rule sees no table without row rules, unless the table declares rows: open."),
-        ("Reserved words", "The kernel's page words, such as HEALTH and ALERTS, cannot be taken by a pack or a module."),
+    d.cards("What people meet: doors, rows, signals and documents", [
+        ("Doors", "A module's own Home is offered to everyone entitled to the module, and PLAY with a measure opens any module's playground."),
+        ("Access", "Studio, previews and pivot sources use only the modules the person is entitled to. A row rule hides tables that have no rules."),
         ("Scheduled jobs", "One scheduler. Admin, Jobs lists each job: schedule, runs and health; run, pause, resume, skip. Needs GenUI on."),
         ("Drishti Events", "Signals between one person's applications, never rows or prices. Joining the console is off by default."),
-    ], ["new-homes", "new-play", "new-alias", "new-rows", "new-words", "jb-page", "jb-one", "new-events", "new-events-nodata", "new-events-join"], card_h=2.15, size=16)
+        ("One name, clear labels", "One public name. A product module is supported; a sample carries no support promise. Limited availability."),
+        ("Five documents", "Overview, install, upgrade with the way back, release notes and known limitations."),
+    ], ["new-homes", "new-play", "new-rows", "jb-page", "jb-one", "new-events", "new-events-nodata", "new-events-join", "pn-caller", "pn-pivot", "pn-name", "pn-labels", "pn-back", "pn-limited"], card_h=2.15, size=16)
     # 13
     s = d.content("The products, and the parts that stand alone", ["org-products", "org-apps", "org-math", "org-quant", "org-lake5", "fw-alone", "org-alone", "api10-java", "api10-py", "api10-http", "api10-grow"])
     s.text(T.MARGIN, 1.75, 6.4, 0.4, "Products", size=18, bold=True, color=d.colour, name="Products heading")
