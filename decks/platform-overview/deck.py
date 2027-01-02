@@ -11,10 +11,10 @@ DECK = {
     "stem": "Drishti-Platform-Overview",
     "subject": "An overview of the Drishti platform: what it is, how it works, the evidence, how it is run and what is planned",
     "keywords": "Drishti; platform; analytics; explainable; overview",
-    "date": "2026-12-31",
-    "date_text": "December 2026",
+    "date": "2027-01-02",
+    "date_text": "January 2027",
     "audience_line": "For architects, risk heads, developers and analysts",
-    "allowed_numbers": ["2026", "99"],  # a year; "99th percentile",
+    "allowed_numbers": ["2026", "2027", "99"],  # a year; "99th percentile",
 }
 
 R, D = "README.md", "docs/admin/BENCHMARK.md"
@@ -24,6 +24,9 @@ AR = "docs/architecture/ARCHITECTURE.md"
 VG = "modules/banking/guides/VAR_GUIDE.md"
 EG = "modules/banking/guides/EXPOSURE_GUIDE.md"
 FACTS = [
+    Fact("jb-page", "FW16", "RELEASE_NOTES.md", 47, "One page of everything the server does on a clock"),
+    Fact("jb-one", "FW16", "RELEASE_NOTES.md", 59, "Everything timed is a job you can list"),
+    Fact("ap-complete", "FW16", "RELEASE_NOTES.md", 48, "can run long jobs with progress, take file uploads, receive server notices"),
     Fact("fw-tagline", "FW", R, (14, 16), "Any data. Any domain. One grammar."),
     Fact("fw-sentinel", "FW", R, (14, 16), "Drishti is its sentinel."),
     Fact("fw-what", "FW", R, (20, 24), "explains every figure: where it came from, how it was calculated and why it moved"),
@@ -129,7 +132,6 @@ FACTS = [
     Fact("new-alias", "FW15", "CHANGELOG.md", 330, "stays its alias"),
     Fact("new-rows", "FW15", "CHANGELOG.md", 30, "no longer see rule-less tables unless the table declares rows: open"),
     Fact("new-words", "FW15", "CHANGELOG.md", 334, "which is a reserved command word"),
-    Fact("new-econ", "FW15", "CHANGELOG.md", 335, "The Economist Home's quick list is FCST, MACRO and LABR"),
     Fact("new-chain", "FW15", "CHANGELOG.md", 214, "check, store, propose and approval"),
     Fact("new-sandbox", "FW15", "CHANGELOG.md", 219, "Code panels run in their own sandbox site, through a bridge that decides as the person"),
     Fact("new-events", "EV", "README.md", 41, "Signals between applications of one person (or one group)"),
@@ -224,7 +226,7 @@ def build(d):
         ("Kept fresh", "Checked on a load and on a timer; clean-up removes hot files only, never the lake."),
     ], ["lv-engine", "lv-decl", "lv-noorders", "lv-grid", "lv-pivot", "lv-rate", "lv-stream", "hm-one", "hm-tiers", "hm-mapped", "hm-cold", "hm-stores", "hm-fresh", "hm-clean", "hm-node"], card_h=2.15, size=16)
     # 12
-    s = d.content("GenUI that is safe", ["fw-genui", "ra-mcp", "ra-two-paths", "org-safe", "new-chain", "new-sandbox"])
+    s = d.content("GenUI that is safe", ["fw-genui", "ra-mcp", "ra-two-paths", "org-safe", "new-chain", "new-sandbox", "ap-complete"])
     bw, aw = 2.45, 0.5
     names = [("AI assistant", "writes a Sutra"), ("MCP tools", "{fig:F-RA-MCP-TOOLS} tools"), ("Rachana", "checks and compiles"),
              ("Elements", "draws the screen")]
@@ -244,9 +246,9 @@ def build(d):
     s.text(T.MARGIN, 3.9, x3 - T.MARGIN - 0.2, 0.75, "Rows never pass through the model.", size=16, bold=True, color=d.colour,
            align="r", anchor="m", name="Rows note")
     s.text(T.MARGIN, 4.95, 12.13, 1.6, [
-        "The assistant writes a Sutra through MCP tools; Rachana checks and compiles it, and Elements draws it. Nothing generated runs.",
+        "The assistant writes a Sutra; Rachana checks it and Elements draws it. Nothing generated runs.",
         "There is no arrow from your data to the agent: that absence is the design.",
-        "An application is checked, proposed and approved on the server; a code panel runs in a sandbox site of its own, through a bridge that decides as the person."],
+        "An application is approved on the server; it can run long jobs, take files and send notices. Code panels are a preview, off as shipped."],
            size=16, bullet=True, space_after=8, count_bullets=True, name="GenUI bullets")
     # what people meet
     d.cards("What people meet: doors, words, rows and signals", [
@@ -254,9 +256,9 @@ def build(d):
         ("PLAY", "PLAY with a measure opens any module's playground; a module's older play word stays as its alias."),
         ("Rows", "A person limited by a row rule sees no table without row rules, unless the table declares rows: open."),
         ("Reserved words", "The kernel's page words, such as HEALTH and ALERTS, cannot be taken by a pack or a module."),
-        ("Economist Home", "Its quick list is FCST, MACRO and LABR: forecasts, macro indicators and labour."),
-        ("Drishti Events", "New: signals between one person's applications, never rows or prices. Joining the console is off by default."),
-    ], ["new-homes", "new-play", "new-alias", "new-rows", "new-words", "new-econ", "new-events", "new-events-nodata", "new-events-join"], card_h=2.15, size=16)
+        ("Scheduled jobs", "One scheduler. Admin, Jobs lists each job: schedule, runs and health; run, pause, resume, skip. Needs GenUI on."),
+        ("Drishti Events", "Signals between one person's applications, never rows or prices. Joining the console is off by default."),
+    ], ["new-homes", "new-play", "new-alias", "new-rows", "new-words", "jb-page", "jb-one", "new-events", "new-events-nodata", "new-events-join"], card_h=2.15, size=16)
     # 13
     s = d.content("The products, and the parts that stand alone", ["org-products", "org-apps", "org-math", "org-quant", "org-lake5", "fw-alone", "org-alone", "api10-java", "api10-py", "api10-http", "api10-grow"])
     s.text(T.MARGIN, 1.75, 6.4, 0.4, "Products", size=18, bold=True, color=d.colour, name="Products heading")

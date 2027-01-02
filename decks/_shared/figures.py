@@ -88,8 +88,8 @@ _LIST = [
     _f("F-RA-MCP-TOOLS", "nine", "RA", RD, 53, r"(nine) MCP tools", "9"),
     _f("F-RA-CONF-AREAS", "fourteen", "RA", RD, 48, r"cases in (fourteen) areas", "14",
        count=("RA", "conformance/1", "dirs", 14)),
-    _f("F-EL-LIBRARIES", "81", "EL15", RD, 42, r"is \*?\*?(\d+) libraries\*?\*? in \d+ layers", "81",
-       count=("EL", "elements", "prefix:drishti-", 76)),
+    _f("F-EL-LIBRARIES", "83", "EL16", RD, 44, r"is \*?\*?(\d+) libraries\*?\*? in \d+ layers", "83",
+       count=("EL16", "elements", "prefix:drishti-", 83)),
     _f("F-API-LAWS", "sixteen", "API", RD, 84, r"the (sixteen) laws", "16"),
     _f("F-LK-STORES", "five", "LK", RD, 30, r"The (five) stores \(Delta, Iceberg, files, PostgreSQL, Aerospike\)", "5"),
     _f("F-AWS-MACHINES", "three", "FW", CG, 552, r"is (three) identical machines", "3"),
@@ -398,12 +398,12 @@ FIGURES.update({f.id: f for f in _RA})
 
 
 # --- Elements figures ----------------------------------------------------------------------------
-_EL_FAMS = [("Foundation", 7, 46), ("Chart", 8, 47), ("Data", 2, 48), ("Designer", 3, 49), ("Events", 5, 50), ("Graph", 2, 51), ("Grid", 18, 52), ("Inputs", 7, 53), ("Kits", 1, 54), ("Linked", 4, 55), ("Locale", 1, 56), ("Maps", 1, 57), ("Math", 2, 58), ("Modules", 1, 59), ("Sandbox", 1, 60), ("Tables", 1, 61), ("Tree", 6, 62), ("Views", 11, 63)]
-_EL = [_f("F-EL-FAM-" + n.upper(), str(c), "EL15", RD, ln, r"\| " + n + r" \| (\d+) \|", str(c)) for n, c, ln in _EL_FAMS]
+_EL_FAMS = [("Foundation", 7, 48), ("Chart", 8, 49), ("Data", 2, 50), ("Designer", 3, 51), ("Events", 5, 52), ("Graph", 2, 53), ("Grid", 18, 54), ("Inputs", 8, 55), ("Kits", 1, 56), ("Linked", 4, 57), ("Locale", 1, 58), ("Maps", 1, 59), ("Math", 2, 60), ("Modules", 1, 61), ("Sandbox", 1, 62), ("Tables", 1, 63), ("Tree", 6, 64), ("Views", 12, 65)]
+_EL = [_f("F-EL-FAM-" + n.upper(), str(c), "EL16", RD, ln, r"\| " + n + r" \| (\d+) \|", str(c)) for n, c, ln in _EL_FAMS]
 _EL += [
-    _f("F-EL-LAYERS", "7", "EL15", RD, 42, r"libraries\*?\*? in (\d+) layers", "7"),
+    _f("F-EL-LAYERS", "7", "EL16", RD, 44, r"libraries\*?\*? in (\d+) layers", "7"),
     _f("F-EL-SHA", "384", "EL", RD, 102, r"SHA-(384) hash", "384"),
-    Figure(id="F-EL-SUM", display="81", kind="derived", derive=("custom", "el_sum"), expect="81", code="EL15", path=RD, line=(46, 63),
+    Figure(id="F-EL-SUM", display="83", kind="derived", derive=("custom", "el_sum"), expect="83", code="EL16", path=RD, line=(48, 65),
            how=("Libraries by family", "the eighteen family counts of the table added up", "the family counts", "Elements README, The libraries")),
 ]
 _LIST += _EL
@@ -412,8 +412,8 @@ FIGURES.update({f.id: f for f in _EL})
 
 @extra("el_sum")
 def _el_sum():
-    return sum(c for _, c, _ in _EL_FAMS) == 81 and all(_cap("F-EL-FAM-" + n.upper()) == c for n, c, _ in _EL_FAMS), \
-        "the family counts do not add up to 81"
+    return sum(c for _, c, _ in _EL_FAMS) == 83 and all(_cap("F-EL-FAM-" + n.upper()) == c for n, c, _ in _EL_FAMS), \
+        "the family counts do not add up to 83"
 
 
 # --- Lake figures (benchmark document) -------------------------------------------------------------

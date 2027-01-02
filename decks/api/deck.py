@@ -11,10 +11,10 @@ DECK = {
     "stem": "Drishti-API",
     "subject": "Drishti API: how to extend Drishti, in one place: contracts, kits and a Python client",
     "keywords": "Drishti; API; engine; module; SDK; kit; extension",
-    "date": "2026-12-29",
-    "date_text": "December 2026",
+    "date": "2027-01-02",
+    "date_text": "January 2027",
     "audience_line": "For developers who extend Drishti",
-    "allowed_numbers": ["2026", "21"],
+    "allowed_numbers": ["2026", "2027", "21"],
 }
 
 R = "README.md"
@@ -27,6 +27,12 @@ FACTS = [
     Fact("api-engines", "API", R, 69, "Engines by contract, proven with a JDK only"),
     Fact("api-engine-jar", "API", R, 71, "An engine is a JAR made somewhere else"),
     Fact("api-load", "API", R, 72, "loads it from its lib folder by ServiceLoader"),
+    Fact("ap-forms", "API16", "CHANGELOG.md", 42, "Service actions and published reads (preview)"),
+    Fact("ap-jobs", "API16", "CHANGELOG.md", 34, "Job, upload and notice contracts (preview"),
+    Fact("ap-notices", "API16", "CHANGELOG.md", 26, "Notices for Java modules, a value shown once"),
+    Fact("ap-sched", "API16", "CHANGELOG.md", (17, 20), "A module keeps no schedule parser of its own"),
+    Fact("ap-jobsdoor", "API16", "CHANGELOG.md", (11, 12), "the door is for the server alone"),
+    Fact("ap-routes", "API16", "CHANGELOG.md", (21, 24), "Drishti Jobs administration routes"),
     Fact("api-nocompile", "API", R, (73, 74), "No engine is compiled into a host"),
     Fact("api-folders", "API", R, (24, 30), "java/drishti-kernel-api"),
     Fact("api-folders2", "API", R, (28, 30), "the engine specification"),
@@ -109,6 +115,14 @@ def build(d):
               ("The module API", ["What a module codes against: services, module, home and explain SPIs.", "A module is written against it and nothing else of the kernel."]),
               ("The Module SDK", ["The parent POM a module project inherits.", "The archetype that starts one.", "A module passes the framework's conformance checks."]),
               ["api-kernel-api", "api-sdk", "fw-modules"])
+    d.bullets("Actions, jobs, uploads and notices (preview)", [
+        "A service action is a handler in a module: it types its inputs, checks, summarises and applies.",
+        "A job action runs long and reports progress; an upload action checks each file by content on the server.",
+        "A module raises the notices its manifest declares, and can show a value such as a token once.",
+        "Published reads are tables whose rows come from a service, answered as the person.",
+        "The server's one schedule reader checks a schedule text; Jobs administration routes are on the HTTP surface.",
+        "Scheduled job definitions are for the server alone: a module schedules through its manifest."],
+        ["ap-forms", "ap-jobs", "ap-notices", "ap-sched", "ap-routes", "ap-jobsdoor"])
     d.bullets("The engine API", [
         "Engine and Session: {fig:F-API-ENGINE-IFACES} interfaces and {fig:F-API-ENGINE-METHODS} methods in all.",
         "Four capabilities an engine may add: Explaining, Incremental, Partitioned and Assembling.",

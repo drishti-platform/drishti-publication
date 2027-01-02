@@ -35,6 +35,9 @@ REPOS = {
     "RA15": ("drishti-rachana", "df86c15c"),
     "EL15": ("drishti-elements", "d26f29f6"),
     "EV": ("drishti-events", "3279b85"),
+    "FW16": ("drishti", "73022965ed"),
+    "EL16": ("drishti-elements", "5e668f2a7e"),
+    "API16": ("drishti-api", "44241c973b"),
 }
 ORG = "ORG"
 WINDOW = 3  # a needle may sit this many lines from the cited line

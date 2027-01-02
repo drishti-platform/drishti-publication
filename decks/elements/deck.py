@@ -13,10 +13,10 @@ DECK = {
     "stem": "Drishti-Elements",
     "subject": "Drishti Elements: plain JavaScript libraries for data-heavy screens",
     "keywords": "Drishti; Elements; JavaScript; grid; charts; pivot; painter",
-    "date": "2026-12-31",
-    "date_text": "December 2026",
+    "date": "2027-01-02",
+    "date_text": "January 2027",
     "audience_line": "For front-end developers",
-    "allowed_numbers": ["2026", "99", "260", "1250000", "340000", "560000"],  # the last four sit in the quick-start sample
+    "allowed_numbers": ["2026", "2027", "99", "260", "1250000", "340000", "560000"],  # the last four sit in the quick-start sample
 }
 
 R = "README.md"
@@ -27,14 +27,14 @@ FACTS = [
     Fact("el-kernel", "EL", R, (21, 22), "A small kernel and independent libraries: a page loads only the ones it uses"),
     Fact("el-server", "EL", R, (22, 23), "The server computes every figure; Elements draws it"),
     Fact("el-contents", "EL", R, (20, 21), "a grid with a pivot, charts and maps"),
-    Fact("el-libs", "EL15", R, 42, "81 libraries in 7 layers"),
+    Fact("el-libs", "EL16", R, 44, "83 libraries in 7 layers"),
     Fact("el-layers", "EL", R, (54, 56), "A library requires only libraries of a lower layer"),
     Fact("el-guard", "EL", R, (55, 56), "a guard in the gate holds both"),
     Fact("el-each", "EL", R, (54, 55), "its own manifest"),
-    Fact("el-fam1", "EL15", R, (46, 51), "| Foundation | 7 |"),
-    Fact("el-fam2", "EL15", R, (52, 57), "| Grid | 18 |"),
-    Fact("el-fam3", "EL15", R, (58, 63), "| Views | 11 |"),
-    Fact("el-names", "EL15", R, (46, 63), "drishti-grid-view"),
+    Fact("el-fam1", "EL16", R, (48, 53), "| Foundation | 7 |"),
+    Fact("el-fam2", "EL16", R, (54, 59), "| Grid | 18 |"),
+    Fact("el-fam3", "EL16", R, (60, 65), "| Views | 12 |"),
+    Fact("el-names", "EL16", R, (48, 65), "drishti-grid-view"),
     Fact("el-quick", "EL", R, (63, 77), "Drishti.elements.load('drishti-grid-view')"),
     Fact("el-quick2", "EL", R, 80, "new grid.Grid(document.getElementById('grid')"),
     Fact("el-painter", "EL", R, (20, 21), "whole screens painted from a ViewModel"),
@@ -73,15 +73,21 @@ FACTS = [
     Fact("new-sandbox", "EL15", R, 34, "runs a reviewed script's drawing in a sandboxed frame with a closed vocabulary"),
     Fact("new-arrow", "EL15", R, 35, "Arrow stays columnar in the data library"),
     Fact("new-markup", "EL15", "CHANGELOG.md", 79, "no element writes HTML from an option"),
+    Fact("run-lib", "EL16", R, 33, "draws the runs of a long job"),
+    Fact("run-upload", "EL16", "CHANGELOG.md", (25, 28), "it sends no byte"),
+    Fact("drag-lib", "EL16", R, 35, "reorder, reparent, move and drop"),
+    Fact("drag-keys", "EL16", "CHANGELOG.md", (29, 33), "a right click or a long press"),
+    Fact("rows-field", "EL16", "CHANGELOG.md", (37, 38), "line items as a live form over one list of records"),
+    Fact("hindi-new", "EL16", "CHANGELOG.md", 41, "Hindi for every new label"),
     Fact("new-address", "EL15", "CHANGELOG.md", 89, "No address a Sutra writes"),
 ]
 
 
 def _family_rows():
     """Family names and the library names of each, read from the README table at the tag."""
-    text = S.git_show("EL15", R).splitlines()
+    text = S.git_show("EL16", R).splitlines()
     rows = []
-    for ln in text[45:63]:
+    for ln in text[47:65]:
         m = re.match(r"\| (\w+) \| \d+ \| (.*) \|$", ln)
         names = re.findall(r"`drishti-([a-z0-9-]+)`", m.group(2))
         rows.append((m.group(1), names))
@@ -144,6 +150,19 @@ def build(d):
         "A new sandbox library, in preview, runs a reviewed script's drawing in a sandboxed frame with a closed vocabulary.",
         "Arrow stays columnar in the data library, and the high-contrast theme is part of the kernel."],
         ["new-schema", "new-markup", "new-address", "new-sandbox", "new-arrow"])
+    d.bullets("Long jobs, files and bulk changes", [
+        "A progress element draws the runs of a long job from the rows a server sends.",
+        "A bulk save bar collects the changes made in a table or grid and saves them in one go.",
+        "An upload list takes files by drag and drop and shows each file's progress and the server's checks; it sends no byte itself.",
+        "A rows field edits line items as a live form, with add, remove and move.",
+        "The progress element, bulk save bar and upload list are in preview. Every new label has Hindi."],
+        ["run-lib", "run-upload", "rows-field", "hindi-new"])
+    d.bullets("Drag, reorder and move", [
+        "Tables, grids and ladders reorder rows by drag; a tree moves a node under another; boards and panels take a drop.",
+        "Move also works from the keyboard, the right click and a long press.",
+        "A moved item waits until the host answers; a refusal is shown in words.",
+        "The drag layer is a library loaded only when asked for, in preview."],
+        ["drag-lib", "drag-keys"])
     d.flow("The painter: whole screens from a ViewModel", [
         ("A ViewModel", "The finished description of a screen, built by a server or by Rachana."),
         ("The painter", "Paints whole screens from it: grids, charts, maps, forms and live updates."),
